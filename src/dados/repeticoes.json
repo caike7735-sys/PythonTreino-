@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "contar",
+    "nivel": "facil",
+    "titulo": "Contando até n",
+    "enunciado": ["A variável `n` já existe. Mostre os números de 1 até `n`, um por linha."],
+    "testes": [
+      { "dados": { "n": 5 }, "saida": "1\n2\n3\n4\n5" },
+      { "dados": { "n": 1 }, "saida": "1" },
+      { "dados": { "n": 8 }, "saida": "1\n2\n3\n4\n5\n6\n7\n8" }
+    ],
+    "dicas": [
+      "O laço `for` com `range()` repete uma ação para uma sequência de números.",
+      "`range(1, 4)` gera 1, 2 e 3. O último número fica de fora.",
+      "Para incluir `n`, o segundo valor do `range` precisa ser `n + 1`."
+    ],
+    "solucao": "for i in range(1, n + 1):\n    print(i)"
+  },
+  {
+    "id": "soma",
+    "nivel": "facil",
+    "titulo": "Soma acumulada",
+    "enunciado": ["A variável `n` já existe. Guarde em `soma` o total de 1 + 2 + 3 + ... até `n`."],
+    "testes": [
+      { "dados": { "n": 4 }, "ver": "soma", "espera": 10 },
+      { "dados": { "n": 1 }, "ver": "soma", "espera": 1 },
+      { "dados": { "n": 100 }, "ver": "soma", "espera": 5050 }
+    ],
+    "dicas": [
+      "Você precisa de uma variável que comece em zero e cresça a cada volta do laço.",
+      "Crie `soma = 0` antes do `for`. Se ficar dentro, ela zera a cada volta.",
+      "Dentro do laço, some o número atual: `soma = soma + i`, ou `soma += i`."
+    ],
+    "solucao": "soma = 0\nfor i in range(1, n + 1):\n    soma += i"
+  },
+  {
+    "id": "repeticoes-facil-01",
+    "nivel": "facil",
+    "titulo": "Pares até n",
+    "enunciado": ["Mostre os números pares de 2 até `n`, um por linha."],
+    "testes": [
+      { "dados": { "n": 10 }, "saida": "2\n4\n6\n8\n10" },
+      { "dados": { "n": 7 }, "saida": "2\n4\n6" },
+      { "dados": { "n": 2 }, "saida": "2" }
+    ],
+    "dicas": [
+      "O `range()` aceita um terceiro valor, que é o passo.",
+      "`range(2, n + 1, 2)` anda de dois em dois."
+    ],
+    "solucao": "for i in range(2, n + 1, 2):\n    print(i)"
+  },
+  {
+    "id": "repeticoes-facil-02",
+    "nivel": "facil",
+    "titulo": "Repetindo a mensagem",
+    "enunciado": ["Mostre a palavra `Python` em `n` linhas."],
+    "testes": [
+      { "dados": { "n": 3 }, "saida": "Python\nPython\nPython" },
+      { "dados": { "n": 1 }, "saida": "Python" },
+      { "dados": { "n": 5 }, "saida": "Python\nPython\nPython\nPython\nPython" }
+    ],
+    "dicas": [
+      "Um `for` com `range(n)` repete `n` vezes.",
+      "O `print` fica recuado, dentro do laço."
+    ],
+    "solucao": "for i in range(n):\n    print(\"Python\")"
+  },
+  {
+    "id": "repeticoes-facil-03",
+    "nivel": "facil",
+    "titulo": "De cinco em cinco",
+    "enunciado": ["Mostre 5, 10, 15 e assim por diante, sem passar de `n`, um número por linha."],
+    "testes": [
+      { "dados": { "n": 20 }, "saida": "5\n10\n15\n20" },
+      { "dados": { "n": 12 }, "saida": "5\n10" },
+      { "dados": { "n": 5 }, "saida": "5" }
+    ],
+    "dicas": [
+      "O passo do `range` precisa ser 5.",
+      "Comece em 5 e termine em `n + 1`, para incluir o `n` quando ele for múltiplo."
+    ],
+    "solucao": "for i in range(5, n + 1, 5):\n    print(i)"
+  },
+  {
+    "id": "repeticoes-facil-04",
+    "nivel": "facil",
+    "titulo": "Lista de compras",
+    "enunciado": ["Mostre cada item da lista `compras` em uma linha."],
+    "testes": [
+      { "dados": { "compras": ["pão", "leite", "ovos"] }, "saida": "pão\nleite\novos" },
+      { "dados": { "compras": ["café"] }, "saida": "café" }
+    ],
+    "dicas": [
+      "O `for` percorre uma lista diretamente, sem `range`.",
+      "O modelo é `for item in compras:`."
+    ],
+    "solucao": "for item in compras:\n    print(item)"
+  },
+  {
+    "id": "repeticoes-facil-05",
+    "nivel": "facil",
+    "titulo": "Somando a lista",
+    "enunciado": [
+      "Guarde em `soma` o total dos números da lista `numeros`. Use um laço, sem a função `sum()`."
+    ],
+    "testes": [
+      { "dados": { "numeros": [1, 2, 3] }, "ver": "soma", "espera": 6 },
+      { "dados": { "numeros": [10, -5, 7] }, "ver": "soma", "espera": 12 },
+      { "dados": { "numeros": [] }, "ver": "soma", "espera": 0 }
+    ],
+    "dicas": ["Comece com `soma = 0` antes do laço.", "A cada volta, some o item atual com `+=`."],
+    "solucao": "soma = 0\nfor numero in numeros:\n    soma += numero"
+  },
+  {
+    "id": "repeticoes-facil-06",
+    "nivel": "facil",
+    "titulo": "Letra por letra",
+    "enunciado": ["Mostre cada letra de `palavra` em uma linha."],
+    "testes": [
+      { "dados": { "palavra": "sol" }, "saida": "s\no\nl" },
+      { "dados": { "palavra": "Python" }, "saida": "P\ny\nt\nh\no\nn" }
+    ],
+    "dicas": ["O `for` também percorre textos.", "O modelo é `for letra in palavra:`."],
+    "solucao": "for letra in palavra:\n    print(letra)"
+  },
+  {
+    "id": "repeticoes-facil-07",
+    "nivel": "facil",
+    "titulo": "Quadrados em sequência",
+    "enunciado": ["Mostre o quadrado de cada número de 1 até `n`, um por linha."],
+    "testes": [
+      { "dados": { "n": 4 }, "saida": "1\n4\n9\n16" },
+      { "dados": { "n": 1 }, "saida": "1" },
+      { "dados": { "n": 6 }, "saida": "1\n4\n9\n16\n25\n36" }
+    ],
+    "dicas": ["Percorra de 1 a `n` e faça a conta dentro do laço.", "O quadrado é `i ** 2`."],
+    "solucao": "for i in range(1, n + 1):\n    print(i ** 2)"
+  },
+  {
+    "id": "repeticoes-facil-08",
+    "nivel": "facil",
+    "titulo": "Maiores que dez",
+    "enunciado": ["Guarde em `quantos` a quantidade de números maiores que 10 na lista `numeros`."],
+    "testes": [
+      { "dados": { "numeros": [5, 12, 10, 30] }, "ver": "quantos", "espera": 2 },
+      { "dados": { "numeros": [1, 2] }, "ver": "quantos", "espera": 0 },
+      { "dados": { "numeros": [11, 11] }, "ver": "quantos", "espera": 2 }
+    ],
+    "dicas": ["Comece um contador em zero.", "Dentro do laço, um `if` decide quando somar 1."],
+    "solucao": "quantos = 0\nfor numero in numeros:\n    if numero > 10:\n        quantos += 1"
+  },
+  {
+    "id": "repeticoes-facil-09",
+    "nivel": "facil",
+    "titulo": "Montando uma lista",
+    "enunciado": ["Crie `lista` com os números de 1 até `n`."],
+    "testes": [
+      { "dados": { "n": 5 }, "ver": "lista", "espera": [1, 2, 3, 4, 5] },
+      { "dados": { "n": 1 }, "ver": "lista", "espera": [1] },
+      { "dados": { "n": 3 }, "ver": "lista", "espera": [1, 2, 3] }
+    ],
+    "dicas": [
+      "Comece com uma lista vazia: `lista = []`.",
+      "Dentro do laço, `lista.append(i)` coloca o número no fim."
+    ],
+    "solucao": "lista = []\nfor i in range(1, n + 1):\n    lista.append(i)"
+  },
+  {
+    "id": "repeticoes-facil-10",
+    "nivel": "facil",
+    "titulo": "Contando pares",
+    "enunciado": ["Guarde em `pares` a quantidade de números pares na lista `numeros`."],
+    "testes": [
+      { "dados": { "numeros": [1, 2, 3, 4] }, "ver": "pares", "espera": 2 },
+      { "dados": { "numeros": [7, 9] }, "ver": "pares", "espera": 0 },
+      { "dados": { "numeros": [0, 2, 8] }, "ver": "pares", "espera": 3 }
+    ],
+    "dicas": [
+      "Percorra a lista e teste o resto da divisão por 2.",
+      "O contador começa em zero e fica fora do laço."
+    ],
+    "solucao": "pares = 0\nfor numero in numeros:\n    if numero % 2 == 0:\n        pares += 1"
+  },
+  {
+    "id": "repeticoes-facil-11",
+    "nivel": "facil",
+    "titulo": "Barra de progresso",
+    "enunciado": [
+      "Monte em `barra` um texto com `cheios` sinais `#` seguidos de `vazios` sinais `-`."
+    ],
+    "testes": [
+      { "dados": { "cheios": 3, "vazios": 2 }, "ver": "barra", "espera": "###--" },
+      { "dados": { "cheios": 0, "vazios": 4 }, "ver": "barra", "espera": "----" },
+      { "dados": { "cheios": 5, "vazios": 0 }, "ver": "barra", "espera": "#####" }
+    ],
+    "dicas": [
+      "Comece com um texto vazio e acrescente um sinal por volta.",
+      "Use dois laços, um depois do outro, com `barra += \"#\"` e `barra += \"-\"`."
+    ],
+    "solucao": "barra = \"\"\nfor i in range(cheios):\n    barra += \"#\"\nfor i in range(vazios):\n    barra += \"-\""
+  },
+  {
+    "id": "repeticoes-facil-12",
+    "nivel": "facil",
+    "titulo": "Ímpares até n",
+    "enunciado": ["Mostre os números ímpares de 1 até `n`, um por linha."],
+    "testes": [
+      { "dados": { "n": 7 }, "saida": "1\n3\n5\n7" },
+      { "dados": { "n": 6 }, "saida": "1\n3\n5" },
+      { "dados": { "n": 1 }, "saida": "1" }
+    ],
+    "dicas": ["Comece em 1 e ande de dois em dois.", "Use `range(1, n + 1, 2)`."],
+    "solucao": "for i in range(1, n + 1, 2):\n    print(i)"
+  },
+  {
+    "id": "repeticoes-facil-13",
+    "nivel": "facil",
+    "titulo": "Tudo em dobro",
+    "enunciado": [
+      "Crie a lista `dobros` com o dobro de cada número da lista `numeros`, na mesma ordem."
+    ],
+    "testes": [
+      { "dados": { "numeros": [1, 2, 3] }, "ver": "dobros", "espera": [2, 4, 6] },
+      { "dados": { "numeros": [10, 0, -4] }, "ver": "dobros", "espera": [20, 0, -8] },
+      { "dados": { "numeros": [] }, "ver": "dobros", "espera": [] }
+    ],
+    "dicas": [
+      "Comece com uma lista vazia e acrescente um item por volta.",
+      "Dentro do laço: `dobros.append(numero * 2)`."
+    ],
+    "solucao": "dobros = []\nfor numero in numeros:\n    dobros.append(numero * 2)"
+  },
+  {
+    "id": "repeticoes-facil-14",
+    "nivel": "facil",
+    "titulo": "Oi para todos",
+    "enunciado": ["Para cada nome da lista `nomes`, mostre uma linha como `Oi, Ana!`."],
+    "testes": [
+      { "dados": { "nomes": ["Ana", "Beto"] }, "saida": "Oi, Ana!\nOi, Beto!" },
+      { "dados": { "nomes": ["Caio", "Duda", "Eva"] }, "saida": "Oi, Caio!\nOi, Duda!\nOi, Eva!" }
+    ],
+    "dicas": [
+      "Percorra a lista e use uma f-string no `print`.",
+      "A variável do laço vai entre chaves: `{nome}`."
+    ],
+    "solucao": "for nome in nomes:\n    print(f\"Oi, {nome}!\")"
+  },
+  {
+    "id": "repeticoes-facil-15",
+    "nivel": "facil",
+    "titulo": "Soma dos pares",
+    "enunciado": ["Guarde em `soma` o total dos números pares de 1 até `n`."],
+    "testes": [
+      { "dados": { "n": 10 }, "ver": "soma", "espera": 30 },
+      { "dados": { "n": 5 }, "ver": "soma", "espera": 6 },
+      { "dados": { "n": 1 }, "ver": "soma", "espera": 0 }
+    ],
+    "dicas": [
+      "Você pode andar de dois em dois ou testar cada número.",
+      "Comece `soma` em zero, fora do laço."
+    ],
+    "solucao": "soma = 0\nfor i in range(2, n + 1, 2):\n    soma += i"
+  },
+  {
+    "id": "repeticoes-facil-16",
+    "nivel": "facil",
+    "titulo": "Juntando dinheiro",
+    "enunciado": [
+      "Você guarda 10 reais por semana. Conte em `semanas` quantas são necessárias para chegar a `meta` ou passar dela. Use `while`."
+    ],
+    "testes": [
+      { "dados": { "meta": 50 }, "ver": "semanas", "espera": 5 },
+      { "dados": { "meta": 45 }, "ver": "semanas", "espera": 5 },
+      { "dados": { "meta": 10 }, "ver": "semanas", "espera": 1 }
+    ],
+    "dicas": [
+      "Use uma variável para o dinheiro guardado e outra para as semanas.",
+      "Repita enquanto o guardado for menor que a meta, aumentando as duas."
+    ],
+    "solucao": "guardado = 0\nsemanas = 0\nwhile guardado < meta:\n    guardado += 10\n    semanas += 1"
+  },
+  {
+    "id": "repeticoes-facil-17",
+    "nivel": "facil",
+    "titulo": "Caçando espaços",
+    "enunciado": ["Guarde em `espacos` quantos espaços existem em `texto`. Use um laço."],
+    "testes": [
+      { "dados": { "texto": "bom dia a todos" }, "ver": "espacos", "espera": 3 },
+      { "dados": { "texto": "oi" }, "ver": "espacos", "espera": 0 },
+      { "dados": { "texto": " x " }, "ver": "espacos", "espera": 2 }
+    ],
+    "dicas": [
+      "Percorra o texto, uma letra por vez.",
+      "Um espaço é o texto `\" \"`. Some 1 quando encontrar."
+    ],
+    "solucao": "espacos = 0\nfor letra in texto:\n    if letra == \" \":\n        espacos += 1"
+  },
+  {
+    "id": "repeticoes-facil-18",
+    "nivel": "facil",
+    "titulo": "Lista numerada",
+    "enunciado": ["Mostre os itens da lista `itens` com numeração, no formato `1. arroz`."],
+    "testes": [
+      { "dados": { "itens": ["arroz", "feijão"] }, "saida": "1. arroz\n2. feijão" },
+      { "dados": { "itens": ["sol", "lua", "mar"] }, "saida": "1. sol\n2. lua\n3. mar" }
+    ],
+    "dicas": [
+      "Além do item, você precisa de um contador que começa em 1.",
+      "`enumerate(itens, 1)` entrega o número e o item a cada volta."
+    ],
+    "solucao": "for numero, item in enumerate(itens, 1):\n    print(f\"{numero}. {item}\")"
+  },
+  {
+    "id": "repeticoes-facil-19",
+    "nivel": "facil",
+    "titulo": "Multiplicando tudo",
+    "enunciado": ["Guarde em `produto` a multiplicação de todos os números da lista `numeros`."],
+    "testes": [
+      { "dados": { "numeros": [2, 3, 4] }, "ver": "produto", "espera": 24 },
+      { "dados": { "numeros": [5] }, "ver": "produto", "espera": 5 },
+      { "dados": { "numeros": [7, 0, 2] }, "ver": "produto", "espera": 0 }
+    ],
+    "dicas": [
+      "Se o acumulador começar em 0, o resultado será sempre 0.",
+      "Comece em 1 e use `*=` dentro do laço."
+    ],
+    "solucao": "produto = 1\nfor numero in numeros:\n    produto *= numero"
+  },
+  {
+    "id": "repeticoes-facil-20",
+    "nivel": "facil",
+    "titulo": "De um número a outro",
+    "enunciado": [
+      "Mostre todos os inteiros de `inicio` até `fim`, incluindo os dois, um por linha."
+    ],
+    "testes": [
+      { "dados": { "inicio": 3, "fim": 6 }, "saida": "3\n4\n5\n6" },
+      { "dados": { "inicio": -1, "fim": 1 }, "saida": "-1\n0\n1" },
+      { "dados": { "inicio": 5, "fim": 5 }, "saida": "5" }
+    ],
+    "dicas": [
+      "O `range` aceita variáveis no começo e no fim.",
+      "O fim fica de fora, então use `fim + 1`."
+    ],
+    "solucao": "for i in range(inicio, fim + 1):\n    print(i)"
+  },
+  {
+    "id": "tabuada",
+    "nivel": "medio",
+    "titulo": "Tabuada",
+    "enunciado": [
+      "A variável `numero` já existe. Mostre a tabuada dela de 1 a 10, uma conta por linha, no formato `3 x 1 = 3`."
+    ],
+    "testes": [
+      {
+        "dados": { "numero": 3 },
+        "saida": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n3 x 6 = 18\n3 x 7 = 21\n3 x 8 = 24\n3 x 9 = 27\n3 x 10 = 30"
+      },
+      {
+        "dados": { "numero": 7 },
+        "saida": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70"
+      }
+    ],
+    "dicas": [
+      "Use um `for` que passe pelos números de 1 a 10.",
+      "Monte cada linha com uma f-string contendo `numero`, o contador e o resultado.",
+      "As chaves da f-string aceitam contas: `{numero * i}`. Cuide dos espaços em volta do `x` e do `=`."
+    ],
+    "solucao": "for i in range(1, 11):\n    print(f\"{numero} x {i} = {numero * i}\")"
+  },
+  {
+    "id": "vogais",
+    "nivel": "medio",
+    "titulo": "Contando vogais",
+    "enunciado": [
+      "A variável `palavra` já existe, com letras sem acento. Guarde em `vogais` a quantidade de vogais, maiúsculas ou minúsculas."
+    ],
+    "testes": [
+      { "dados": { "palavra": "banana" }, "ver": "vogais", "espera": 3 },
+      { "dados": { "palavra": "Abacate" }, "ver": "vogais", "espera": 4 },
+      { "dados": { "palavra": "ritmo" }, "ver": "vogais", "espera": 2 },
+      { "dados": { "palavra": "xyz" }, "ver": "vogais", "espera": 0 }
+    ],
+    "dicas": [
+      "O `for` também percorre textos: `for letra in palavra:` passa por uma letra de cada vez.",
+      "Para saber se uma letra é vogal, use `in`: `letra in \"aeiou\"`.",
+      "Comece com `vogais = 0`, some 1 quando achar uma vogal e use `palavra.lower()` para tratar as maiúsculas."
+    ],
+    "solucao": "vogais = 0\nfor letra in palavra.lower():\n    if letra in \"aeiou\":\n        vogais += 1"
+  },
+  {
+    "id": "regressiva",
+    "nivel": "medio",
+    "titulo": "Contagem regressiva",
+    "enunciado": [
+      "A variável `n` já existe. Conte de `n` até 1, um número por linha, e termine com `Fogo!`. Tente usar `while`."
+    ],
+    "testes": [
+      { "dados": { "n": 3 }, "saida": "3\n2\n1\nFogo!" },
+      { "dados": { "n": 1 }, "saida": "1\nFogo!" },
+      { "dados": { "n": 5 }, "saida": "5\n4\n3\n2\n1\nFogo!" }
+    ],
+    "dicas": [
+      "O `while` repete enquanto a condição for verdadeira. Até quando a contagem deve continuar?",
+      "Dentro do laço, mostre `n` e depois diminua 1. Sem diminuir, o laço nunca termina.",
+      "O `print(\"Fogo!\")` fica fora do laço, sem recuo, para aparecer só uma vez."
+    ],
+    "solucao": "while n > 0:\n    print(n)\n    n -= 1\nprint(\"Fogo!\")"
+  },
+  {
+    "id": "repeticoes-medio-01",
+    "nivel": "medio",
+    "titulo": "Fatorial",
+    "enunciado": [
+      "O fatorial de `n` é a multiplicação de 1 até `n`. O de 4 é 1 x 2 x 3 x 4 = 24, e o de 0 é 1. Guarde em `fatorial`."
+    ],
+    "testes": [
+      { "dados": { "n": 4 }, "ver": "fatorial", "espera": 24 },
+      { "dados": { "n": 0 }, "ver": "fatorial", "espera": 1 },
+      { "dados": { "n": 1 }, "ver": "fatorial", "espera": 1 },
+      { "dados": { "n": 7 }, "ver": "fatorial", "espera": 5040 }
+    ],
+    "dicas": [
+      "Comece o acumulador em 1. Isso já resolve o caso do zero.",
+      "Percorra de 1 a `n` multiplicando a cada volta."
+    ],
+    "solucao": "fatorial = 1\nfor i in range(1, n + 1):\n    fatorial *= i"
+  },
+  {
+    "id": "repeticoes-medio-02",
+    "nivel": "medio",
+    "titulo": "O menor da lista",
+    "enunciado": [
+      "Guarde em `menor` o menor número da lista `numeros`, que nunca está vazia. Não use `min()`."
+    ],
+    "testes": [
+      { "dados": { "numeros": [4, 2, 9] }, "ver": "menor", "espera": 2 },
+      { "dados": { "numeros": [-1, -7, 3] }, "ver": "menor", "espera": -7 },
+      { "dados": { "numeros": [5] }, "ver": "menor", "espera": 5 }
+    ],
+    "dicas": [
+      "Comece supondo que o primeiro item é o menor.",
+      "Compare cada número com o menor até agora e troque quando achar outro."
+    ],
+    "solucao": "menor = numeros[0]\nfor numero in numeros:\n    if numero < menor:\n        menor = numero"
+  },
+  {
+    "id": "repeticoes-medio-03",
+    "nivel": "medio",
+    "titulo": "Média sem zeros",
+    "enunciado": [
+      "Guarde em `media` a média dos números diferentes de zero da lista `notas`. Se não houver nenhum, guarde 0."
+    ],
+    "testes": [
+      { "dados": { "notas": [8, 0, 6] }, "ver": "media", "espera": 7.0 },
+      { "dados": { "notas": [10, 10] }, "ver": "media", "espera": 10.0 },
+      { "dados": { "notas": [0, 0] }, "ver": "media", "espera": 0 },
+      { "dados": { "notas": [] }, "ver": "media", "espera": 0 }
+    ],
+    "dicas": [
+      "Você precisa de dois acumuladores: a soma e a quantidade.",
+      "Antes de dividir, verifique se a quantidade é maior que zero."
+    ],
+    "solucao": "soma = 0\nquantidade = 0\nfor nota in notas:\n    if nota != 0:\n        soma += nota\n        quantidade += 1\nif quantidade > 0:\n    media = soma / quantidade\nelse:\n    media = 0"
+  },
+  {
+    "id": "repeticoes-medio-04",
+    "nivel": "medio",
+    "titulo": "Texto invertido",
+    "enunciado": [
+      "Guarde em `invertido` o conteúdo de `texto` de trás para frente. Use um laço, sem `[::-1]`."
+    ],
+    "testes": [
+      { "dados": { "texto": "python" }, "ver": "invertido", "espera": "nohtyp" },
+      { "dados": { "texto": "sol" }, "ver": "invertido", "espera": "los" },
+      { "dados": { "texto": "" }, "ver": "invertido", "espera": "" }
+    ],
+    "dicas": [
+      "Comece com um texto vazio e junte uma letra por vez.",
+      "Se cada letra nova entrar antes do que já existe, o texto sai invertido."
+    ],
+    "solucao": "invertido = \"\"\nfor letra in texto:\n    invertido = letra + invertido"
+  },
+  {
+    "id": "repeticoes-medio-05",
+    "nivel": "medio",
+    "titulo": "Fibonacci",
+    "enunciado": [
+      "Na sequência de Fibonacci, cada número é a soma dos dois anteriores: 0, 1, 1, 2, 3, 5... Crie `lista` com os `n` primeiros."
+    ],
+    "testes": [
+      { "dados": { "n": 7 }, "ver": "lista", "espera": [0, 1, 1, 2, 3, 5, 8] },
+      { "dados": { "n": 1 }, "ver": "lista", "espera": [0] },
+      { "dados": { "n": 2 }, "ver": "lista", "espera": [0, 1] },
+      { "dados": { "n": 10 }, "ver": "lista", "espera": [0, 1, 1, 2, 3, 5, 8, 13, 21, 34] }
+    ],
+    "dicas": [
+      "Guarde os dois próximos valores em variáveis que começam em 0 e 1.",
+      "A cada volta, acrescente o primeiro e avance: `a, b = b, a + b`."
+    ],
+    "solucao": "lista = []\na, b = 0, 1\nfor i in range(n):\n    lista.append(a)\n    a, b = b, a + b"
+  },
+  {
+    "id": "repeticoes-medio-06",
+    "nivel": "medio",
+    "titulo": "Divisores",
+    "enunciado": [
+      "Crie a lista `divisores` com todos os números de 1 a `n` que dividem `n` sem deixar resto."
+    ],
+    "testes": [
+      { "dados": { "n": 12 }, "ver": "divisores", "espera": [1, 2, 3, 4, 6, 12] },
+      { "dados": { "n": 7 }, "ver": "divisores", "espera": [1, 7] },
+      { "dados": { "n": 1 }, "ver": "divisores", "espera": [1] },
+      { "dados": { "n": 16 }, "ver": "divisores", "espera": [1, 2, 4, 8, 16] }
+    ],
+    "dicas": ["Teste cada número de 1 até `n`.", "Se `n % i == 0`, o `i` é um divisor."],
+    "solucao": "divisores = []\nfor i in range(1, n + 1):\n    if n % i == 0:\n        divisores.append(i)"
+  },
+  {
+    "id": "repeticoes-medio-07",
+    "nivel": "medio",
+    "titulo": "Escada de asteriscos",
+    "enunciado": [
+      "Mostre uma escada com `n` linhas: a primeira tem um `*`, a segunda tem dois, e assim por diante."
+    ],
+    "testes": [
+      { "dados": { "n": 4 }, "saida": "*\n**\n***\n****" },
+      { "dados": { "n": 1 }, "saida": "*" },
+      { "dados": { "n": 6 }, "saida": "*\n**\n***\n****\n*****\n******" }
+    ],
+    "dicas": [
+      "O número de asteriscos é igual ao número da linha.",
+      "Multiplicar um texto repete o texto: `\"*\" * i`."
+    ],
+    "solucao": "for i in range(1, n + 1):\n    print(\"*\" * i)"
+  },
+  {
+    "id": "repeticoes-medio-08",
+    "nivel": "medio",
+    "titulo": "Somando algarismos",
+    "enunciado": [
+      "Guarde em `soma` a soma dos algarismos do inteiro `n`, que não é negativo. Use `while`."
+    ],
+    "testes": [
+      { "dados": { "n": 123 }, "ver": "soma", "espera": 6 },
+      { "dados": { "n": 9 }, "ver": "soma", "espera": 9 },
+      { "dados": { "n": 1005 }, "ver": "soma", "espera": 6 },
+      { "dados": { "n": 0 }, "ver": "soma", "espera": 0 }
+    ],
+    "dicas": [
+      "`% 10` pega o último algarismo e `// 10` o remove.",
+      "Repita enquanto o número for maior que zero."
+    ],
+    "solucao": "soma = 0\nwhile n > 0:\n    soma += n % 10\n    n //= 10"
+  },
+  {
+    "id": "repeticoes-medio-09",
+    "nivel": "medio",
+    "titulo": "O primeiro negativo",
+    "enunciado": [
+      "Guarde em `primeiro` o primeiro número negativo da lista `numeros`. Se não houver nenhum, guarde `None`."
+    ],
+    "testes": [
+      { "dados": { "numeros": [3, -2, 5, -8] }, "ver": "primeiro", "espera": -2 },
+      { "dados": { "numeros": [1, 2] }, "ver": "primeiro", "espera": null },
+      { "dados": { "numeros": [-1] }, "ver": "primeiro", "espera": -1 },
+      { "dados": { "numeros": [] }, "ver": "primeiro", "espera": null }
+    ],
+    "dicas": [
+      "Comece com `primeiro = None` e mude só se encontrar.",
+      "O `break` encerra o laço assim que achar o primeiro."
+    ],
+    "solucao": "primeiro = None\nfor numero in numeros:\n    if numero < 0:\n        primeiro = numero\n        break"
+  },
+  {
+    "id": "repeticoes-medio-10",
+    "nivel": "medio",
+    "titulo": "Nomes com vírgula",
+    "enunciado": [
+      "Junte os nomes da lista `nomes` em `texto`, separados por vírgula e espaço, sem vírgula no fim. Use um laço."
+    ],
+    "testes": [
+      {
+        "dados": { "nomes": ["Ana", "Beto", "Caio"] },
+        "ver": "texto",
+        "espera": "Ana, Beto, Caio"
+      },
+      { "dados": { "nomes": ["Ana"] }, "ver": "texto", "espera": "Ana" },
+      { "dados": { "nomes": [] }, "ver": "texto", "espera": "" }
+    ],
+    "dicas": [
+      "A vírgula só aparece entre os nomes. Decida quando colocá-la.",
+      "Antes de juntar um nome, acrescente `\", \"` se `texto` já não estiver vazio."
+    ],
+    "solucao": "texto = \"\"\nfor nome in nomes:\n    if texto != \"\":\n        texto += \", \"\n    texto += nome"
+  },
+  {
+    "id": "repeticoes-medio-11",
+    "nivel": "medio",
+    "titulo": "Palavras compridas",
+    "enunciado": ["Guarde em `quantas` o número de palavras de `frase` com mais de 4 letras."],
+    "testes": [
+      { "dados": { "frase": "o rato roeu a roupa do rei" }, "ver": "quantas", "espera": 1 },
+      { "dados": { "frase": "programar exige prática" }, "ver": "quantas", "espera": 3 },
+      { "dados": { "frase": "oi" }, "ver": "quantas", "espera": 0 }
+    ],
+    "dicas": [
+      "`.split()` transforma a frase em uma lista de palavras.",
+      "Percorra a lista e teste `len(palavra) > 4`."
+    ],
+    "solucao": "quantas = 0\nfor palavra in frase.split():\n    if len(palavra) > 4:\n        quantas += 1"
+  },
+  {
+    "id": "repeticoes-medio-12",
+    "nivel": "medio",
+    "titulo": "Dobrando até o limite",
+    "enunciado": [
+      "Crie `lista` com 1, 2, 4, 8 e assim por diante, sempre dobrando, sem passar de `limite`."
+    ],
+    "testes": [
+      { "dados": { "limite": 20 }, "ver": "lista", "espera": [1, 2, 4, 8, 16] },
+      { "dados": { "limite": 16 }, "ver": "lista", "espera": [1, 2, 4, 8, 16] },
+      { "dados": { "limite": 1 }, "ver": "lista", "espera": [1] }
+    ],
+    "dicas": [
+      "Não se sabe quantas voltas serão. Isso pede `while`.",
+      "Acrescente o valor atual e depois dobre, enquanto ele for menor ou igual ao limite."
+    ],
+    "solucao": "lista = []\nvalor = 1\nwhile valor <= limite:\n    lista.append(valor)\n    valor *= 2"
+  },
+  {
+    "id": "repeticoes-medio-13",
+    "nivel": "medio",
+    "titulo": "Removendo repetidos",
+    "enunciado": [
+      "Crie `unicos` com os itens da lista `itens` sem repetição, na ordem em que apareceram primeiro."
+    ],
+    "testes": [
+      { "dados": { "itens": [1, 2, 1, 3, 2] }, "ver": "unicos", "espera": [1, 2, 3] },
+      { "dados": { "itens": ["a", "a"] }, "ver": "unicos", "espera": ["a"] },
+      { "dados": { "itens": [] }, "ver": "unicos", "espera": [] }
+    ],
+    "dicas": [
+      "Um `set` não garante a ordem. Monte uma lista nova.",
+      "Só acrescente o item se ele ainda não estiver em `unicos`: `not in`."
+    ],
+    "solucao": "unicos = []\nfor item in itens:\n    if item not in unicos:\n        unicos.append(item)"
+  },
+  {
+    "id": "repeticoes-medio-14",
+    "nivel": "medio",
+    "titulo": "Em que posição?",
+    "enunciado": [
+      "Guarde em `posicao` a posição da primeira ocorrência de `alvo` na lista `itens`, contando do zero. Se não existir, guarde -1. Use um laço, sem `.index()`."
+    ],
+    "testes": [
+      { "dados": { "itens": ["a", "b", "c"], "alvo": "c" }, "ver": "posicao", "espera": 2 },
+      { "dados": { "itens": ["a", "b"], "alvo": "z" }, "ver": "posicao", "espera": -1 },
+      { "dados": { "itens": ["x", "y", "x"], "alvo": "x" }, "ver": "posicao", "espera": 0 }
+    ],
+    "dicas": [
+      "Comece com `posicao = -1`.",
+      "Percorra as posições com `range(len(itens))` e pare com `break` ao encontrar."
+    ],
+    "solucao": "posicao = -1\nfor i in range(len(itens)):\n    if itens[i] == alvo:\n        posicao = i\n        break"
+  },
+  {
+    "id": "repeticoes-medio-15",
+    "nivel": "medio",
+    "titulo": "Só os aprovados",
+    "enunciado": [
+      "O dicionário `notas` liga nomes a notas. Crie `aprovados` com os nomes de quem tirou 6 ou mais, na ordem do dicionário."
+    ],
+    "testes": [
+      {
+        "dados": { "notas": { "Ana": 8, "Beto": 5, "Caio": 6 } },
+        "ver": "aprovados",
+        "espera": ["Ana", "Caio"]
+      },
+      { "dados": { "notas": { "Duda": 2 } }, "ver": "aprovados", "espera": [] },
+      {
+        "dados": { "notas": { "Eva": 10, "Gil": 9 } },
+        "ver": "aprovados",
+        "espera": ["Eva", "Gil"]
+      }
+    ],
+    "dicas": [
+      "`.items()` entrega a chave e o valor a cada volta.",
+      "O modelo é `for nome, nota in notas.items():`."
+    ],
+    "solucao": "aprovados = []\nfor nome, nota in notas.items():\n    if nota >= 6:\n        aprovados.append(nome)"
+  },
+  {
+    "id": "repeticoes-medio-16",
+    "nivel": "medio",
+    "titulo": "Quanto tempo para dobrar?",
+    "enunciado": [
+      "Um investimento de `valor` cresce 10% ao ano. Conte em `anos` quantos anos inteiros ele leva para chegar a `meta` ou passar dela."
+    ],
+    "testes": [
+      { "dados": { "valor": 100, "meta": 200 }, "ver": "anos", "espera": 8 },
+      { "dados": { "valor": 100, "meta": 100 }, "ver": "anos", "espera": 0 },
+      { "dados": { "valor": 50, "meta": 500 }, "ver": "anos", "espera": 25 }
+    ],
+    "dicas": [
+      "Repita enquanto o valor for menor que a meta.",
+      "A cada volta, multiplique por 1.1 e some 1 ao contador."
+    ],
+    "solucao": "anos = 0\nwhile valor < meta:\n    valor *= 1.1\n    anos += 1"
+  },
+  {
+    "id": "repeticoes-medio-17",
+    "nivel": "medio",
+    "titulo": "Quantos algarismos?",
+    "enunciado": [
+      "Guarde em `quantidade` o número de algarismos do inteiro positivo `n`. Use `while`, sem converter para texto."
+    ],
+    "testes": [
+      { "dados": { "n": 7 }, "ver": "quantidade", "espera": 1 },
+      { "dados": { "n": 1234 }, "ver": "quantidade", "espera": 4 },
+      { "dados": { "n": 100 }, "ver": "quantidade", "espera": 3 }
+    ],
+    "dicas": [
+      "Cada divisão inteira por 10 elimina um algarismo.",
+      "Conte quantas vezes dá para fazer `n //= 10` até chegar a zero."
+    ],
+    "solucao": "quantidade = 0\nwhile n > 0:\n    quantidade += 1\n    n //= 10"
+  },
+  {
+    "id": "repeticoes-medio-18",
+    "nivel": "medio",
+    "titulo": "Somando duas listas",
+    "enunciado": [
+      "As listas `a` e `b` têm o mesmo tamanho. Crie `somas` com a soma dos itens de mesma posição."
+    ],
+    "testes": [
+      { "dados": { "a": [1, 2, 3], "b": [10, 20, 30] }, "ver": "somas", "espera": [11, 22, 33] },
+      { "dados": { "a": [5], "b": [-5] }, "ver": "somas", "espera": [0] },
+      { "dados": { "a": [], "b": [] }, "ver": "somas", "espera": [] }
+    ],
+    "dicas": [
+      "Você precisa percorrer as duas ao mesmo tempo.",
+      "`zip(a, b)` entrega um item de cada: `for x, y in zip(a, b):`."
+    ],
+    "solucao": "somas = []\nfor x, y in zip(a, b):\n    somas.append(x + y)"
+  },
+  {
+    "id": "repeticoes-medio-19",
+    "nivel": "medio",
+    "titulo": "Grade de pontos",
+    "enunciado": [
+      "Mostre uma grade com `linhas` linhas e `colunas` colunas. Nas bordas use `#` e no interior use `.`."
+    ],
+    "testes": [
+      { "dados": { "linhas": 4, "colunas": 5 }, "saida": "#####\n#...#\n#...#\n#####" },
+      { "dados": { "linhas": 2, "colunas": 3 }, "saida": "###\n###" },
+      { "dados": { "linhas": 3, "colunas": 3 }, "saida": "###\n#.#\n###" }
+    ],
+    "dicas": [
+      "Use um laço para as linhas e outro, dentro dele, para as colunas.",
+      "Está na borda quem tem linha ou coluna igual à primeira ou à última posição. Monte um texto por linha."
+    ],
+    "solucao": "for l in range(linhas):\n    texto = \"\"\n    for c in range(colunas):\n        if l in (0, linhas - 1) or c in (0, colunas - 1):\n            texto += \"#\"\n        else:\n            texto += \".\"\n    print(texto)"
+  },
+  {
+    "id": "repeticoes-medio-20",
+    "nivel": "medio",
+    "titulo": "Pulando múltiplos de 3",
+    "enunciado": ["Mostre os números de 1 até `n`, um por linha, pulando os múltiplos de 3."],
+    "testes": [
+      { "dados": { "n": 7 }, "saida": "1\n2\n4\n5\n7" },
+      { "dados": { "n": 3 }, "saida": "1\n2" },
+      { "dados": { "n": 10 }, "saida": "1\n2\n4\n5\n7\n8\n10" }
+    ],
+    "dicas": [
+      "O `continue` pula para a próxima volta do laço.",
+      "Se `i % 3 == 0`, use `continue` antes do `print`."
+    ],
+    "solucao": "for i in range(1, n + 1):\n    if i % 3 == 0:\n        continue\n    print(i)"
+  },
+  {
+    "id": "repeticoes-dificil-01",
+    "nivel": "dificil",
+    "titulo": "Números primos",
+    "enunciado": [
+      "Um primo é maior que 1 e só é divisível por 1 e por ele mesmo. Crie `primos` com todos os primos até `n`."
+    ],
+    "testes": [
+      { "dados": { "n": 10 }, "ver": "primos", "espera": [2, 3, 5, 7] },
+      { "dados": { "n": 2 }, "ver": "primos", "espera": [2] },
+      { "dados": { "n": 1 }, "ver": "primos", "espera": [] },
+      { "dados": { "n": 30 }, "ver": "primos", "espera": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29] }
+    ],
+    "dicas": [
+      "Para cada número, procure um divisor entre 2 e ele menos 1.",
+      "Um `for` pode ter `else`, que só roda se o laço terminar sem `break`."
+    ],
+    "solucao": "primos = []\nfor numero in range(2, n + 1):\n    for divisor in range(2, numero):\n        if numero % divisor == 0:\n            break\n    else:\n        primos.append(numero)"
+  },
+  {
+    "id": "repeticoes-dificil-02",
+    "nivel": "dificil",
+    "titulo": "Fatores primos",
+    "enunciado": [
+      "Decomponha `n`, que é maior que 1, em fatores primos, em ordem crescente. O 12 vira `[2, 2, 3]`. Guarde em `fatores`."
+    ],
+    "testes": [
+      { "dados": { "n": 12 }, "ver": "fatores", "espera": [2, 2, 3] },
+      { "dados": { "n": 7 }, "ver": "fatores", "espera": [7] },
+      { "dados": { "n": 100 }, "ver": "fatores", "espera": [2, 2, 5, 5] },
+      { "dados": { "n": 64 }, "ver": "fatores", "espera": [2, 2, 2, 2, 2, 2] }
+    ],
+    "dicas": [
+      "Comece pelo divisor 2 e use-o enquanto a divisão for exata.",
+      "Quando não for exata, passe para o próximo divisor. Pare quando `n` chegar a 1."
+    ],
+    "solucao": "fatores = []\ndivisor = 2\nwhile n > 1:\n    if n % divisor == 0:\n        fatores.append(divisor)\n        n //= divisor\n    else:\n        divisor += 1"
+  },
+  {
+    "id": "repeticoes-dificil-03",
+    "nivel": "dificil",
+    "titulo": "Conjectura de Collatz",
+    "enunciado": [
+      "Se `n` for par, divida por 2. Se for ímpar, multiplique por 3 e some 1. Repita até chegar a 1. Guarde em `passos` quantas vezes isso foi feito."
+    ],
+    "testes": [
+      { "dados": { "n": 6 }, "ver": "passos", "espera": 8 },
+      { "dados": { "n": 1 }, "ver": "passos", "espera": 0 },
+      { "dados": { "n": 8 }, "ver": "passos", "espera": 3 },
+      { "dados": { "n": 27 }, "ver": "passos", "espera": 111 }
+    ],
+    "dicas": [
+      "Repita enquanto `n` for diferente de 1.",
+      "Use `//` na divisão, para continuar com inteiros."
+    ],
+    "solucao": "passos = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n //= 2\n    else:\n        n = n * 3 + 1\n    passos += 1"
+  },
+  {
+    "id": "repeticoes-dificil-04",
+    "nivel": "dificil",
+    "titulo": "Maior divisor comum",
+    "enunciado": [
+      "Guarde em `mdc` o maior número que divide `a` e `b` sem deixar resto. Os dois são positivos. Não use o módulo `math`."
+    ],
+    "testes": [
+      { "dados": { "a": 12, "b": 18 }, "ver": "mdc", "espera": 6 },
+      { "dados": { "a": 7, "b": 5 }, "ver": "mdc", "espera": 1 },
+      { "dados": { "a": 100, "b": 25 }, "ver": "mdc", "espera": 25 },
+      { "dados": { "a": 9, "b": 9 }, "ver": "mdc", "espera": 9 }
+    ],
+    "dicas": [
+      "O método de Euclides troca o par (a, b) por (b, resto de a por b).",
+      "Repita enquanto `b` não for zero: `a, b = b, a % b`. O resultado fica em `a`."
+    ],
+    "solucao": "while b != 0:\n    a, b = b, a % b\nmdc = a"
+  },
+  {
+    "id": "repeticoes-dificil-05",
+    "nivel": "dificil",
+    "titulo": "Ordenação manual",
+    "enunciado": [
+      "Crie `ordenada` com os números da lista `numeros` em ordem crescente. Não use `sorted()` nem `.sort()`."
+    ],
+    "testes": [
+      { "dados": { "numeros": [5, 2, 9, 1] }, "ver": "ordenada", "espera": [1, 2, 5, 9] },
+      { "dados": { "numeros": [3, 3, 1] }, "ver": "ordenada", "espera": [1, 3, 3] },
+      { "dados": { "numeros": [] }, "ver": "ordenada", "espera": [] },
+      { "dados": { "numeros": [1, 2, 3] }, "ver": "ordenada", "espera": [1, 2, 3] }
+    ],
+    "dicas": [
+      "Na ordenação por bolha, vizinhos fora de ordem trocam de lugar várias vezes.",
+      "Copie a lista com `numeros[:]` e use dois laços: um para as passadas, outro para os vizinhos."
+    ],
+    "solucao": "ordenada = numeros[:]\nfor passada in range(len(ordenada)):\n    for i in range(len(ordenada) - 1):\n        if ordenada[i] > ordenada[i + 1]:\n            ordenada[i], ordenada[i + 1] = ordenada[i + 1], ordenada[i]"
+  },
+  {
+    "id": "repeticoes-dificil-06",
+    "nivel": "dificil",
+    "titulo": "Frequência das letras",
+    "enunciado": [
+      "Crie o dicionário `contagem`, que liga cada letra de `palavra` à quantidade de vezes em que ela aparece."
+    ],
+    "testes": [
+      { "dados": { "palavra": "banana" }, "ver": "contagem", "espera": { "b": 1, "a": 3, "n": 2 } },
+      { "dados": { "palavra": "sol" }, "ver": "contagem", "espera": { "s": 1, "o": 1, "l": 1 } },
+      { "dados": { "palavra": "" }, "ver": "contagem", "espera": {} }
+    ],
+    "dicas": [
+      "Comece com `{}` e percorra a palavra.",
+      "`contagem.get(letra, 0)` devolve 0 quando a letra ainda não está no dicionário."
+    ],
+    "solucao": "contagem = {}\nfor letra in palavra:\n    contagem[letra] = contagem.get(letra, 0) + 1"
+  },
+  {
+    "id": "repeticoes-dificil-07",
+    "nivel": "dificil",
+    "titulo": "Matriz transposta",
+    "enunciado": [
+      "A `matriz` é uma lista de linhas do mesmo tamanho. Crie `transposta`, em que cada coluna vira uma linha."
+    ],
+    "testes": [
+      {
+        "dados": {
+          "matriz": [
+            [1, 2, 3],
+            [4, 5, 6]
+          ]
+        },
+        "ver": "transposta",
+        "espera": [
+          [1, 4],
+          [2, 5],
+          [3, 6]
+        ]
+      },
+      { "dados": { "matriz": [[1]] }, "ver": "transposta", "espera": [[1]] },
+      {
+        "dados": {
+          "matriz": [
+            [1, 2],
+            [3, 4],
+            [5, 6]
+          ]
+        },
+        "ver": "transposta",
+        "espera": [
+          [1, 3, 5],
+          [2, 4, 6]
+        ]
+      }
+    ],
+    "dicas": [
+      "O laço de fora percorre as colunas e o de dentro percorre as linhas.",
+      "A quantidade de colunas é `len(matriz[0])`."
+    ],
+    "solucao": "transposta = []\nfor c in range(len(matriz[0])):\n    nova = []\n    for linha in matriz:\n        nova.append(linha[c])\n    transposta.append(nova)"
+  },
+  {
+    "id": "repeticoes-dificil-08",
+    "nivel": "dificil",
+    "titulo": "Decimal para binário",
+    "enunciado": [
+      "Converta o inteiro `n`, que não é negativo, para binário e guarde como texto em `binario`. Não use `bin()` nem formatação pronta."
+    ],
+    "testes": [
+      { "dados": { "n": 5 }, "ver": "binario", "espera": "101" },
+      { "dados": { "n": 8 }, "ver": "binario", "espera": "1000" },
+      { "dados": { "n": 0 }, "ver": "binario", "espera": "0" },
+      { "dados": { "n": 255 }, "ver": "binario", "espera": "11111111" }
+    ],
+    "dicas": [
+      "Os restos das divisões por 2 dão os algarismos, do último para o primeiro.",
+      "Coloque cada resto na frente do texto. O zero precisa de um tratamento à parte."
+    ],
+    "solucao": "if n == 0:\n    binario = \"0\"\nelse:\n    binario = \"\"\nwhile n > 0:\n    binario = str(n % 2) + binario\n    n //= 2"
+  },
+  {
+    "id": "repeticoes-dificil-09",
+    "nivel": "dificil",
+    "titulo": "Pirâmide centralizada",
+    "enunciado": [
+      "Mostre uma pirâmide com `n` linhas. A primeira tem um `*`, e cada linha seguinte tem dois a mais. Centralize com espaços à esquerda."
+    ],
+    "testes": [
+      { "dados": { "n": 3 }, "saida": "  *\n ***\n*****" },
+      { "dados": { "n": 1 }, "saida": "*" },
+      { "dados": { "n": 5 }, "saida": "    *\n   ***\n  *****\n *******\n*********" }
+    ],
+    "dicas": [
+      "Na linha `i`, contando de 1, há `2 * i - 1` asteriscos.",
+      "Os espaços à esquerda diminuem: `n - i` em cada linha."
+    ],
+    "solucao": "for i in range(1, n + 1):\n    print(\" \" * (n - i) + \"*\" * (2 * i - 1))"
+  },
+  {
+    "id": "repeticoes-dificil-10",
+    "nivel": "dificil",
+    "titulo": "Somando as diagonais",
+    "enunciado": [
+      "A `matriz` é quadrada. Guarde em `principal` a soma da diagonal que começa no canto superior esquerdo e em `secundaria` a da que começa no superior direito."
+    ],
+    "testes": [
+      {
+        "dados": {
+          "matriz": [
+            [1, 2, 3],
+            [4, 5, 6],
+            [7, 8, 9]
+          ]
+        },
+        "ver": "(principal, secundaria)",
+        "espera": [15, 15]
+      },
+      {
+        "dados": {
+          "matriz": [
+            [2, 0],
+            [5, 3]
+          ]
+        },
+        "ver": "(principal, secundaria)",
+        "espera": [5, 5]
+      },
+      { "dados": { "matriz": [[7]] }, "ver": "(principal, secundaria)", "espera": [7, 7] }
+    ],
+    "dicas": [
+      "Um único laço basta, porque cada linha tem um item de cada diagonal.",
+      "Na linha `i`, as posições são `i` e `len(matriz) - 1 - i`."
+    ],
+    "solucao": "principal = 0\nsecundaria = 0\nfor i in range(len(matriz)):\n    principal += matriz[i][i]\n    secundaria += matriz[i][len(matriz) - 1 - i]"
+  },
+  {
+    "id": "repeticoes-dificil-11",
+    "nivel": "dificil",
+    "titulo": "Maior sequência",
+    "enunciado": [
+      "Guarde em `maior` o tamanho da maior sequência de valores iguais e seguidos na lista `valores`. Para uma lista vazia, guarde 0."
+    ],
+    "testes": [
+      { "dados": { "valores": [1, 1, 2, 2, 2, 3] }, "ver": "maior", "espera": 3 },
+      { "dados": { "valores": [1, 2, 3] }, "ver": "maior", "espera": 1 },
+      { "dados": { "valores": [] }, "ver": "maior", "espera": 0 },
+      { "dados": { "valores": [5, 5, 1, 5] }, "ver": "maior", "espera": 2 },
+      { "dados": { "valores": [0, 4, 4, 4, 4] }, "ver": "maior", "espera": 4 }
+    ],
+    "dicas": [
+      "Conte a sequência atual e recomece em 1 quando o valor mudar.",
+      "Compare a sequência atual com a maior a cada volta, para não perder a do final da lista."
+    ],
+    "solucao": "maior = 0\natual = 0\nfor i in range(len(valores)):\n    if i > 0 and valores[i] == valores[i - 1]:\n        atual += 1\n    else:\n        atual = 1\n    if atual > maior:\n        maior = atual"
+  },
+  {
+    "id": "repeticoes-dificil-12",
+    "nivel": "dificil",
+    "titulo": "Medalha de prata",
+    "enunciado": [
+      "Guarde em `segundo` o segundo maior valor distinto da lista `numeros`. Se não existir, guarde `None`."
+    ],
+    "testes": [
+      { "dados": { "numeros": [4, 9, 7] }, "ver": "segundo", "espera": 7 },
+      { "dados": { "numeros": [9, 9, 3] }, "ver": "segundo", "espera": 3 },
+      { "dados": { "numeros": [5, 5] }, "ver": "segundo", "espera": null },
+      { "dados": { "numeros": [-1, -5] }, "ver": "segundo", "espera": -5 },
+      { "dados": { "numeros": [2] }, "ver": "segundo", "espera": null }
+    ],
+    "dicas": [
+      "Mantenha duas variáveis: o maior e o segundo. As duas podem começar em `None`.",
+      "Ao achar um novo maior, o antigo vira segundo. Ignore valores iguais ao maior."
+    ],
+    "solucao": "maior = None\nsegundo = None\nfor numero in numeros:\n    if maior is None or numero > maior:\n        segundo = maior\n        maior = numero\n    elif numero != maior and (segundo is None or numero > segundo):\n        segundo = numero"
+  },
+  {
+    "id": "repeticoes-dificil-13",
+    "nivel": "dificil",
+    "titulo": "Compactando texto",
+    "enunciado": [
+      "Compacte `texto` trocando cada sequência de letras iguais pela letra e a quantidade. O texto `aaabb` vira `a3b2`. Guarde em `compacto`."
+    ],
+    "testes": [
+      { "dados": { "texto": "aaabb" }, "ver": "compacto", "espera": "a3b2" },
+      { "dados": { "texto": "abc" }, "ver": "compacto", "espera": "a1b1c1" },
+      { "dados": { "texto": "" }, "ver": "compacto", "espera": "" },
+      { "dados": { "texto": "aabaa" }, "ver": "compacto", "espera": "a2b1a2" }
+    ],
+    "dicas": [
+      "Conte a sequência atual e escreva quando a letra mudar.",
+      "Uma sequência acaba na última posição ou quando a próxima letra é diferente."
+    ],
+    "solucao": "compacto = \"\"\nquantidade = 0\nfor i in range(len(texto)):\n    quantidade += 1\n    if i == len(texto) - 1 or texto[i + 1] != texto[i]:\n        compacto += texto[i] + str(quantidade)\n        quantidade = 0"
+  },
+  {
+    "id": "repeticoes-dificil-14",
+    "nivel": "dificil",
+    "titulo": "Pares que somam",
+    "enunciado": [
+      "Crie `pares` com todos os pares de itens da lista `numeros` cuja soma é `alvo`. Cada par é uma lista na ordem em que os números aparecem, como `[1, 5]`."
+    ],
+    "testes": [
+      {
+        "dados": { "numeros": [1, 2, 4, 5], "alvo": 6 },
+        "ver": "pares",
+        "espera": [
+          [1, 5],
+          [2, 4]
+        ]
+      },
+      { "dados": { "numeros": [3, 3], "alvo": 6 }, "ver": "pares", "espera": [[3, 3]] },
+      { "dados": { "numeros": [1, 2], "alvo": 10 }, "ver": "pares", "espera": [] },
+      {
+        "dados": { "numeros": [5, 0, -5, 10], "alvo": 5 },
+        "ver": "pares",
+        "espera": [
+          [5, 0],
+          [-5, 10]
+        ]
+      }
+    ],
+    "dicas": [
+      "Para cada número, percorra apenas os que vêm depois dele.",
+      "O segundo laço começa em `i + 1`, o que evita repetir pares e usar o mesmo item duas vezes."
+    ],
+    "solucao": "pares = []\nfor i in range(len(numeros)):\n    for j in range(i + 1, len(numeros)):\n        if numeros[i] + numeros[j] == alvo:\n            pares.append([numeros[i], numeros[j]])"
+  },
+  {
+    "id": "repeticoes-dificil-15",
+    "nivel": "dificil",
+    "titulo": "Triângulo de Pascal",
+    "enunciado": [
+      "Cada linha do triângulo começa e termina em 1, e cada número do meio é a soma dos dois acima: `[1]`, `[1, 1]`, `[1, 2, 1]`... Guarde em `linha` a linha de número `n`, contando do 0."
+    ],
+    "testes": [
+      { "dados": { "n": 0 }, "ver": "linha", "espera": [1] },
+      { "dados": { "n": 1 }, "ver": "linha", "espera": [1, 1] },
+      { "dados": { "n": 2 }, "ver": "linha", "espera": [1, 2, 1] },
+      { "dados": { "n": 4 }, "ver": "linha", "espera": [1, 4, 6, 4, 1] },
+      { "dados": { "n": 6 }, "ver": "linha", "espera": [1, 6, 15, 20, 15, 6, 1] }
+    ],
+    "dicas": [
+      "Comece com `[1]` e construa a próxima linha `n` vezes.",
+      "Some cada vizinho da linha atual e coloque 1 nas duas pontas."
+    ],
+    "solucao": "linha = [1]\nfor passo in range(n):\n    nova = [1]\n    for i in range(len(linha) - 1):\n        nova.append(linha[i] + linha[i + 1])\n    nova.append(1)\n    linha = nova"
+  },
+  {
+    "id": "repeticoes-dificil-16",
+    "nivel": "dificil",
+    "titulo": "Número perfeito",
+    "enunciado": [
+      "Um número perfeito é igual à soma dos seus divisores menores que ele. O 6 é perfeito: 1 + 2 + 3. Crie `perfeitos` com todos até `limite`."
+    ],
+    "testes": [
+      { "dados": { "limite": 30 }, "ver": "perfeitos", "espera": [6, 28] },
+      { "dados": { "limite": 5 }, "ver": "perfeitos", "espera": [] },
+      { "dados": { "limite": 500 }, "ver": "perfeitos", "espera": [6, 28, 496] }
+    ],
+    "dicas": [
+      "Para cada número, some os divisores em um laço interno.",
+      "A soma precisa voltar a zero a cada número testado."
+    ],
+    "solucao": "perfeitos = []\nfor numero in range(2, limite + 1):\n    soma = 0\n    for i in range(1, numero):\n        if numero % i == 0:\n            soma += i\n    if soma == numero:\n        perfeitos.append(numero)"
+  },
+  {
+    "id": "repeticoes-dificil-17",
+    "nivel": "dificil",
+    "titulo": "Cifra de César",
+    "enunciado": [
+      "Troque cada letra de `texto` pela que vem `chave` posições depois no alfabeto, voltando ao `a` após o `z`. O texto só tem letras minúsculas sem acento e espaços, que não mudam. Guarde em `cifrado`."
+    ],
+    "testes": [
+      { "dados": { "texto": "abc", "chave": 1 }, "ver": "cifrado", "espera": "bcd" },
+      { "dados": { "texto": "xyz", "chave": 3 }, "ver": "cifrado", "espera": "abc" },
+      { "dados": { "texto": "ola mundo", "chave": 5 }, "ver": "cifrado", "espera": "tqf rzsit" },
+      { "dados": { "texto": "oi", "chave": 26 }, "ver": "cifrado", "espera": "oi" }
+    ],
+    "dicas": [
+      "Guarde o alfabeto em um texto e encontre a posição de cada letra com `.index()`.",
+      "A nova posição é `(posicao + chave) % 26`. O resto faz a volta."
+    ],
+    "solucao": "alfabeto = \"abcdefghijklmnopqrstuvwxyz\"\ncifrado = \"\"\nfor letra in texto:\n    if letra == \" \":\n        cifrado += \" \"\n    else:\n        posicao = alfabeto.index(letra)\n        cifrado += alfabeto[(posicao + chave) % 26]"
+  },
+  {
+    "id": "repeticoes-dificil-18",
+    "nivel": "dificil",
+    "titulo": "Média móvel",
+    "enunciado": [
+      "Crie `medias` com a média de cada grupo de 3 números seguidos da lista `valores`. A lista `[1, 2, 3, 4]` gera `[2.0, 3.0]`. Com menos de 3 números, o resultado é uma lista vazia."
+    ],
+    "testes": [
+      { "dados": { "valores": [1, 2, 3, 4] }, "ver": "medias", "espera": [2.0, 3.0] },
+      { "dados": { "valores": [10, 20, 60] }, "ver": "medias", "espera": [30.0] },
+      { "dados": { "valores": [5, 5] }, "ver": "medias", "espera": [] },
+      { "dados": { "valores": [0, 3, 6, 0, 3] }, "ver": "medias", "espera": [3.0, 3.0, 3.0] }
+    ],
+    "dicas": [
+      "O primeiro grupo começa na posição 0 e o último na posição `len(valores) - 3`.",
+      "O grupo que começa em `i` é `valores[i:i + 3]`."
+    ],
+    "solucao": "medias = []\nfor i in range(len(valores) - 2):\n    medias.append(sum(valores[i:i + 3]) / 3)"
+  },
+  {
+    "id": "repeticoes-dificil-19",
+    "nivel": "dificil",
+    "titulo": "Intercalando listas",
+    "enunciado": [
+      "Crie `misturada` alternando itens de `a` e de `b`, começando por `a`. Quando uma lista acabar, coloque o que sobrou da outra."
+    ],
+    "testes": [
+      {
+        "dados": { "a": [1, 3, 5], "b": [2, 4, 6] },
+        "ver": "misturada",
+        "espera": [1, 2, 3, 4, 5, 6]
+      },
+      { "dados": { "a": [1], "b": [2, 3, 4] }, "ver": "misturada", "espera": [1, 2, 3, 4] },
+      { "dados": { "a": [1, 2, 3], "b": [] }, "ver": "misturada", "espera": [1, 2, 3] },
+      { "dados": { "a": [], "b": [7] }, "ver": "misturada", "espera": [7] }
+    ],
+    "dicas": [
+      "Percorra até o tamanho da lista maior, que você obtém com `max()`.",
+      "Antes de acrescentar, confira se a posição ainda existe: `i < len(a)`."
+    ],
+    "solucao": "misturada = []\nfor i in range(max(len(a), len(b))):\n    if i < len(a):\n        misturada.append(a[i])\n    if i < len(b):\n        misturada.append(b[i])"
+  },
+  {
+    "id": "repeticoes-dificil-20",
+    "nivel": "dificil",
+    "titulo": "Melhor trecho",
+    "enunciado": [
+      "Guarde em `melhor` a maior soma possível de um trecho de itens seguidos da lista `numeros`, que nunca está vazia. O trecho precisa ter pelo menos um item."
+    ],
+    "testes": [
+      { "dados": { "numeros": [2, -5, 4, -1, 3, -6] }, "ver": "melhor", "espera": 6 },
+      { "dados": { "numeros": [-3, -1, -7] }, "ver": "melhor", "espera": -1 },
+      { "dados": { "numeros": [1, 2, 3] }, "ver": "melhor", "espera": 6 },
+      { "dados": { "numeros": [5] }, "ver": "melhor", "espera": 5 }
+    ],
+    "dicas": [
+      "Testar todos os começos e fins com dois laços já resolve.",
+      "Uma forma rápida: a cada número, decida entre continuar o trecho atual ou recomeçar nele."
+    ],
+    "solucao": "melhor = numeros[0]\natual = numeros[0]\nfor numero in numeros[1:]:\n    atual = max(numero, atual + numero)\n    melhor = max(melhor, atual)"
+  }
+]

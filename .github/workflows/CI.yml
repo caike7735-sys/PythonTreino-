@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar as dependências
+        run: npm ci
+
+      - name: Conferir a formatação (Prettier)
+        run: npm run format:check
+
+      - name: Procurar problemas no código (ESLint)
+        run: npm run lint
+
+      # Roda as soluções de todos os exercícios em Python e testa a interface.
+      - name: Executar os testes
+        run: npm test
+
+      - name: Gerar a versão final
+        run: npm run build
+
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      JWT_SECRET: somente-para-os-testes-do-ci-0123456789
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+
+      - name: Instalar as dependências
+        run: pip install -r requirements-dev.txt
+
+      - name: Executar os testes
+        run: python -m pytest -q

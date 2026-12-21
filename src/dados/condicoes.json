@@ -1,0 +1,1297 @@
+[
+  {
+    "id": "maioridade",
+    "nivel": "facil",
+    "titulo": "Maior de idade",
+    "enunciado": [
+      "A variável `idade` já existe. Mostre `Maior de idade` se ela for 18 ou mais. Caso contrário, mostre `Menor de idade`."
+    ],
+    "testes": [
+      { "dados": { "idade": 20 }, "saida": "Maior de idade" },
+      { "dados": { "idade": 18 }, "saida": "Maior de idade" },
+      { "dados": { "idade": 17 }, "saida": "Menor de idade" }
+    ],
+    "dicas": [
+      "Há dois caminhos possíveis: use `if` para um e `else` para o outro.",
+      "Quem tem exatamente 18 já é maior de idade. Qual comparação inclui o 18?",
+      "As linhas do `if` e do `else` terminam com `:` e o `print` fica recuado embaixo de cada uma."
+    ],
+    "solucao": "if idade >= 18:\n    print(\"Maior de idade\")\nelse:\n    print(\"Menor de idade\")"
+  },
+  {
+    "id": "sinal",
+    "nivel": "facil",
+    "titulo": "Positivo, negativo ou zero",
+    "enunciado": [
+      "A variável `numero` já existe. Mostre `positivo`, `negativo` ou `zero`, conforme o valor dela."
+    ],
+    "testes": [
+      { "dados": { "numero": 8 }, "saida": "positivo" },
+      { "dados": { "numero": -3 }, "saida": "negativo" },
+      { "dados": { "numero": 0 }, "saida": "zero" }
+    ],
+    "dicas": [
+      "Agora são três caminhos. Entre o `if` e o `else` cabe um `elif`.",
+      "Teste se é maior que zero e depois se é menor que zero. O que sobra?",
+      "A estrutura é `if ...:`, `elif ...:` e `else:`, com um `print` recuado em cada parte."
+    ],
+    "solucao": "if numero > 0:\n    print(\"positivo\")\nelif numero < 0:\n    print(\"negativo\")\nelse:\n    print(\"zero\")"
+  },
+  {
+    "id": "condicoes-facil-01",
+    "nivel": "facil",
+    "titulo": "Par ou ímpar",
+    "enunciado": ["Mostre `par` se `numero` for par. Caso contrário, mostre `ímpar`."],
+    "testes": [
+      { "dados": { "numero": 4 }, "saida": "par" },
+      { "dados": { "numero": 7 }, "saida": "ímpar" },
+      { "dados": { "numero": 0 }, "saida": "par" }
+    ],
+    "dicas": [
+      "O resto da divisão por 2 diz se o número é par.",
+      "Use `if numero % 2 == 0:` e, para o outro caso, `else:`."
+    ],
+    "solucao": "if numero % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"ímpar\")"
+  },
+  {
+    "id": "condicoes-facil-02",
+    "nivel": "facil",
+    "titulo": "Senha correta",
+    "enunciado": [
+      "A senha certa é `python123`. Mostre `Acesso liberado` se `senha` estiver certa. Caso contrário, mostre `Senha incorreta`."
+    ],
+    "testes": [
+      { "dados": { "senha": "python123" }, "saida": "Acesso liberado" },
+      { "dados": { "senha": "Python123" }, "saida": "Senha incorreta" },
+      { "dados": { "senha": "" }, "saida": "Senha incorreta" }
+    ],
+    "dicas": [
+      "Compare com `==`, dois sinais de igual.",
+      "O texto `\"python123\"` vai entre aspas na comparação."
+    ],
+    "solucao": "if senha == \"python123\":\n    print(\"Acesso liberado\")\nelse:\n    print(\"Senha incorreta\")"
+  },
+  {
+    "id": "condicoes-facil-03",
+    "nivel": "facil",
+    "titulo": "O maior de dois",
+    "enunciado": ["Guarde em `maior` o maior valor entre `a` e `b`. Use `if`."],
+    "testes": [
+      { "dados": { "a": 3, "b": 8 }, "ver": "maior", "espera": 8 },
+      { "dados": { "a": 9, "b": 2 }, "ver": "maior", "espera": 9 },
+      { "dados": { "a": 5, "b": 5 }, "ver": "maior", "espera": 5 }
+    ],
+    "dicas": [
+      "Se `a` for maior que `b`, a resposta é `a`. E se não for?",
+      "Cada caminho do `if` guarda um valor em `maior`."
+    ],
+    "solucao": "if a > b:\n    maior = a\nelse:\n    maior = b"
+  },
+  {
+    "id": "condicoes-facil-04",
+    "nivel": "facil",
+    "titulo": "Passou ou não",
+    "enunciado": [
+      "Com `nota` 6 ou mais, guarde `aprovado` em `situacao`. Caso contrário, guarde `reprovado`."
+    ],
+    "testes": [
+      { "dados": { "nota": 8 }, "ver": "situacao", "espera": "aprovado" },
+      { "dados": { "nota": 6 }, "ver": "situacao", "espera": "aprovado" },
+      { "dados": { "nota": 5.9 }, "ver": "situacao", "espera": "reprovado" }
+    ],
+    "dicas": ["Exatamente 6 já aprova: use `>=`.", "Os textos vão entre aspas e em minúsculas."],
+    "solucao": "if nota >= 6:\n    situacao = \"aprovado\"\nelse:\n    situacao = \"reprovado\""
+  },
+  {
+    "id": "condicoes-facil-05",
+    "nivel": "facil",
+    "titulo": "Valor do frete",
+    "enunciado": [
+      "Compras de 100 reais ou mais têm frete 0. As outras pagam 15. Guarde o valor em `frete`, conforme o `total`."
+    ],
+    "testes": [
+      { "dados": { "total": 250 }, "ver": "frete", "espera": 0 },
+      { "dados": { "total": 100 }, "ver": "frete", "espera": 0 },
+      { "dados": { "total": 40 }, "ver": "frete", "espera": 15 }
+    ],
+    "dicas": ["São dois caminhos, cada um com um número.", "A condição é `total >= 100`."],
+    "solucao": "if total >= 100:\n    frete = 0\nelse:\n    frete = 15"
+  },
+  {
+    "id": "condicoes-facil-06",
+    "nivel": "facil",
+    "titulo": "Sem sinal",
+    "enunciado": [
+      "Guarde em `absoluto` o valor de `numero` sem o sinal negativo. Use `if`, sem a função `abs()`."
+    ],
+    "testes": [
+      { "dados": { "numero": -5 }, "ver": "absoluto", "espera": 5 },
+      { "dados": { "numero": 8 }, "ver": "absoluto", "espera": 8 },
+      { "dados": { "numero": 0 }, "ver": "absoluto", "espera": 0 }
+    ],
+    "dicas": [
+      "Só os negativos precisam mudar.",
+      "O oposto de um número é ele com um menos na frente: `-numero`."
+    ],
+    "solucao": "if numero < 0:\n    absoluto = -numero\nelse:\n    absoluto = numero"
+  },
+  {
+    "id": "condicoes-facil-07",
+    "nivel": "facil",
+    "titulo": "Semáforo de pedestre",
+    "enunciado": [
+      "Se `cor` for `verde`, mostre `Atravesse`. Para qualquer outra cor, mostre `Espere`."
+    ],
+    "testes": [
+      { "dados": { "cor": "verde" }, "saida": "Atravesse" },
+      { "dados": { "cor": "vermelho" }, "saida": "Espere" },
+      { "dados": { "cor": "amarelo" }, "saida": "Espere" }
+    ],
+    "dicas": [
+      "Só uma cor leva a um caminho. Todas as outras vão para o outro.",
+      "O `else` cobre todas as outras cores de uma vez."
+    ],
+    "solucao": "if cor == \"verde\":\n    print(\"Atravesse\")\nelse:\n    print(\"Espere\")"
+  },
+  {
+    "id": "condicoes-facil-08",
+    "nivel": "facil",
+    "titulo": "Vai chover?",
+    "enunciado": [
+      "A variável `chovendo` vale `True` ou `False`. Mostre `Leve guarda-chuva` se estiver chovendo. Caso contrário, mostre `Aproveite o sol`."
+    ],
+    "testes": [
+      { "dados": { "chovendo": true }, "saida": "Leve guarda-chuva" },
+      { "dados": { "chovendo": false }, "saida": "Aproveite o sol" }
+    ],
+    "dicas": [
+      "A variável já é uma condição pronta.",
+      "Basta `if chovendo:`, sem comparar com `True`."
+    ],
+    "solucao": "if chovendo:\n    print(\"Leve guarda-chuva\")\nelse:\n    print(\"Aproveite o sol\")"
+  },
+  {
+    "id": "condicoes-facil-09",
+    "nivel": "facil",
+    "titulo": "Radar",
+    "enunciado": [
+      "Mostre `Multado` se `velocidade` passar de 80. Caso contrário, mostre `Tudo certo`."
+    ],
+    "testes": [
+      { "dados": { "velocidade": 95 }, "saida": "Multado" },
+      { "dados": { "velocidade": 80 }, "saida": "Tudo certo" },
+      { "dados": { "velocidade": 60 }, "saida": "Tudo certo" }
+    ],
+    "dicas": ["A 80 ainda não há multa.", "Passar de 80 é `> 80`."],
+    "solucao": "if velocidade > 80:\n    print(\"Multado\")\nelse:\n    print(\"Tudo certo\")"
+  },
+  {
+    "id": "condicoes-facil-10",
+    "nivel": "facil",
+    "titulo": "O menor de dois",
+    "enunciado": ["Guarde em `menor` o menor valor entre `a` e `b`. Use `if`."],
+    "testes": [
+      { "dados": { "a": 3, "b": 8 }, "ver": "menor", "espera": 3 },
+      { "dados": { "a": 9, "b": 2 }, "ver": "menor", "espera": 2 },
+      { "dados": { "a": -1, "b": -5 }, "ver": "menor", "espera": -5 }
+    ],
+    "dicas": [
+      "Compare os dois e guarde o que ganhar a comparação.",
+      "Use `if a < b:` e um `else:`."
+    ],
+    "solucao": "if a < b:\n    menor = a\nelse:\n    menor = b"
+  },
+  {
+    "id": "condicoes-facil-11",
+    "nivel": "facil",
+    "titulo": "Desconto na compra",
+    "enunciado": [
+      "Compras acima de 200 reais ganham 10% de desconto. Guarde em `final` o valor a pagar pelo `total`."
+    ],
+    "testes": [
+      { "dados": { "total": 300 }, "ver": "final", "espera": 270.0 },
+      { "dados": { "total": 200 }, "ver": "final", "espera": 200 },
+      { "dados": { "total": 50 }, "ver": "final", "espera": 50 }
+    ],
+    "dicas": [
+      "Exatamente 200 não ganha desconto.",
+      "Pagar com 10% de desconto é multiplicar por 0.9."
+    ],
+    "solucao": "if total > 200:\n    final = total * 0.9\nelse:\n    final = total"
+  },
+  {
+    "id": "condicoes-facil-12",
+    "nivel": "facil",
+    "titulo": "Produto disponível",
+    "enunciado": ["Mostre `Esgotado` se `quantidade` for 0. Caso contrário, mostre `Disponível`."],
+    "testes": [
+      { "dados": { "quantidade": 0 }, "saida": "Esgotado" },
+      { "dados": { "quantidade": 5 }, "saida": "Disponível" },
+      { "dados": { "quantidade": 1 }, "saida": "Disponível" }
+    ],
+    "dicas": ["Compare com zero usando dois sinais de igual.", "Confira o acento em Disponível."],
+    "solucao": "if quantidade == 0:\n    print(\"Esgotado\")\nelse:\n    print(\"Disponível\")"
+  },
+  {
+    "id": "condicoes-facil-13",
+    "nivel": "facil",
+    "titulo": "Antes ou depois do almoço",
+    "enunciado": [
+      "Mostre `Bom dia` se `hora` for menor que 12. Caso contrário, mostre `Boa tarde`."
+    ],
+    "testes": [
+      { "dados": { "hora": 8 }, "saida": "Bom dia" },
+      { "dados": { "hora": 12 }, "saida": "Boa tarde" },
+      { "dados": { "hora": 15 }, "saida": "Boa tarde" }
+    ],
+    "dicas": ["Ao meio-dia já é tarde.", "A condição é `hora < 12`."],
+    "solucao": "if hora < 12:\n    print(\"Bom dia\")\nelse:\n    print(\"Boa tarde\")"
+  },
+  {
+    "id": "condicoes-facil-14",
+    "nivel": "facil",
+    "titulo": "Nome em branco",
+    "enunciado": [
+      "Se `nome` for um texto vazio, guarde `Visitante` em `exibido`. Caso contrário, guarde o próprio `nome`."
+    ],
+    "testes": [
+      { "dados": { "nome": "" }, "ver": "exibido", "espera": "Visitante" },
+      { "dados": { "nome": "Ana" }, "ver": "exibido", "espera": "Ana" },
+      { "dados": { "nome": "Beto" }, "ver": "exibido", "espera": "Beto" }
+    ],
+    "dicas": [
+      "Um texto vazio são duas aspas sem nada dentro.",
+      "No `else`, use a variável `nome` sem aspas."
+    ],
+    "solucao": "if nome == \"\":\n    exibido = \"Visitante\"\nelse:\n    exibido = nome"
+  },
+  {
+    "id": "condicoes-facil-15",
+    "nivel": "facil",
+    "titulo": "Já pode votar?",
+    "enunciado": [
+      "No Brasil, o voto é permitido a partir dos 16 anos. Mostre `Pode votar` ou `Não pode votar`, conforme a `idade`."
+    ],
+    "testes": [
+      { "dados": { "idade": 20 }, "saida": "Pode votar" },
+      { "dados": { "idade": 16 }, "saida": "Pode votar" },
+      { "dados": { "idade": 15 }, "saida": "Não pode votar" }
+    ],
+    "dicas": ["A partir dos 16 inclui o 16.", "Use `>=` e confira o til em Não."],
+    "solucao": "if idade >= 16:\n    print(\"Pode votar\")\nelse:\n    print(\"Não pode votar\")"
+  },
+  {
+    "id": "condicoes-facil-16",
+    "nivel": "facil",
+    "titulo": "Saque no caixa",
+    "enunciado": [
+      "Se `saque` couber no `saldo`, desconte do `saldo`. Se não couber, deixe o `saldo` como está."
+    ],
+    "testes": [
+      { "dados": { "saldo": 100, "saque": 30 }, "ver": "saldo", "espera": 70 },
+      { "dados": { "saldo": 100, "saque": 150 }, "ver": "saldo", "espera": 100 },
+      { "dados": { "saldo": 50, "saque": 50 }, "ver": "saldo", "espera": 0 }
+    ],
+    "dicas": [
+      "Nem todo `if` precisa de `else`. Aqui, no outro caso, nada muda.",
+      "Se `saque <= saldo`, faça `saldo = saldo - saque`."
+    ],
+    "solucao": "if saque <= saldo:\n    saldo -= saque"
+  },
+  {
+    "id": "condicoes-facil-17",
+    "nivel": "facil",
+    "titulo": "Água fervendo",
+    "enunciado": [
+      "A 100 graus ou mais, a água vira vapor. Guarde em `estado` o texto `vapor` ou `líquido`, conforme a `temperatura`."
+    ],
+    "testes": [
+      { "dados": { "temperatura": 120 }, "ver": "estado", "espera": "vapor" },
+      { "dados": { "temperatura": 100 }, "ver": "estado", "espera": "vapor" },
+      { "dados": { "temperatura": 25 }, "ver": "estado", "espera": "líquido" }
+    ],
+    "dicas": ["Exatamente 100 já é vapor.", "Cada caminho guarda um texto em `estado`."],
+    "solucao": "if temperatura >= 100:\n    estado = \"vapor\"\nelse:\n    estado = \"líquido\""
+  },
+  {
+    "id": "condicoes-facil-18",
+    "nivel": "facil",
+    "titulo": "Bônus de vendas",
+    "enunciado": [
+      "Quem faz 10 `vendas` ou mais ganha 200 reais além do `salario`. Guarde em `total` quanto a pessoa recebe."
+    ],
+    "testes": [
+      { "dados": { "salario": 2000, "vendas": 12 }, "ver": "total", "espera": 2200 },
+      { "dados": { "salario": 2000, "vendas": 10 }, "ver": "total", "espera": 2200 },
+      { "dados": { "salario": 1800, "vendas": 3 }, "ver": "total", "espera": 1800 }
+    ],
+    "dicas": [
+      "Comece com `total` igual ao salário.",
+      "Depois, se as vendas chegarem a 10, some 200."
+    ],
+    "solucao": "total = salario\nif vendas >= 10:\n    total += 200"
+  },
+  {
+    "id": "condicoes-facil-19",
+    "nivel": "facil",
+    "titulo": "Curta ou longa",
+    "enunciado": [
+      "Guarde em `tipo` o texto `longa` se `palavra` tiver mais de 6 letras. Caso contrário, guarde `curta`."
+    ],
+    "testes": [
+      { "dados": { "palavra": "computador" }, "ver": "tipo", "espera": "longa" },
+      { "dados": { "palavra": "python" }, "ver": "tipo", "espera": "curta" },
+      { "dados": { "palavra": "sol" }, "ver": "tipo", "espera": "curta" }
+    ],
+    "dicas": [
+      "`len(palavra)` dá a quantidade de letras.",
+      "Python tem 6 letras, então é curta: use `> 6`."
+    ],
+    "solucao": "if len(palavra) > 6:\n    tipo = \"longa\"\nelse:\n    tipo = \"curta\""
+  },
+  {
+    "id": "condicoes-facil-20",
+    "nivel": "facil",
+    "titulo": "Conta bloqueada",
+    "enunciado": [
+      "Com 3 `tentativas` ou mais, mostre `Bloqueado`. Caso contrário, mostre `Tente de novo`."
+    ],
+    "testes": [
+      { "dados": { "tentativas": 3 }, "saida": "Bloqueado" },
+      { "dados": { "tentativas": 1 }, "saida": "Tente de novo" },
+      { "dados": { "tentativas": 5 }, "saida": "Bloqueado" }
+    ],
+    "dicas": ["Três já bloqueia.", "A condição é `tentativas >= 3`."],
+    "solucao": "if tentativas >= 3:\n    print(\"Bloqueado\")\nelse:\n    print(\"Tente de novo\")"
+  },
+  {
+    "id": "maior3",
+    "nivel": "medio",
+    "titulo": "O maior de três",
+    "enunciado": [
+      "As variáveis `a`, `b` e `c` já existem. Guarde em `maior` o maior dos três valores. Tente usar `if`, sem a função `max()`."
+    ],
+    "testes": [
+      { "dados": { "a": 9, "b": 4, "c": 2 }, "ver": "maior", "espera": 9 },
+      { "dados": { "a": 1, "b": 8, "c": 3 }, "ver": "maior", "espera": 8 },
+      { "dados": { "a": 2, "b": 5, "c": 11 }, "ver": "maior", "espera": 11 },
+      { "dados": { "a": -5, "b": -2, "c": -9 }, "ver": "maior", "espera": -2 },
+      { "dados": { "a": 6, "b": 6, "c": 1 }, "ver": "maior", "espera": 6 }
+    ],
+    "dicas": [
+      "Comece supondo que `a` é o maior e depois confira os outros.",
+      "Se `b` for maior que o valor guardado em `maior`, atualize `maior`. Faça o mesmo com `c`.",
+      "Use dois `if` separados, não `elif`, porque as duas conferências precisam acontecer."
+    ],
+    "solucao": "maior = a\nif b > maior:\n    maior = b\nif c > maior:\n    maior = c"
+  },
+  {
+    "id": "conceito",
+    "nivel": "medio",
+    "titulo": "Nota em conceito",
+    "enunciado": [
+      "A variável `nota` já existe. Crie `conceito` com uma letra: `A` para 9 ou mais, `B` para 7 ou mais, `C` para 5 ou mais e `D` para o restante."
+    ],
+    "testes": [
+      { "dados": { "nota": 9.5 }, "ver": "conceito", "espera": "A" },
+      { "dados": { "nota": 9 }, "ver": "conceito", "espera": "A" },
+      { "dados": { "nota": 7 }, "ver": "conceito", "espera": "B" },
+      { "dados": { "nota": 6.9 }, "ver": "conceito", "espera": "C" },
+      { "dados": { "nota": 5 }, "ver": "conceito", "espera": "C" },
+      { "dados": { "nota": 2 }, "ver": "conceito", "espera": "D" }
+    ],
+    "dicas": [
+      "Use `if`, `elif` e `else`. O Python para na primeira condição verdadeira.",
+      "A ordem importa: comece pela nota mais alta e vá descendo.",
+      "Se chegou ao `elif nota >= 7`, você já sabe que a nota é menor que 9. Não precisa testar de novo."
+    ],
+    "solucao": "if nota >= 9:\n    conceito = \"A\"\nelif nota >= 7:\n    conceito = \"B\"\nelif nota >= 5:\n    conceito = \"C\"\nelse:\n    conceito = \"D\""
+  },
+  {
+    "id": "condicoes-medio-01",
+    "nivel": "medio",
+    "titulo": "Recuperação",
+    "enunciado": [
+      "Guarde em `situacao`: `aprovado` para `media` 7 ou mais, `recuperação` para 5 ou mais e `reprovado` para o restante."
+    ],
+    "testes": [
+      { "dados": { "media": 8 }, "ver": "situacao", "espera": "aprovado" },
+      { "dados": { "media": 7 }, "ver": "situacao", "espera": "aprovado" },
+      { "dados": { "media": 6.9 }, "ver": "situacao", "espera": "recuperação" },
+      { "dados": { "media": 5 }, "ver": "situacao", "espera": "recuperação" },
+      { "dados": { "media": 3 }, "ver": "situacao", "espera": "reprovado" }
+    ],
+    "dicas": [
+      "São três caminhos: `if`, `elif` e `else`.",
+      "Comece pela média mais alta. No `elif` você já sabe que ela é menor que 7."
+    ],
+    "solucao": "if media >= 7:\n    situacao = \"aprovado\"\nelif media >= 5:\n    situacao = \"recuperação\"\nelse:\n    situacao = \"reprovado\""
+  },
+  {
+    "id": "condicoes-medio-02",
+    "nivel": "medio",
+    "titulo": "Faixa etária",
+    "enunciado": [
+      "Guarde em `faixa`: `criança` para menos de 12 anos, `adolescente` para menos de 18, `adulto` para menos de 60 e `idoso` a partir de 60. Use a variável `idade`."
+    ],
+    "testes": [
+      { "dados": { "idade": 5 }, "ver": "faixa", "espera": "criança" },
+      { "dados": { "idade": 12 }, "ver": "faixa", "espera": "adolescente" },
+      { "dados": { "idade": 18 }, "ver": "faixa", "espera": "adulto" },
+      { "dados": { "idade": 59 }, "ver": "faixa", "espera": "adulto" },
+      { "dados": { "idade": 60 }, "ver": "faixa", "espera": "idoso" }
+    ],
+    "dicas": [
+      "São quatro caminhos: um `if`, dois `elif` e um `else`.",
+      "Teste na ordem do enunciado, sempre com `<`."
+    ],
+    "solucao": "if idade < 12:\n    faixa = \"criança\"\nelif idade < 18:\n    faixa = \"adolescente\"\nelif idade < 60:\n    faixa = \"adulto\"\nelse:\n    faixa = \"idoso\""
+  },
+  {
+    "id": "condicoes-medio-03",
+    "nivel": "medio",
+    "titulo": "Calculadora",
+    "enunciado": [
+      "A variável `operador` guarda `+`, `-`, `*` ou `/`. Faça a conta entre `a` e `b` e guarde em `resultado`."
+    ],
+    "testes": [
+      { "dados": { "a": 6, "operador": "+", "b": 3 }, "ver": "resultado", "espera": 9 },
+      { "dados": { "a": 6, "operador": "-", "b": 3 }, "ver": "resultado", "espera": 3 },
+      { "dados": { "a": 6, "operador": "*", "b": 3 }, "ver": "resultado", "espera": 18 },
+      { "dados": { "a": 6, "operador": "/", "b": 3 }, "ver": "resultado", "espera": 2.0 }
+    ],
+    "dicas": [
+      "O operador é um texto. Compare com `\"+\"`, `\"-\"` e assim por diante.",
+      "Em cada caminho, escreva a conta de verdade, como `a + b`."
+    ],
+    "solucao": "if operador == \"+\":\n    resultado = a + b\nelif operador == \"-\":\n    resultado = a - b\nelif operador == \"*\":\n    resultado = a * b\nelse:\n    resultado = a / b"
+  },
+  {
+    "id": "condicoes-medio-04",
+    "nivel": "medio",
+    "titulo": "Faixas do IMC",
+    "enunciado": [
+      "Guarde em `faixa`: `abaixo` para `imc` menor que 18.5, `normal` para menor que 25, `sobrepeso` para menor que 30 e `obesidade` para o restante."
+    ],
+    "testes": [
+      { "dados": { "imc": 17 }, "ver": "faixa", "espera": "abaixo" },
+      { "dados": { "imc": 18.5 }, "ver": "faixa", "espera": "normal" },
+      { "dados": { "imc": 24.9 }, "ver": "faixa", "espera": "normal" },
+      { "dados": { "imc": 25 }, "ver": "faixa", "espera": "sobrepeso" },
+      { "dados": { "imc": 30 }, "ver": "faixa", "espera": "obesidade" }
+    ],
+    "dicas": [
+      "Cada `elif` só roda se os anteriores falharam.",
+      "Teste os limites em ordem crescente, sempre com `<`."
+    ],
+    "solucao": "if imc < 18.5:\n    faixa = \"abaixo\"\nelif imc < 25:\n    faixa = \"normal\"\nelif imc < 30:\n    faixa = \"sobrepeso\"\nelse:\n    faixa = \"obesidade\""
+  },
+  {
+    "id": "condicoes-medio-05",
+    "nivel": "medio",
+    "titulo": "Que tipo de dia?",
+    "enunciado": [
+      "Os dias vão de 1 (domingo) a 7 (sábado). Guarde em `tipo`: `fim de semana` para 1 e 7, `dia útil` para 2 a 6 e `inválido` para outros números em `dia`."
+    ],
+    "testes": [
+      { "dados": { "dia": 1 }, "ver": "tipo", "espera": "fim de semana" },
+      { "dados": { "dia": 7 }, "ver": "tipo", "espera": "fim de semana" },
+      { "dados": { "dia": 4 }, "ver": "tipo", "espera": "dia útil" },
+      { "dados": { "dia": 2 }, "ver": "tipo", "espera": "dia útil" },
+      { "dados": { "dia": 8 }, "ver": "tipo", "espera": "inválido" },
+      { "dados": { "dia": 0 }, "ver": "tipo", "espera": "inválido" }
+    ],
+    "dicas": [
+      "Junte os dias 1 e 7 em uma só condição com `or`.",
+      "Para 2 a 6, use `2 <= dia <= 6`. O `else` fica com os inválidos."
+    ],
+    "solucao": "if dia == 1 or dia == 7:\n    tipo = \"fim de semana\"\nelif 2 <= dia <= 6:\n    tipo = \"dia útil\"\nelse:\n    tipo = \"inválido\""
+  },
+  {
+    "id": "condicoes-medio-06",
+    "nivel": "medio",
+    "titulo": "Preço do ingresso",
+    "enunciado": [
+      "Crianças com menos de 3 anos pagam 0. Menores de 12 e pessoas com 60 ou mais pagam 10. As outras pagam 20. Guarde em `preco`, conforme a `idade`."
+    ],
+    "testes": [
+      { "dados": { "idade": 2 }, "ver": "preco", "espera": 0 },
+      { "dados": { "idade": 3 }, "ver": "preco", "espera": 10 },
+      { "dados": { "idade": 11 }, "ver": "preco", "espera": 10 },
+      { "dados": { "idade": 12 }, "ver": "preco", "espera": 20 },
+      { "dados": { "idade": 60 }, "ver": "preco", "espera": 10 },
+      { "dados": { "idade": 35 }, "ver": "preco", "espera": 20 }
+    ],
+    "dicas": [
+      "Dois grupos diferentes pagam 10. Junte-os com `or`.",
+      "Teste primeiro os menores de 3, para eles não caírem no grupo dos 10."
+    ],
+    "solucao": "if idade < 3:\n    preco = 0\nelif idade < 12 or idade >= 60:\n    preco = 10\nelse:\n    preco = 20"
+  },
+  {
+    "id": "condicoes-medio-07",
+    "nivel": "medio",
+    "titulo": "Tipo de triângulo",
+    "enunciado": [
+      "Os lados `a`, `b` e `c` formam um triângulo. Guarde em `tipo`: `equilátero` para três lados iguais, `isósceles` para só dois iguais e `escaleno` para todos diferentes."
+    ],
+    "testes": [
+      { "dados": { "a": 3, "b": 3, "c": 3 }, "ver": "tipo", "espera": "equilátero" },
+      { "dados": { "a": 3, "b": 3, "c": 5 }, "ver": "tipo", "espera": "isósceles" },
+      { "dados": { "a": 5, "b": 3, "c": 3 }, "ver": "tipo", "espera": "isósceles" },
+      { "dados": { "a": 3, "b": 5, "c": 3 }, "ver": "tipo", "espera": "isósceles" },
+      { "dados": { "a": 3, "b": 4, "c": 5 }, "ver": "tipo", "espera": "escaleno" }
+    ],
+    "dicas": [
+      "Teste primeiro o caso dos três iguais.",
+      "Para dois iguais há três possibilidades: `a == b`, `b == c` ou `a == c`."
+    ],
+    "solucao": "if a == b == c:\n    tipo = \"equilátero\"\nelif a == b or b == c or a == c:\n    tipo = \"isósceles\"\nelse:\n    tipo = \"escaleno\""
+  },
+  {
+    "id": "condicoes-medio-08",
+    "nivel": "medio",
+    "titulo": "Divisão segura",
+    "enunciado": [
+      "Mostre o resultado de `a` dividido por `b`. Se `b` for zero, mostre `Não dá para dividir por zero`."
+    ],
+    "testes": [
+      { "dados": { "a": 10, "b": 4 }, "saida": "2.5" },
+      { "dados": { "a": 5, "b": 0 }, "saida": "Não dá para dividir por zero" },
+      { "dados": { "a": 9, "b": 3 }, "saida": "3.0" }
+    ],
+    "dicas": [
+      "Verifique o `b` antes de fazer a conta.",
+      "Use a divisão com `/`, que mostra `3.0` para 9 por 3."
+    ],
+    "solucao": "if b == 0:\n    print(\"Não dá para dividir por zero\")\nelse:\n    print(a / b)"
+  },
+  {
+    "id": "condicoes-medio-09",
+    "nivel": "medio",
+    "titulo": "Estações do ano",
+    "enunciado": [
+      "Considere, no Brasil: meses 12, 1 e 2 são `verão`, 3 a 5 são `outono`, 6 a 8 são `inverno` e 9 a 11 são `primavera`. Guarde em `estacao`, conforme o número em `mes`."
+    ],
+    "testes": [
+      { "dados": { "mes": 12 }, "ver": "estacao", "espera": "verão" },
+      { "dados": { "mes": 1 }, "ver": "estacao", "espera": "verão" },
+      { "dados": { "mes": 3 }, "ver": "estacao", "espera": "outono" },
+      { "dados": { "mes": 8 }, "ver": "estacao", "espera": "inverno" },
+      { "dados": { "mes": 9 }, "ver": "estacao", "espera": "primavera" },
+      { "dados": { "mes": 11 }, "ver": "estacao", "espera": "primavera" }
+    ],
+    "dicas": [
+      "O verão tem meses nas duas pontas do ano. Trate-o primeiro.",
+      "`mes in [12, 1, 2]` testa os três de uma vez."
+    ],
+    "solucao": "if mes in [12, 1, 2]:\n    estacao = \"verão\"\nelif mes <= 5:\n    estacao = \"outono\"\nelif mes <= 8:\n    estacao = \"inverno\"\nelse:\n    estacao = \"primavera\""
+  },
+  {
+    "id": "condicoes-medio-10",
+    "nivel": "medio",
+    "titulo": "Dias do mês",
+    "enunciado": ["Guarde em `dias` quantos dias tem o `mes`, de 1 a 12, em um ano não bissexto."],
+    "testes": [
+      { "dados": { "mes": 2 }, "ver": "dias", "espera": 28 },
+      { "dados": { "mes": 4 }, "ver": "dias", "espera": 30 },
+      { "dados": { "mes": 1 }, "ver": "dias", "espera": 31 },
+      { "dados": { "mes": 11 }, "ver": "dias", "espera": 30 },
+      { "dados": { "mes": 8 }, "ver": "dias", "espera": 31 },
+      { "dados": { "mes": 12 }, "ver": "dias", "espera": 31 }
+    ],
+    "dicas": [
+      "Há só três respostas possíveis: 28, 30 e 31.",
+      "Os meses de 30 dias são 4, 6, 9 e 11."
+    ],
+    "solucao": "if mes == 2:\n    dias = 28\nelif mes in [4, 6, 9, 11]:\n    dias = 30\nelse:\n    dias = 31"
+  },
+  {
+    "id": "condicoes-medio-11",
+    "nivel": "medio",
+    "titulo": "Zero, par ou ímpar",
+    "enunciado": [
+      "Mostre `zero` se `numero` for 0, `par` se for outro número par e `ímpar` se for ímpar."
+    ],
+    "testes": [
+      { "dados": { "numero": 0 }, "saida": "zero" },
+      { "dados": { "numero": 8 }, "saida": "par" },
+      { "dados": { "numero": 5 }, "saida": "ímpar" },
+      { "dados": { "numero": -2 }, "saida": "par" }
+    ],
+    "dicas": [
+      "O zero também passa no teste de par. Qual deles deve vir primeiro?",
+      "Teste `numero == 0` no `if` e o resto por 2 no `elif`."
+    ],
+    "solucao": "if numero == 0:\n    print(\"zero\")\nelif numero % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"ímpar\")"
+  },
+  {
+    "id": "condicoes-medio-12",
+    "nivel": "medio",
+    "titulo": "Conta de luz",
+    "enunciado": [
+      "Quem gasta até 100 kWh paga 0.5 por kWh. Quem passa de 100 paga 0.8 por kWh em todo o consumo. Guarde em `valor` a conta de `kwh`."
+    ],
+    "testes": [
+      { "dados": { "kwh": 80 }, "ver": "valor", "espera": 40.0 },
+      { "dados": { "kwh": 100 }, "ver": "valor", "espera": 50.0 },
+      { "dados": { "kwh": 200 }, "ver": "valor", "espera": 160.0 }
+    ],
+    "dicas": [
+      "Primeiro decida o preço do kWh e depois multiplique.",
+      "Exatamente 100 ainda paga 0.5."
+    ],
+    "solucao": "if kwh <= 100:\n    tarifa = 0.5\nelse:\n    tarifa = 0.8\nvalor = kwh * tarifa"
+  },
+  {
+    "id": "condicoes-medio-13",
+    "nivel": "medio",
+    "titulo": "Quem é mais velho?",
+    "enunciado": ["Compare as idades `ana` e `beto`. Mostre `Ana`, `Beto` ou `Mesma idade`."],
+    "testes": [
+      { "dados": { "ana": 30, "beto": 25 }, "saida": "Ana" },
+      { "dados": { "ana": 20, "beto": 25 }, "saida": "Beto" },
+      { "dados": { "ana": 25, "beto": 25 }, "saida": "Mesma idade" }
+    ],
+    "dicas": [
+      "São três resultados possíveis, então `if` e `else` não bastam.",
+      "Teste maior, depois menor, e deixe o empate para o `else`."
+    ],
+    "solucao": "if ana > beto:\n    print(\"Ana\")\nelif ana < beto:\n    print(\"Beto\")\nelse:\n    print(\"Mesma idade\")"
+  },
+  {
+    "id": "condicoes-medio-14",
+    "nivel": "medio",
+    "titulo": "Saudação pela hora",
+    "enunciado": [
+      "Mostre `Bom dia` das 5 às 11 horas, `Boa tarde` das 12 às 17 e `Boa noite` nas outras. Use `hora`, de 0 a 23."
+    ],
+    "testes": [
+      { "dados": { "hora": 5 }, "saida": "Bom dia" },
+      { "dados": { "hora": 11 }, "saida": "Bom dia" },
+      { "dados": { "hora": 12 }, "saida": "Boa tarde" },
+      { "dados": { "hora": 18 }, "saida": "Boa noite" },
+      { "dados": { "hora": 3 }, "saida": "Boa noite" }
+    ],
+    "dicas": [
+      "A noite tem horas antes das 5 e depois das 17. Deixe-a para o `else`.",
+      "Use `5 <= hora <= 11` e `12 <= hora <= 17`."
+    ],
+    "solucao": "if 5 <= hora <= 11:\n    print(\"Bom dia\")\nelif 12 <= hora <= 17:\n    print(\"Boa tarde\")\nelse:\n    print(\"Boa noite\")"
+  },
+  {
+    "id": "condicoes-medio-15",
+    "nivel": "medio",
+    "titulo": "Casa de câmbio",
+    "enunciado": [
+      "Converta `valor` para reais e guarde em `reais`. Se `moeda` for `dólar`, multiplique por 5. Se for `euro`, por 6. Para qualquer outra, o valor não muda."
+    ],
+    "testes": [
+      { "dados": { "valor": 10, "moeda": "dólar" }, "ver": "reais", "espera": 50 },
+      { "dados": { "valor": 10, "moeda": "euro" }, "ver": "reais", "espera": 60 },
+      { "dados": { "valor": 10, "moeda": "real" }, "ver": "reais", "espera": 10 }
+    ],
+    "dicas": [
+      "Compare `moeda` com cada texto, com acento em dólar.",
+      "No `else`, guarde o próprio `valor`."
+    ],
+    "solucao": "if moeda == \"dólar\":\n    reais = valor * 5\nelif moeda == \"euro\":\n    reais = valor * 6\nelse:\n    reais = valor"
+  },
+  {
+    "id": "condicoes-medio-16",
+    "nivel": "medio",
+    "titulo": "Nota conferida",
+    "enunciado": [
+      "Se `nota` estiver fora de 0 a 10, guarde `inválida` em `resultado`. Se for 6 ou mais, guarde `aprovado`. Caso contrário, guarde `reprovado`."
+    ],
+    "testes": [
+      { "dados": { "nota": 11 }, "ver": "resultado", "espera": "inválida" },
+      { "dados": { "nota": -1 }, "ver": "resultado", "espera": "inválida" },
+      { "dados": { "nota": 10 }, "ver": "resultado", "espera": "aprovado" },
+      { "dados": { "nota": 6 }, "ver": "resultado", "espera": "aprovado" },
+      { "dados": { "nota": 0 }, "ver": "resultado", "espera": "reprovado" }
+    ],
+    "dicas": [
+      "Confira a validade antes de avaliar a nota. Se não, 11 seria aprovado.",
+      "Fora da faixa é `nota < 0 or nota > 10`."
+    ],
+    "solucao": "if nota < 0 or nota > 10:\n    resultado = \"inválida\"\nelif nota >= 6:\n    resultado = \"aprovado\"\nelse:\n    resultado = \"reprovado\""
+  },
+  {
+    "id": "condicoes-medio-17",
+    "nivel": "medio",
+    "titulo": "Colocando em ordem",
+    "enunciado": [
+      "Troque os valores, se preciso, para que `a` fique com o menor e `b` com o maior."
+    ],
+    "testes": [
+      { "dados": { "a": 8, "b": 3 }, "ver": "(a, b)", "espera": [3, 8] },
+      { "dados": { "a": 1, "b": 2 }, "ver": "(a, b)", "espera": [1, 2] },
+      { "dados": { "a": 4, "b": 4 }, "ver": "(a, b)", "espera": [4, 4] }
+    ],
+    "dicas": [
+      "Só é preciso agir quando `a` for maior que `b`.",
+      "Dentro do `if`, troque com `a, b = b, a`."
+    ],
+    "solucao": "if a > b:\n    a, b = b, a"
+  },
+  {
+    "id": "condicoes-medio-18",
+    "nivel": "medio",
+    "titulo": "Desconto por quantidade",
+    "enunciado": [
+      "Cada unidade custa `preco`. Comprando 100 ou mais, há 20% de desconto. Comprando 50 ou mais, 10%. Guarde em `total` o valor de `quantidade` unidades."
+    ],
+    "testes": [
+      { "dados": { "preco": 2, "quantidade": 100 }, "ver": "total", "espera": 160.0 },
+      { "dados": { "preco": 2, "quantidade": 50 }, "ver": "total", "espera": 90.0 },
+      { "dados": { "preco": 2, "quantidade": 49 }, "ver": "total", "espera": 98 },
+      { "dados": { "preco": 10, "quantidade": 1 }, "ver": "total", "espera": 10 }
+    ],
+    "dicas": [
+      "Decida primeiro o desconto e depois faça uma única conta.",
+      "Teste 100 antes de 50, senão 100 cairia no desconto menor."
+    ],
+    "solucao": "if quantidade >= 100:\n    desconto = 0.2\nelif quantidade >= 50:\n    desconto = 0.1\nelse:\n    desconto = 0\ntotal = preco * quantidade * (1 - desconto)"
+  },
+  {
+    "id": "condicoes-medio-19",
+    "nivel": "medio",
+    "titulo": "Nível da bateria",
+    "enunciado": [
+      "Guarde em `aviso`: `crítica` para `nivel` até 10, `baixa` até 30, `boa` até 80 e `cheia` acima disso."
+    ],
+    "testes": [
+      { "dados": { "nivel": 10 }, "ver": "aviso", "espera": "crítica" },
+      { "dados": { "nivel": 11 }, "ver": "aviso", "espera": "baixa" },
+      { "dados": { "nivel": 30 }, "ver": "aviso", "espera": "baixa" },
+      { "dados": { "nivel": 80 }, "ver": "aviso", "espera": "boa" },
+      { "dados": { "nivel": 81 }, "ver": "aviso", "espera": "cheia" }
+    ],
+    "dicas": ["\"Até 10\" inclui o 10: use `<=`.", "Teste do menor limite para o maior."],
+    "solucao": "if nivel <= 10:\n    aviso = \"crítica\"\nelif nivel <= 30:\n    aviso = \"baixa\"\nelif nivel <= 80:\n    aviso = \"boa\"\nelse:\n    aviso = \"cheia\""
+  },
+  {
+    "id": "condicoes-medio-20",
+    "nivel": "medio",
+    "titulo": "Fizz ou Buzz",
+    "enunciado": [
+      "Mostre `FizzBuzz` se `numero` for múltiplo de 3 e de 5, `Fizz` se for só de 3, `Buzz` se for só de 5 e o próprio número nos outros casos."
+    ],
+    "testes": [
+      { "dados": { "numero": 15 }, "saida": "FizzBuzz" },
+      { "dados": { "numero": 9 }, "saida": "Fizz" },
+      { "dados": { "numero": 10 }, "saida": "Buzz" },
+      { "dados": { "numero": 7 }, "saida": "7" }
+    ],
+    "dicas": [
+      "O caso mais específico, múltiplo dos dois, precisa vir primeiro.",
+      "No `else`, use `print(numero)`, sem aspas."
+    ],
+    "solucao": "if numero % 3 == 0 and numero % 5 == 0:\n    print(\"FizzBuzz\")\nelif numero % 3 == 0:\n    print(\"Fizz\")\nelif numero % 5 == 0:\n    print(\"Buzz\")\nelse:\n    print(numero)"
+  },
+  {
+    "id": "bissexto",
+    "nivel": "dificil",
+    "titulo": "Ano bissexto",
+    "enunciado": [
+      "Um ano é bissexto se for divisível por 4, exceto os divisíveis por 100. Mas os divisíveis por 400 são bissextos.",
+      "A variável `ano` já existe. Crie `bissexto` com `True` ou `False`."
+    ],
+    "testes": [
+      { "dados": { "ano": 2024 }, "ver": "bissexto", "espera": true },
+      { "dados": { "ano": 2023 }, "ver": "bissexto", "espera": false },
+      { "dados": { "ano": 1900 }, "ver": "bissexto", "espera": false },
+      { "dados": { "ano": 2000 }, "ver": "bissexto", "espera": true }
+    ],
+    "dicas": [
+      "Divisível significa resto zero: `ano % 4 == 0`.",
+      "Comece pelo caso mais específico: teste o 400 primeiro, depois o 100 e depois o 4.",
+      "Com `if`, `elif`, `elif` e `else`, cada caminho só precisa guardar `True` ou `False` em `bissexto`."
+    ],
+    "solucao": "if ano % 400 == 0:\n    bissexto = True\nelif ano % 100 == 0:\n    bissexto = False\nelif ano % 4 == 0:\n    bissexto = True\nelse:\n    bissexto = False"
+  },
+  {
+    "id": "condicoes-dificil-01",
+    "nivel": "dificil",
+    "titulo": "Pedra, papel e tesoura",
+    "enunciado": [
+      "As variáveis `jogador1` e `jogador2` guardam `pedra`, `papel` ou `tesoura`. Guarde em `vencedor` o número 1 ou 2, ou 0 em caso de empate."
+    ],
+    "testes": [
+      { "dados": { "jogador1": "pedra", "jogador2": "tesoura" }, "ver": "vencedor", "espera": 1 },
+      { "dados": { "jogador1": "pedra", "jogador2": "papel" }, "ver": "vencedor", "espera": 2 },
+      { "dados": { "jogador1": "papel", "jogador2": "papel" }, "ver": "vencedor", "espera": 0 },
+      { "dados": { "jogador1": "tesoura", "jogador2": "papel" }, "ver": "vencedor", "espera": 1 },
+      { "dados": { "jogador1": "papel", "jogador2": "pedra" }, "ver": "vencedor", "espera": 1 },
+      { "dados": { "jogador1": "tesoura", "jogador2": "pedra" }, "ver": "vencedor", "espera": 2 }
+    ],
+    "dicas": [
+      "Trate o empate primeiro. Depois, liste só os casos em que o jogador 1 vence.",
+      "São três vitórias possíveis. Se não é empate nem vitória do 1, o 2 venceu."
+    ],
+    "solucao": "if jogador1 == jogador2:\n    vencedor = 0\nelif (\n    (jogador1 == \"pedra\" and jogador2 == \"tesoura\")\n    or (jogador1 == \"papel\" and jogador2 == \"pedra\")\n    or (jogador1 == \"tesoura\" and jogador2 == \"papel\")\n):\n    vencedor = 1\nelse:\n    vencedor = 2"
+  },
+  {
+    "id": "condicoes-dificil-02",
+    "nivel": "dificil",
+    "titulo": "Imposto por faixas",
+    "enunciado": [
+      "O imposto incide por partes do `salario`: até 2000 é isento, a parte entre 2000 e 4000 paga 10% e a parte acima de 4000 paga 20%. Guarde em `imposto`."
+    ],
+    "testes": [
+      { "dados": { "salario": 1500 }, "ver": "imposto", "espera": 0 },
+      { "dados": { "salario": 2000 }, "ver": "imposto", "espera": 0 },
+      { "dados": { "salario": 3000 }, "ver": "imposto", "espera": 100.0 },
+      { "dados": { "salario": 4000 }, "ver": "imposto", "espera": 200.0 },
+      { "dados": { "salario": 5000 }, "ver": "imposto", "espera": 400.0 }
+    ],
+    "dicas": [
+      "Quem ganha 3000 paga 10% só sobre os 1000 que passaram de 2000.",
+      "Acima de 4000, a segunda faixa inteira já soma 200. Some a ela 20% do que passou de 4000."
+    ],
+    "solucao": "if salario <= 2000:\n    imposto = 0\nelif salario <= 4000:\n    imposto = (salario - 2000) * 0.1\nelse:\n    imposto = 200 + (salario - 4000) * 0.2"
+  },
+  {
+    "id": "condicoes-dificil-03",
+    "nivel": "dificil",
+    "titulo": "Ordenando três",
+    "enunciado": [
+      "Coloque `a`, `b` e `c` em ordem crescente, trocando os valores entre as próprias variáveis. Use só `if`, sem `sorted()`."
+    ],
+    "testes": [
+      { "dados": { "a": 3, "b": 2, "c": 1 }, "ver": "(a, b, c)", "espera": [1, 2, 3] },
+      { "dados": { "a": 1, "b": 2, "c": 3 }, "ver": "(a, b, c)", "espera": [1, 2, 3] },
+      { "dados": { "a": 2, "b": 3, "c": 1 }, "ver": "(a, b, c)", "espera": [1, 2, 3] },
+      { "dados": { "a": 3, "b": 1, "c": 2 }, "ver": "(a, b, c)", "espera": [1, 2, 3] },
+      { "dados": { "a": 2, "b": 2, "c": 1 }, "ver": "(a, b, c)", "espera": [1, 2, 2] }
+    ],
+    "dicas": [
+      "Compare vizinhos e troque quando estiverem fora de ordem. Uma passada não basta.",
+      "Três `if` resolvem: `a` com `b`, `b` com `c` e de novo `a` com `b`."
+    ],
+    "solucao": "if a > b:\n    a, b = b, a\nif b > c:\n    b, c = c, b\nif a > b:\n    a, b = b, a"
+  },
+  {
+    "id": "condicoes-dificil-04",
+    "nivel": "dificil",
+    "titulo": "Data válida",
+    "enunciado": [
+      "Crie `valida` com `True` ou `False`, verificando se `dia`, `mes` e `ano` formam uma data que existe. Considere anos bissextos."
+    ],
+    "testes": [
+      { "dados": { "dia": 31, "mes": 12, "ano": 2024 }, "ver": "valida", "espera": true },
+      { "dados": { "dia": 31, "mes": 4, "ano": 2024 }, "ver": "valida", "espera": false },
+      { "dados": { "dia": 29, "mes": 2, "ano": 2024 }, "ver": "valida", "espera": true },
+      { "dados": { "dia": 29, "mes": 2, "ano": 2023 }, "ver": "valida", "espera": false },
+      { "dados": { "dia": 10, "mes": 13, "ano": 2024 }, "ver": "valida", "espera": false },
+      { "dados": { "dia": 0, "mes": 5, "ano": 2024 }, "ver": "valida", "espera": false },
+      { "dados": { "dia": 29, "mes": 2, "ano": 1900 }, "ver": "valida", "espera": false }
+    ],
+    "dicas": [
+      "Descubra primeiro quantos dias o mês tem e depois confira o dia.",
+      "Bissexto: divisível por 4 e não por 100, ou divisível por 400."
+    ],
+    "solucao": "bissexto = (ano % 4 == 0 and ano % 100 != 0) or ano % 400 == 0\nif mes == 2:\n    limite = 29 if bissexto else 28\nelif mes in [4, 6, 9, 11]:\n    limite = 30\nelse:\n    limite = 31\nvalida = 1 <= mes <= 12 and 1 <= dia <= limite"
+  },
+  {
+    "id": "condicoes-dificil-05",
+    "nivel": "dificil",
+    "titulo": "Em que quadrante?",
+    "enunciado": [
+      "Guarde em `local` a posição do ponto (`x`, `y`): `origem` se os dois forem 0, `eixo` se só um for 0, ou o número do quadrante. O 1 tem x e y positivos, o 2 tem só o x negativo, o 3 tem os dois negativos e o 4 tem só o y negativo."
+    ],
+    "testes": [
+      { "dados": { "x": 0, "y": 0 }, "ver": "local", "espera": "origem" },
+      { "dados": { "x": 3, "y": 0 }, "ver": "local", "espera": "eixo" },
+      { "dados": { "x": 0, "y": -2 }, "ver": "local", "espera": "eixo" },
+      { "dados": { "x": 1, "y": 1 }, "ver": "local", "espera": 1 },
+      { "dados": { "x": -1, "y": 1 }, "ver": "local", "espera": 2 },
+      { "dados": { "x": -1, "y": -1 }, "ver": "local", "espera": 3 },
+      { "dados": { "x": 1, "y": -1 }, "ver": "local", "espera": 4 }
+    ],
+    "dicas": [
+      "Resolva os zeros primeiro: origem e depois eixo.",
+      "Sem zeros, sobram quatro combinações de sinais. Os quadrantes são números, sem aspas."
+    ],
+    "solucao": "if x == 0 and y == 0:\n    local = \"origem\"\nelif x == 0 or y == 0:\n    local = \"eixo\"\nelif x > 0 and y > 0:\n    local = 1\nelif y > 0:\n    local = 2\nelif x < 0:\n    local = 3\nelse:\n    local = 4"
+  },
+  {
+    "id": "condicoes-dificil-06",
+    "nivel": "dificil",
+    "titulo": "Quantas raízes?",
+    "enunciado": [
+      "Uma equação do segundo grau tem coeficientes `a`, `b` e `c`. O delta é `b` ao quadrado menos 4 vezes `a` vezes `c`. Guarde em `raizes` a quantidade de raízes reais: 2 se o delta for positivo, 1 se for zero e 0 se for negativo."
+    ],
+    "testes": [
+      { "dados": { "a": 1, "b": -5, "c": 6 }, "ver": "raizes", "espera": 2 },
+      { "dados": { "a": 1, "b": 2, "c": 1 }, "ver": "raizes", "espera": 1 },
+      { "dados": { "a": 1, "b": 0, "c": 4 }, "ver": "raizes", "espera": 0 }
+    ],
+    "dicas": ["Calcule o delta em uma variável antes dos testes.", "`delta = b ** 2 - 4 * a * c`."],
+    "solucao": "delta = b ** 2 - 4 * a * c\nif delta > 0:\n    raizes = 2\nelif delta == 0:\n    raizes = 1\nelse:\n    raizes = 0"
+  },
+  {
+    "id": "condicoes-dificil-07",
+    "nivel": "dificil",
+    "titulo": "O valor do meio",
+    "enunciado": [
+      "Guarde em `meio` o valor que não é nem o maior nem o menor entre `a`, `b` e `c`. Pode haver valores repetidos. Use `if`, sem ordenar."
+    ],
+    "testes": [
+      { "dados": { "a": 1, "b": 2, "c": 3 }, "ver": "meio", "espera": 2 },
+      { "dados": { "a": 3, "b": 1, "c": 2 }, "ver": "meio", "espera": 2 },
+      { "dados": { "a": 2, "b": 3, "c": 1 }, "ver": "meio", "espera": 2 },
+      { "dados": { "a": 5, "b": 5, "c": 1 }, "ver": "meio", "espera": 5 },
+      { "dados": { "a": 2, "b": 1, "c": 3 }, "ver": "meio", "espera": 2 }
+    ],
+    "dicas": [
+      "Um número está no meio se ficar entre os outros dois, em qualquer ordem.",
+      "Teste `b <= a <= c or c <= a <= b` para o `a` e faça o mesmo para o `b`."
+    ],
+    "solucao": "if b <= a <= c or c <= a <= b:\n    meio = a\nelif a <= b <= c or c <= b <= a:\n    meio = b\nelse:\n    meio = c"
+  },
+  {
+    "id": "condicoes-dificil-08",
+    "nivel": "dificil",
+    "titulo": "Que dia é amanhã?",
+    "enunciado": [
+      "Com `dia` e `mes` de um ano não bissexto, atualize as duas variáveis para o dia seguinte. Depois de 31/12 vem 1/1."
+    ],
+    "testes": [
+      { "dados": { "dia": 15, "mes": 3 }, "ver": "(dia, mes)", "espera": [16, 3] },
+      { "dados": { "dia": 30, "mes": 4 }, "ver": "(dia, mes)", "espera": [1, 5] },
+      { "dados": { "dia": 28, "mes": 2 }, "ver": "(dia, mes)", "espera": [1, 3] },
+      { "dados": { "dia": 31, "mes": 12 }, "ver": "(dia, mes)", "espera": [1, 1] },
+      { "dados": { "dia": 30, "mes": 1 }, "ver": "(dia, mes)", "espera": [31, 1] }
+    ],
+    "dicas": [
+      "Descubra quantos dias o mês tem. Se ainda não acabou, some 1 ao dia.",
+      "Se o mês acabou, o dia volta a 1 e o mês avança, com um caso especial para dezembro."
+    ],
+    "solucao": "if mes == 2:\n    limite = 28\nelif mes in [4, 6, 9, 11]:\n    limite = 30\nelse:\n    limite = 31\nif dia < limite:\n    dia += 1\nelif mes < 12:\n    dia = 1\n    mes += 1\nelse:\n    dia = 1\n    mes = 1"
+  },
+  {
+    "id": "condicoes-dificil-09",
+    "nivel": "dificil",
+    "titulo": "Estacionamento",
+    "enunciado": [
+      "Até 2 `horas` o preço é 10. Cada hora além disso custa mais 3, e o total nunca passa de 40. Guarde em `preco`. As horas são inteiras."
+    ],
+    "testes": [
+      { "dados": { "horas": 1 }, "ver": "preco", "espera": 10 },
+      { "dados": { "horas": 2 }, "ver": "preco", "espera": 10 },
+      { "dados": { "horas": 5 }, "ver": "preco", "espera": 19 },
+      { "dados": { "horas": 12 }, "ver": "preco", "espera": 40 },
+      { "dados": { "horas": 24 }, "ver": "preco", "espera": 40 }
+    ],
+    "dicas": [
+      "Calcule o preço sem limite e só depois aplique o teto.",
+      "As horas extras são `horas - 2`. Um segundo `if` corta o que passar de 40."
+    ],
+    "solucao": "if horas <= 2:\n    preco = 10\nelse:\n    preco = 10 + (horas - 2) * 3\nif preco > 40:\n    preco = 40"
+  },
+  {
+    "id": "condicoes-dificil-10",
+    "nivel": "dificil",
+    "titulo": "Triângulo ou não",
+    "enunciado": [
+      "Guarde em `tipo`: `não forma` se as medidas `a`, `b` e `c` não formarem um triângulo. Se formarem, guarde `equilátero`, `isósceles` ou `escaleno`. Cada lado deve ser menor que a soma dos outros dois."
+    ],
+    "testes": [
+      { "dados": { "a": 1, "b": 2, "c": 5 }, "ver": "tipo", "espera": "não forma" },
+      { "dados": { "a": 4, "b": 4, "c": 4 }, "ver": "tipo", "espera": "equilátero" },
+      { "dados": { "a": 4, "b": 4, "c": 6 }, "ver": "tipo", "espera": "isósceles" },
+      { "dados": { "a": 3, "b": 4, "c": 5 }, "ver": "tipo", "espera": "escaleno" },
+      { "dados": { "a": 2, "b": 2, "c": 4 }, "ver": "tipo", "espera": "não forma" }
+    ],
+    "dicas": [
+      "Valide antes de classificar: 2, 2 e 4 tem dois lados iguais, mas não forma triângulo.",
+      "Basta um lado ser maior ou igual à soma dos outros para não formar."
+    ],
+    "solucao": "if a >= b + c or b >= a + c or c >= a + b:\n    tipo = \"não forma\"\nelif a == b == c:\n    tipo = \"equilátero\"\nelif a == b or b == c or a == c:\n    tipo = \"isósceles\"\nelse:\n    tipo = \"escaleno\""
+  },
+  {
+    "id": "condicoes-dificil-11",
+    "nivel": "dificil",
+    "titulo": "Caixa eletrônico",
+    "enunciado": [
+      "Guarde em `resposta`: `valor inválido` se `saque` não for positivo ou não for múltiplo de 10, `saldo insuficiente` se for maior que `saldo` e `liberado` nos outros casos. Confira nessa ordem."
+    ],
+    "testes": [
+      { "dados": { "saldo": 100, "saque": 50 }, "ver": "resposta", "espera": "liberado" },
+      { "dados": { "saldo": 100, "saque": 55 }, "ver": "resposta", "espera": "valor inválido" },
+      {
+        "dados": { "saldo": 100, "saque": 200 },
+        "ver": "resposta",
+        "espera": "saldo insuficiente"
+      },
+      { "dados": { "saldo": 100, "saque": 0 }, "ver": "resposta", "espera": "valor inválido" },
+      { "dados": { "saldo": 100, "saque": 205 }, "ver": "resposta", "espera": "valor inválido" },
+      { "dados": { "saldo": 100, "saque": 100 }, "ver": "resposta", "espera": "liberado" }
+    ],
+    "dicas": [
+      "O primeiro teste junta duas situações com `or`.",
+      "Não ser múltiplo de 10 é `saque % 10 != 0`."
+    ],
+    "solucao": "if saque <= 0 or saque % 10 != 0:\n    resposta = \"valor inválido\"\nelif saque > saldo:\n    resposta = \"saldo insuficiente\"\nelse:\n    resposta = \"liberado\""
+  },
+  {
+    "id": "condicoes-dificil-12",
+    "nivel": "dificil",
+    "titulo": "Tudo em Celsius",
+    "enunciado": [
+      "A variável `escala` guarda `C`, `F` ou `K`. Converta `valor` para Celsius e guarde em `celsius`, arredondado para uma casa. De Fahrenheit, subtraia 32, multiplique por 5 e divida por 9. De Kelvin, subtraia 273.15."
+    ],
+    "testes": [
+      { "dados": { "valor": 25, "escala": "C" }, "ver": "celsius", "espera": 25 },
+      { "dados": { "valor": 212, "escala": "F" }, "ver": "celsius", "espera": 100.0 },
+      { "dados": { "valor": 300, "escala": "K" }, "ver": "celsius", "espera": 26.9 },
+      { "dados": { "valor": 98.6, "escala": "F" }, "ver": "celsius", "espera": 37.0 }
+    ],
+    "dicas": [
+      "Cada escala tem um caminho. O arredondamento pode vir uma vez só, no fim.",
+      "Em Fahrenheit, a subtração precisa de parênteses: `(valor - 32) * 5 / 9`."
+    ],
+    "solucao": "if escala == \"F\":\n    celsius = (valor - 32) * 5 / 9\nelif escala == \"K\":\n    celsius = valor - 273.15\nelse:\n    celsius = valor\ncelsius = round(celsius, 1)"
+  },
+  {
+    "id": "condicoes-dificil-13",
+    "nivel": "dificil",
+    "titulo": "Bolão de futebol",
+    "enunciado": [
+      "O jogo terminou `gols_a` a `gols_b` e o palpite foi `palpite_a` a `palpite_b`. Guarde em `pontos`: 3 para placar exato, 1 para quem acertou só o vencedor ou o empate e 0 para quem errou."
+    ],
+    "testes": [
+      {
+        "dados": { "gols_a": 2, "gols_b": 1, "palpite_a": 2, "palpite_b": 1 },
+        "ver": "pontos",
+        "espera": 3
+      },
+      {
+        "dados": { "gols_a": 2, "gols_b": 1, "palpite_a": 3, "palpite_b": 0 },
+        "ver": "pontos",
+        "espera": 1
+      },
+      {
+        "dados": { "gols_a": 1, "gols_b": 1, "palpite_a": 0, "palpite_b": 0 },
+        "ver": "pontos",
+        "espera": 1
+      },
+      {
+        "dados": { "gols_a": 2, "gols_b": 1, "palpite_a": 1, "palpite_b": 2 },
+        "ver": "pontos",
+        "espera": 0
+      },
+      {
+        "dados": { "gols_a": 0, "gols_b": 3, "palpite_a": 1, "palpite_b": 2 },
+        "ver": "pontos",
+        "espera": 1
+      },
+      {
+        "dados": { "gols_a": 1, "gols_b": 1, "palpite_a": 2, "palpite_b": 1 },
+        "ver": "pontos",
+        "espera": 0
+      }
+    ],
+    "dicas": [
+      "Teste o placar exato primeiro, com `and`.",
+      "O resultado é igual se as duas comparações baterem: A venceu nos dois (ou em nenhum) e B venceu nos dois (ou em nenhum)."
+    ],
+    "solucao": "if gols_a == palpite_a and gols_b == palpite_b:\n    pontos = 3\nelif (gols_a > gols_b) == (palpite_a > palpite_b) and (gols_a < gols_b) == (palpite_a < palpite_b):\n    pontos = 1\nelse:\n    pontos = 0"
+  },
+  {
+    "id": "condicoes-dificil-14",
+    "nivel": "dificil",
+    "titulo": "Relógio de 12 horas",
+    "enunciado": [
+      "Converta `hora`, de 0 a 23, para o formato `3 PM` ou `9 AM` e guarde em `texto`. Meia-noite é `12 AM` e meio-dia é `12 PM`."
+    ],
+    "testes": [
+      { "dados": { "hora": 15 }, "ver": "texto", "espera": "3 PM" },
+      { "dados": { "hora": 9 }, "ver": "texto", "espera": "9 AM" },
+      { "dados": { "hora": 0 }, "ver": "texto", "espera": "12 AM" },
+      { "dados": { "hora": 12 }, "ver": "texto", "espera": "12 PM" },
+      { "dados": { "hora": 23 }, "ver": "texto", "espera": "11 PM" }
+    ],
+    "dicas": [
+      "Decida primeiro entre AM e PM: a partir das 12 é PM.",
+      "O número é `hora % 12`. Quando der 0, mostre 12."
+    ],
+    "solucao": "periodo = \"AM\" if hora < 12 else \"PM\"\nnumero = hora % 12\nif numero == 0:\n    numero = 12\ntexto = f\"{numero} {periodo}\""
+  },
+  {
+    "id": "condicoes-dificil-15",
+    "nivel": "dificil",
+    "titulo": "Frete por região e peso",
+    "enunciado": [
+      "O frete base é 10 para `sul`, 20 para `norte` e 30 para outras regiões. Pacotes com mais de 5 kg pagam mais 2 por quilo que passar de 5. Guarde em `frete`, conforme `regiao` e `peso`."
+    ],
+    "testes": [
+      { "dados": { "regiao": "sul", "peso": 3 }, "ver": "frete", "espera": 10 },
+      { "dados": { "regiao": "norte", "peso": 5 }, "ver": "frete", "espera": 20 },
+      { "dados": { "regiao": "sul", "peso": 8 }, "ver": "frete", "espera": 16 },
+      { "dados": { "regiao": "centro", "peso": 6 }, "ver": "frete", "espera": 32 }
+    ],
+    "dicas": [
+      "São duas decisões independentes: a região e o peso.",
+      "Depois do `if` da região, use outro `if` separado para somar `(peso - 5) * 2`."
+    ],
+    "solucao": "if regiao == \"sul\":\n    frete = 10\nelif regiao == \"norte\":\n    frete = 20\nelse:\n    frete = 30\nif peso > 5:\n    frete += (peso - 5) * 2"
+  },
+  {
+    "id": "condicoes-dificil-16",
+    "nivel": "dificil",
+    "titulo": "Idade exata",
+    "enunciado": [
+      "Uma pessoa nasceu em `dia_nasc`/`mes_nasc`/`ano_nasc`. Hoje é `dia`/`mes`/`ano`. Guarde em `idade` quantos anos ela já completou."
+    ],
+    "testes": [
+      {
+        "dados": {
+          "dia_nasc": 10,
+          "mes_nasc": 5,
+          "ano_nasc": 2000,
+          "dia": 9,
+          "mes": 5,
+          "ano": 2024
+        },
+        "ver": "idade",
+        "espera": 23
+      },
+      {
+        "dados": {
+          "dia_nasc": 10,
+          "mes_nasc": 5,
+          "ano_nasc": 2000,
+          "dia": 10,
+          "mes": 5,
+          "ano": 2024
+        },
+        "ver": "idade",
+        "espera": 24
+      },
+      {
+        "dados": {
+          "dia_nasc": 10,
+          "mes_nasc": 5,
+          "ano_nasc": 2000,
+          "dia": 1,
+          "mes": 12,
+          "ano": 2024
+        },
+        "ver": "idade",
+        "espera": 24
+      },
+      {
+        "dados": {
+          "dia_nasc": 20,
+          "mes_nasc": 8,
+          "ano_nasc": 1990,
+          "dia": 25,
+          "mes": 3,
+          "ano": 2020
+        },
+        "ver": "idade",
+        "espera": 29
+      }
+    ],
+    "dicas": [
+      "Subtraia os anos e tire 1 se o aniversário deste ano ainda não chegou.",
+      "Ainda não chegou se o mês atual for menor, ou se for o mesmo mês com dia menor."
+    ],
+    "solucao": "idade = ano - ano_nasc\nif mes < mes_nasc or (mes == mes_nasc and dia < dia_nasc):\n    idade -= 1"
+  },
+  {
+    "id": "condicoes-dificil-17",
+    "nivel": "dificil",
+    "titulo": "Promoção do cinema",
+    "enunciado": [
+      "O ingresso custa 30. Paga metade quem é `estudante`, quem tem `idade` menor que 12 ou quem vai na `quarta`. Na quarta, estudantes pagam só 10. Guarde em `preco`, conforme `idade`, `estudante` e `dia`."
+    ],
+    "testes": [
+      {
+        "dados": { "idade": 30, "estudante": false, "dia": "sexta" },
+        "ver": "preco",
+        "espera": 30
+      },
+      { "dados": { "idade": 30, "estudante": true, "dia": "sexta" }, "ver": "preco", "espera": 15 },
+      {
+        "dados": { "idade": 30, "estudante": false, "dia": "quarta" },
+        "ver": "preco",
+        "espera": 15
+      },
+      {
+        "dados": { "idade": 20, "estudante": true, "dia": "quarta" },
+        "ver": "preco",
+        "espera": 10
+      },
+      { "dados": { "idade": 8, "estudante": false, "dia": "sexta" }, "ver": "preco", "espera": 15 }
+    ],
+    "dicas": [
+      "Comece pela regra mais específica: estudante na quarta.",
+      "Depois junte com `or` os três motivos para pagar metade."
+    ],
+    "solucao": "if estudante and dia == \"quarta\":\n    preco = 10\nelif estudante or idade < 12 or dia == \"quarta\":\n    preco = 15\nelse:\n    preco = 30"
+  },
+  {
+    "id": "condicoes-dificil-18",
+    "nivel": "dificil",
+    "titulo": "Plural correto",
+    "enunciado": [
+      "Guarde em `texto`: `carrinho vazio` para 0 `itens`, `1 item` para um e `5 itens` para os demais, com o número certo. Acima de 99, guarde `99+ itens`."
+    ],
+    "testes": [
+      { "dados": { "itens": 0 }, "ver": "texto", "espera": "carrinho vazio" },
+      { "dados": { "itens": 1 }, "ver": "texto", "espera": "1 item" },
+      { "dados": { "itens": 5 }, "ver": "texto", "espera": "5 itens" },
+      { "dados": { "itens": 99 }, "ver": "texto", "espera": "99 itens" },
+      { "dados": { "itens": 100 }, "ver": "texto", "espera": "99+ itens" }
+    ],
+    "dicas": [
+      "São quatro caminhos, e a ordem evita conflitos.",
+      "Use uma f-string só no caso em que o número varia."
+    ],
+    "solucao": "if itens == 0:\n    texto = \"carrinho vazio\"\nelif itens == 1:\n    texto = \"1 item\"\nelif itens <= 99:\n    texto = f\"{itens} itens\"\nelse:\n    texto = \"99+ itens\""
+  },
+  {
+    "id": "condicoes-dificil-19",
+    "nivel": "dificil",
+    "titulo": "Painel do elevador",
+    "enunciado": [
+      "O elevador está no andar `atual` e vai para `destino`. Guarde em `painel` um texto como `sobe 3`, `desce 2` ou `parado`, com a quantidade de andares."
+    ],
+    "testes": [
+      { "dados": { "atual": 2, "destino": 5 }, "ver": "painel", "espera": "sobe 3" },
+      { "dados": { "atual": 5, "destino": 3 }, "ver": "painel", "espera": "desce 2" },
+      { "dados": { "atual": 4, "destino": 4 }, "ver": "painel", "espera": "parado" },
+      { "dados": { "atual": -1, "destino": 1 }, "ver": "painel", "espera": "sobe 2" }
+    ],
+    "dicas": [
+      "A quantidade de andares é a diferença, sempre positiva.",
+      "Ao subir, use `destino - atual`. Ao descer, inverta a conta."
+    ],
+    "solucao": "if destino > atual:\n    painel = f\"sobe {destino - atual}\"\nelif destino < atual:\n    painel = f\"desce {atual - destino}\"\nelse:\n    painel = \"parado\""
+  },
+  {
+    "id": "condicoes-dificil-20",
+    "nivel": "dificil",
+    "titulo": "Áries ou Touro?",
+    "enunciado": [
+      "Áries vai de 21/3 a 19/4 e Touro vai de 20/4 a 20/5. Guarde em `signo` o texto `Áries`, `Touro` ou `outro`, conforme `dia` e `mes`."
+    ],
+    "testes": [
+      { "dados": { "dia": 21, "mes": 3 }, "ver": "signo", "espera": "Áries" },
+      { "dados": { "dia": 20, "mes": 3 }, "ver": "signo", "espera": "outro" },
+      { "dados": { "dia": 19, "mes": 4 }, "ver": "signo", "espera": "Áries" },
+      { "dados": { "dia": 20, "mes": 4 }, "ver": "signo", "espera": "Touro" },
+      { "dados": { "dia": 20, "mes": 5 }, "ver": "signo", "espera": "Touro" },
+      { "dados": { "dia": 21, "mes": 5 }, "ver": "signo", "espera": "outro" }
+    ],
+    "dicas": [
+      "Cada signo ocupa o fim de um mês e o começo do seguinte.",
+      "Áries é `(mes == 3 and dia >= 21) or (mes == 4 and dia <= 19)`."
+    ],
+    "solucao": "if (mes == 3 and dia >= 21) or (mes == 4 and dia <= 19):\n    signo = \"Áries\"\nelif (mes == 4 and dia >= 20) or (mes == 5 and dia <= 20):\n    signo = \"Touro\"\nelse:\n    signo = \"outro\""
+  }
+]

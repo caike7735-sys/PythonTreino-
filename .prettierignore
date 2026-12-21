@@ -1,0 +1,4 @@
+dist/
+package-lock.json
+backend/.venv/
+.pytest_cache/
