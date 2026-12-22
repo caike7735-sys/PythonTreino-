@@ -13,6 +13,7 @@ import re
 import sys
 import time
 import traceback
+import unicodedata
 
 ARQUIVO = "resposta.py"
 AQUI = (lambda: 0).__code__.co_filename  # este arquivo, que não deve aparecer nos erros
@@ -65,13 +66,16 @@ def eh_chamada(ver):
     return "(" in ver and not ver.startswith("(")
 
 
-def igual(a, b):
+def igual(a, b, livre=False):
+    """Com "livre", os textos são frases do enunciado e a escrita deles não conta."""
     if isinstance(a, bool) or isinstance(b, bool):
         return type(a) is type(b) and a == b
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
         return a == b or math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-9)
     if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
-        return len(a) == len(b) and all(igual(x, y) for x, y in zip(a, b, strict=True))
+        return len(a) == len(b) and all(igual(x, y, livre) for x, y in zip(a, b, strict=True))
+    if livre and isinstance(a, str) and isinstance(b, str):
+        return mesmo_texto(a, b)
     return type(a) is type(b) and a == b
 
 
@@ -82,6 +86,46 @@ def mostrar(valor):
 
 def normalizar(texto):
     return "\n".join(linha.rstrip() for linha in texto.strip("\n").split("\n")).rstrip()
+
+
+PARTES = re.compile(r"(?<![\w.])-?\d+(?:[.,]\d+)*\+?|\d+(?:[.,]\d+)*\+?|[^\W\d_]+")
+
+
+def partes(linha):
+    """Palavras e números da linha, sem acento, pontuação nem diferença de maiúsculas."""
+    simples = unicodedata.normalize("NFD", linha.casefold())
+    return PARTES.findall("".join(c for c in simples if not unicodedata.combining(c)))
+
+
+def mesma_palavra(a, b):
+    """Palavras com 5 letras ou mais aceitam um erro de digitação. Números precisam ser iguais."""
+    if a == b:
+        return True
+    if not (a.isalpha() and b.isalpha()) or min(len(a), len(b)) < 5:
+        return False
+    i = 0
+    while i < min(len(a), len(b)) and a[i] == b[i]:
+        i += 1
+    trocada = a[i : i + 2] == b[i : i + 2][::-1] and a[i + 2 :] == b[i + 2 :]
+    return trocada or b[i + 1 :] in (a[i:], a[i + 1 :]) or a[i + 1 :] == b[i:]
+
+
+def mesma_linha(a, b):
+    x, y = partes(a), partes(b)
+    if not x or not y:
+        return a.rstrip() == b.rstrip()  # desenhos, como os feitos com asteriscos
+    if len(x) == len(y) and all(map(mesma_palavra, x, y)):
+        return True
+    # "Boanoite" no lugar de "Boa noite"
+    return "".join(x) == "".join(y) and "".join(x).isalpha()
+
+
+def mesmo_texto(a, b):
+    """O texto mostrado vale pelo que diz: a escrita não conta, mas o conteúdo e as linhas sim."""
+    if a == b:
+        return True
+    x, y = ([n for n in t.split("\n") if n.strip()] for t in (a, b))
+    return len(x) == len(y) and all(map(mesma_linha, x, y))
 
 
 def explicar_sintaxe(e):
@@ -401,7 +445,7 @@ def testar(fonte, t, trocar=(), ordem=None):
 
     if "saida" in t:
         obtido = normalizar(saida.getvalue())
-        r = {"ok": obtido == normalizar(t["saida"]), "obtido": obtido[:600]}
+        r = {"ok": mesmo_texto(obtido, normalizar(t["saida"])), "obtido": obtido[:600]}
         if not obtido:
             r["diagnostico"] = "Nada foi mostrado. Use print() para exibir o resultado."
         elif not r["ok"]:
@@ -425,7 +469,10 @@ def testar(fonte, t, trocar=(), ordem=None):
         try:
             with contextlib.redirect_stdout(saida):
                 obtido = eval(ver, espaco)
-                r = {"ok": bool(igual(obtido, t["espera"])), "obtido": mostrar(obtido)}
+                r = {
+                    "ok": bool(igual(obtido, t["espera"], t.get("livre", False))),
+                    "obtido": mostrar(obtido),
+                }
         except BaseException as e:
             return {"ok": False, "erro": descrever_erro(e, nomes, entrada)}
         if not r["ok"]:

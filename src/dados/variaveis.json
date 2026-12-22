@@ -3,12 +3,12 @@
     "id": "ola",
     "nivel": "facil",
     "titulo": "Primeira mensagem",
-    "enunciado": ["Mostre na tela exatamente este texto: `Olá, Python!`"],
+    "enunciado": ["Mostre na tela a mensagem `Olá, Python!`."],
     "testes": [{ "saida": "Olá, Python!" }],
     "dicas": [
-      "A função que mostra algo na tela é `print()`.",
-      "Textos ficam sempre entre aspas, dentro dos parênteses.",
-      "Confira cada detalhe: O maiúsculo, acento no á, a vírgula, o espaço e o ponto de exclamação."
+      "Para mostrar algo na tela, use `print()`.",
+      "A mensagem é um texto. Todo texto fica entre aspas, dentro dos parênteses.",
+      "O modelo é `print(\"Bom dia\")`. Troque pela mensagem do exercício."
     ],
     "solucao": "print(\"Olá, Python!\")"
   },
@@ -18,13 +18,13 @@
     "titulo": "Guardando valores",
     "enunciado": ["Crie duas variáveis: `nome`, com o texto `Ana`, e `idade`, com o número `25`."],
     "testes": [
-      { "ver": "nome", "espera": "Ana" },
-      { "ver": "idade", "espera": 25 }
+      { "livre": true, "ver": "nome", "espera": "Ana" },
+      { "livre": true, "ver": "idade", "espera": 25 }
     ],
     "dicas": [
       "Para criar uma variável, escreva o nome dela, o sinal `=` e o valor.",
       "Texto vai entre aspas. Número vai sem aspas.",
-      "A primeira linha segue o modelo `cidade = \"Recife\"`. A segunda segue o modelo `ano = 2024`."
+      "Siga os modelos `cidade = \"Recife\"` (texto) e `ano = 2024` (número)."
     ],
     "solucao": "nome = \"Ana\"\nidade = 25"
   },
@@ -32,16 +32,20 @@
     "id": "area",
     "nivel": "facil",
     "titulo": "Área do retângulo",
-    "enunciado": ["Um retângulo tem `base` e `altura`. Calcule a área e guarde em `area`."],
+    "enunciado": [
+      "Peça ao usuário a base (`base`) e a altura (`altura`) de um retângulo.",
+      "Calcule a área e guarde em `area`."
+    ],
     "testes": [
       { "dados": { "base": 5, "altura": 3 }, "ver": "area", "espera": 15 },
       { "dados": { "base": 10, "altura": 2.5 }, "ver": "area", "espera": 25 },
       { "dados": { "base": 7, "altura": 7 }, "ver": "area", "espera": 49 }
     ],
     "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `float()`, que aceita casas decimais.",
       "A área de um retângulo é a base multiplicada pela altura.",
-      "Em Python, o sinal de multiplicação é `*`.",
-      "Crie `area` e coloque a conta do lado direito do `=`, usando os nomes das variáveis em vez de números."
+      "O sinal de multiplicação no Python é `*`.",
+      "Faça a conta com os nomes das variáveis, não com números: assim ela vale para qualquer retângulo."
     ],
     "solucao": "area = base * altura"
   },
@@ -49,11 +53,11 @@
     "id": "variaveis-facil-01",
     "nivel": "facil",
     "titulo": "Cidade e estado",
-    "enunciado": ["Crie `cidade` com o texto `Recife` e `uf` com o texto `PE`."],
-    "testes": [{ "ver": "(cidade, uf)", "espera": ["Recife", "PE"] }],
+    "enunciado": ["Crie duas variáveis: `cidade`, com o texto `Recife`, e `uf`, com o texto `PE`."],
+    "testes": [{ "livre": true, "ver": "(cidade, uf)", "espera": ["Recife", "PE"] }],
     "dicas": [
-      "Cada variável fica em uma linha: nome, sinal `=` e valor.",
-      "Os dois valores são textos, então vão entre aspas."
+      "Escreva uma variável por linha: nome, sinal `=` e valor.",
+      "Os dois valores são textos, então ficam entre aspas."
     ],
     "solucao": "cidade = \"Recife\"\nuf = \"PE\""
   },
@@ -61,15 +65,19 @@
     "id": "variaveis-facil-02",
     "nivel": "facil",
     "titulo": "Somando dois números",
-    "enunciado": ["Guarde em `soma` o resultado de `a` mais `b`."],
+    "enunciado": [
+      "Peça dois números ao usuário: `a` e `b`.",
+      "Some os dois e guarde o resultado em `soma`."
+    ],
     "testes": [
       { "dados": { "a": 2, "b": 3 }, "ver": "soma", "espera": 5 },
       { "dados": { "a": 10, "b": -4 }, "ver": "soma", "espera": 6 },
       { "dados": { "a": 1.5, "b": 2 }, "ver": "soma", "espera": 3.5 }
     ],
     "dicas": [
-      "Do lado direito do `=` você pode escrever uma conta.",
-      "Use os nomes `a` e `b` na conta, não números fixos."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `float()`, que aceita casas decimais.",
+      "Depois do sinal `=`, você pode escrever uma conta.",
+      "O modelo é `resultado = x + y`. Troque pelos nomes deste exercício."
     ],
     "solucao": "soma = a + b"
   },
@@ -78,7 +86,8 @@
     "nivel": "facil",
     "titulo": "Total da compra",
     "enunciado": [
-      "Guarde em `total` o valor a pagar por `quantidade` itens que custam `preco` cada um."
+      "Peça ao usuário o preço de um produto (`preco`) e quantas unidades ele vai comprar (`quantidade`).",
+      "Calcule o valor total da compra e guarde em `total`."
     ],
     "testes": [
       { "dados": { "preco": 4, "quantidade": 3 }, "ver": "total", "espera": 12 },
@@ -86,8 +95,9 @@
       { "dados": { "preco": 99, "quantidade": 1 }, "ver": "total", "espera": 99 }
     ],
     "dicas": [
-      "Três itens de 4 reais custam 4 + 4 + 4. Que operação resume isso?",
-      "O sinal de multiplicação em Python é `*`."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `float()`, que aceita casas decimais.",
+      "Se um produto custa 4 reais e a pessoa leva 3, ela paga 4 + 4 + 4. Que conta faz isso de uma vez?",
+      "Multiplique o preço pela quantidade. O sinal de multiplicação é `*`."
     ],
     "solucao": "total = preco * quantidade"
   },
@@ -96,7 +106,8 @@
     "nivel": "facil",
     "titulo": "Calculando o troco",
     "enunciado": [
-      "Uma compra custou `preco` e o cliente entregou `pago`. Guarde em `troco` o valor a devolver."
+      "Peça ao usuário o preço da compra (`preco`) e o valor que o cliente entregou (`pago`).",
+      "Calcule o troco e guarde em `troco`."
     ],
     "testes": [
       { "dados": { "pago": 50, "preco": 32 }, "ver": "troco", "espera": 18 },
@@ -104,8 +115,9 @@
       { "dados": { "pago": 100, "preco": 64.5 }, "ver": "troco", "espera": 35.5 }
     ],
     "dicas": [
-      "O troco é o que sobra depois de descontar o preço.",
-      "Cuidado com a ordem: o valor pago vem primeiro na subtração."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `float()`, que aceita casas decimais.",
+      "O troco é o que sobra quando você tira o preço do valor entregue.",
+      "A ordem importa: o valor entregue vem primeiro, depois o sinal `-` e o preço."
     ],
     "solucao": "troco = pago - preco"
   },
@@ -113,15 +125,19 @@
     "id": "variaveis-facil-05",
     "nivel": "facil",
     "titulo": "Média de duas notas",
-    "enunciado": ["Guarde em `media` a média entre `nota1` e `nota2`."],
+    "enunciado": [
+      "Peça as duas notas de um aluno: `nota1` e `nota2`.",
+      "Calcule a média das duas e guarde em `media`."
+    ],
     "testes": [
       { "dados": { "nota1": 6, "nota2": 8 }, "ver": "media", "espera": 7.0 },
       { "dados": { "nota1": 10, "nota2": 5 }, "ver": "media", "espera": 7.5 },
       { "dados": { "nota1": 0, "nota2": 7 }, "ver": "media", "espera": 3.5 }
     ],
     "dicas": [
-      "Some as duas notas e divida por 2.",
-      "Sem parênteses, o Python divide antes de somar. Coloque a soma entre parênteses."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "Para achar a média, some as duas notas e divida o resultado por 2.",
+      "O Python divide antes de somar. Coloque a soma entre parênteses para ela acontecer primeiro."
     ],
     "solucao": "media = (nota1 + nota2) / 2"
   },
@@ -130,13 +146,18 @@
     "nivel": "facil",
     "titulo": "Calculando a idade",
     "enunciado": [
-      "Guarde em `idade` quantos anos uma pessoa completa em `ano_atual`, tendo nascido em `ano_nascimento`."
+      "Peça ao usuário o ano atual (`ano_atual`) e o ano em que ele nasceu (`ano_nascimento`).",
+      "Calcule quantos anos ele completa no ano atual e guarde em `idade`."
     ],
     "testes": [
       { "dados": { "ano_atual": 2024, "ano_nascimento": 2000 }, "ver": "idade", "espera": 24 },
       { "dados": { "ano_atual": 2030, "ano_nascimento": 1995 }, "ver": "idade", "espera": 35 }
     ],
-    "dicas": ["A idade é a diferença entre os dois anos.", "Subtraia o ano menor do maior."],
+    "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "A idade é a diferença entre os dois anos.",
+      "Comece pelo ano atual e subtraia o ano de nascimento."
+    ],
     "solucao": "idade = ano_atual - ano_nascimento"
   },
   {
@@ -144,7 +165,8 @@
     "nivel": "facil",
     "titulo": "Perímetro do quadrado",
     "enunciado": [
-      "Um quadrado tem quatro lados iguais, de tamanho `lado`. Guarde em `perimetro` a soma dos quatro lados."
+      "Peça ao usuário o tamanho do lado de um quadrado (`lado`).",
+      "Calcule o perímetro, que é a soma dos quatro lados, e guarde em `perimetro`."
     ],
     "testes": [
       { "dados": { "lado": 3 }, "ver": "perimetro", "espera": 12 },
@@ -152,8 +174,9 @@
       { "dados": { "lado": 2.5 }, "ver": "perimetro", "espera": 10.0 }
     ],
     "dicas": [
-      "Perímetro é a medida do contorno inteiro.",
-      "Somar o mesmo valor quatro vezes é multiplicar por 4."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `float()`, que aceita casas decimais.",
+      "Um quadrado tem quatro lados do mesmo tamanho.",
+      "Somar o mesmo valor quatro vezes é igual a multiplicar por 4."
     ],
     "solucao": "perimetro = lado * 4"
   },
@@ -161,15 +184,19 @@
     "id": "variaveis-facil-08",
     "nivel": "facil",
     "titulo": "Pela metade",
-    "enunciado": ["Guarde em `metade` a metade de `valor`."],
+    "enunciado": [
+      "Peça um número ao usuário (`valor`).",
+      "Calcule a metade dele e guarde em `metade`."
+    ],
     "testes": [
       { "dados": { "valor": 10 }, "ver": "metade", "espera": 5.0 },
       { "dados": { "valor": 7 }, "ver": "metade", "espera": 3.5 },
       { "dados": { "valor": 0 }, "ver": "metade", "espera": 0.0 }
     ],
     "dicas": [
-      "Para achar a metade, divida por 2.",
-      "Use `/`, que mantém a parte decimal. O `//` descartaria."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "A metade de um número é ele dividido por 2.",
+      "Divida com `/`. O sinal `//` jogaria fora a parte decimal."
     ],
     "solucao": "metade = valor / 2"
   },
@@ -177,15 +204,19 @@
     "id": "variaveis-facil-09",
     "nivel": "facil",
     "titulo": "Ao quadrado",
-    "enunciado": ["Guarde em `quadrado` o valor de `numero` elevado a 2."],
+    "enunciado": [
+      "Peça um número ao usuário (`numero`).",
+      "Calcule o quadrado dele, ou seja, o número vezes ele mesmo, e guarde em `quadrado`."
+    ],
     "testes": [
       { "dados": { "numero": 5 }, "ver": "quadrado", "espera": 25 },
       { "dados": { "numero": 12 }, "ver": "quadrado", "espera": 144 },
       { "dados": { "numero": -3 }, "ver": "quadrado", "espera": 9 }
     ],
     "dicas": [
-      "Elevar ao quadrado é multiplicar o número por ele mesmo.",
-      "O operador de potência é `**`: `2 ** 3` vale 8."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "O quadrado de 5 é 5 x 5, que dá 25.",
+      "Você pode usar `*` ou o sinal de potência `**`. Por exemplo, `5 ** 2` vale 25."
     ],
     "solucao": "quadrado = numero ** 2"
   },
@@ -193,32 +224,41 @@
     "id": "variaveis-facil-10",
     "nivel": "facil",
     "titulo": "Dias em horas",
-    "enunciado": ["Guarde em `horas` quantas horas existem em `dias` dias."],
+    "enunciado": [
+      "Peça ao usuário uma quantidade de dias (`dias`).",
+      "Calcule quantas horas há nesses dias e guarde em `horas`."
+    ],
     "testes": [
       { "dados": { "dias": 1 }, "ver": "horas", "espera": 24 },
       { "dados": { "dias": 3 }, "ver": "horas", "espera": 72 },
       { "dados": { "dias": 10 }, "ver": "horas", "espera": 240 }
     ],
-    "dicas": ["Um dia tem 24 horas.", "Multiplique a quantidade de dias por 24."],
+    "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "Um dia tem 24 horas.",
+      "Multiplique a quantidade de dias por 24."
+    ],
     "solucao": "horas = dias * 24"
   },
   {
     "id": "variaveis-facil-11",
     "nivel": "facil",
     "titulo": "Duas mensagens",
-    "enunciado": ["Mostre `Bom dia` na primeira linha e `Boa noite` na segunda."],
-    "testes": [{ "saida": "Bom dia\nBoa noite" }],
-    "dicas": [
-      "Cada `print()` escreve em uma linha nova.",
-      "Use dois comandos `print()`, um embaixo do outro."
+    "enunciado": [
+      "Mostre duas mensagens, uma em cada linha: primeiro `Bom dia` e depois `Boa noite`."
     ],
+    "testes": [{ "saida": "Bom dia\nBoa noite" }],
+    "dicas": ["Cada `print()` começa uma linha nova.", "Use dois `print()`, um embaixo do outro."],
     "solucao": "print(\"Bom dia\")\nprint(\"Boa noite\")"
   },
   {
     "id": "variaveis-facil-12",
     "nivel": "facil",
     "titulo": "Nome completo",
-    "enunciado": ["Junte `nome` e `sobrenome`, com um espaço entre eles, e guarde em `completo`."],
+    "enunciado": [
+      "Peça ao usuário o nome (`nome`) e o sobrenome (`sobrenome`).",
+      "Junte os dois com um espaço no meio e guarde em `completo`."
+    ],
     "testes": [
       {
         "dados": { "nome": "Ana", "sobrenome": "Silva" },
@@ -232,8 +272,8 @@
       }
     ],
     "dicas": [
-      "O sinal `+` também junta textos.",
-      "O espaço é um texto como outro qualquer: `\" \"`."
+      "O sinal `+` junta textos: `\"a\" + \"b\"` vira `\"ab\"`.",
+      "O espaço também é um texto: `\" \"`. Coloque-o entre o nome e o sobrenome."
     ],
     "solucao": "completo = nome + \" \" + sobrenome"
   },
@@ -241,15 +281,19 @@
     "id": "variaveis-facil-13",
     "nivel": "facil",
     "titulo": "Mais um no contador",
-    "enunciado": ["Aumente em 1 o valor de `contador`, guardando o resultado na própria variável."],
+    "enunciado": [
+      "Peça um número ao usuário e guarde em `contador`.",
+      "Some 1 a esse número e guarde o resultado na mesma variável, `contador`."
+    ],
     "testes": [
       { "dados": { "contador": 0 }, "ver": "contador", "espera": 1 },
       { "dados": { "contador": 9 }, "ver": "contador", "espera": 10 },
       { "dados": { "contador": 41 }, "ver": "contador", "espera": 42 }
     ],
     "dicas": [
-      "Uma variável pode receber um valor calculado a partir dela mesma.",
-      "Escreva `contador = contador + 1` ou a forma curta com `+=`."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "Uma variável pode receber um valor novo, calculado com o valor que ela já tem.",
+      "O modelo é `pontos = pontos + 5`. A forma curta é `pontos += 5`."
     ],
     "solucao": "contador += 1"
   },
@@ -257,15 +301,19 @@
     "id": "variaveis-facil-14",
     "nivel": "facil",
     "titulo": "Quilos em gramas",
-    "enunciado": ["Guarde em `gramas` o equivalente a `quilos` quilos."],
+    "enunciado": [
+      "Peça ao usuário um peso em quilos (`quilos`).",
+      "Converta para gramas e guarde em `gramas`."
+    ],
     "testes": [
       { "dados": { "quilos": 2 }, "ver": "gramas", "espera": 2000 },
       { "dados": { "quilos": 0.5 }, "ver": "gramas", "espera": 500.0 },
       { "dados": { "quilos": 10 }, "ver": "gramas", "espera": 10000 }
     ],
     "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `float()`, que aceita casas decimais.",
       "Um quilo tem 1000 gramas.",
-      "Em Python, escreva 1000 sem ponto separando os milhares."
+      "Multiplique por 1000. No Python, escreva 1000 sem ponto."
     ],
     "solucao": "gramas = quilos * 1000"
   },
@@ -274,12 +322,12 @@
     "nivel": "facil",
     "titulo": "Ligado ou desligado",
     "enunciado": [
-      "Crie `ligado` com o valor lógico verdadeiro e `quebrado` com o valor lógico falso."
+      "Crie duas variáveis: `ligado`, com o valor verdadeiro, e `quebrado`, com o valor falso."
     ],
     "testes": [{ "ver": "(ligado, quebrado)", "espera": [true, false] }],
     "dicas": [
-      "Os valores lógicos do Python são `True` e `False`.",
-      "Eles começam com maiúscula e não levam aspas."
+      "No Python, verdadeiro é `True` e falso é `False`.",
+      "Eles começam com letra maiúscula e não levam aspas, porque não são textos."
     ],
     "solucao": "ligado = True\nquebrado = False"
   },
@@ -287,11 +335,13 @@
     "id": "variaveis-facil-16",
     "nivel": "facil",
     "titulo": "Preço com centavos",
-    "enunciado": ["Crie `preco` com o número dezenove reais e noventa centavos."],
+    "enunciado": [
+      "Crie a variável `preco` com o número 19,90 (dezenove reais e noventa centavos)."
+    ],
     "testes": [{ "ver": "preco", "espera": 19.9 }],
     "dicas": [
-      "Em Python, a parte decimal é separada por ponto, não por vírgula.",
-      "Não use aspas nem R$: o valor é só o número."
+      "No Python, os centavos são separados por ponto, não por vírgula.",
+      "Escreva só o número, sem aspas e sem R$."
     ],
     "solucao": "preco = 19.90"
   },
@@ -299,7 +349,10 @@
     "id": "variaveis-facil-17",
     "nivel": "facil",
     "titulo": "Palavra repetida",
-    "enunciado": ["Guarde em `tripla` o texto de `palavra` repetido três vezes, sem espaços."],
+    "enunciado": [
+      "Peça uma palavra ao usuário (`palavra`).",
+      "Repita a palavra três vezes, tudo junto, e guarde em `tripla`."
+    ],
     "testes": [
       { "dados": { "palavra": "oi" }, "ver": "tripla", "espera": "oioioi" },
       { "dados": { "palavra": "la" }, "ver": "tripla", "espera": "lalala" },
@@ -307,7 +360,7 @@
     ],
     "dicas": [
       "Multiplicar um texto por um número repete o texto.",
-      "O modelo é `\"ha\" * 2`, que vale `\"haha\"`."
+      "Por exemplo, `\"ha\" * 2` vira `\"haha\"`."
     ],
     "solucao": "tripla = palavra * 3"
   },
@@ -315,15 +368,18 @@
     "id": "variaveis-facil-18",
     "nivel": "facil",
     "titulo": "Tamanho do texto",
-    "enunciado": ["Guarde em `tamanho` a quantidade de caracteres de `texto`."],
+    "enunciado": [
+      "Peça um texto ao usuário (`texto`).",
+      "Descubra quantos caracteres ele tem e guarde em `tamanho`."
+    ],
     "testes": [
       { "dados": { "texto": "python" }, "ver": "tamanho", "espera": 6 },
       { "dados": { "texto": "oi mundo" }, "ver": "tamanho", "espera": 8 },
       { "dados": { "texto": "" }, "ver": "tamanho", "espera": 0 }
     ],
     "dicas": [
-      "Existe uma função pronta que mede o tamanho de um texto.",
-      "A função é `len()`. Coloque a variável dentro dos parênteses."
+      "O Python tem uma função pronta que conta os caracteres de um texto: `len()`.",
+      "Por exemplo, `len(\"sol\")` vale 3. Coloque a sua variável dentro dos parênteses."
     ],
     "solucao": "tamanho = len(texto)"
   },
@@ -331,14 +387,17 @@
     "id": "variaveis-facil-19",
     "nivel": "facil",
     "titulo": "Mostrando uma variável",
-    "enunciado": ["Mostre na tela o valor guardado em `cidade`."],
+    "enunciado": [
+      "Peça ao usuário o nome de uma cidade (`cidade`).",
+      "Mostre na tela a cidade que ele digitou."
+    ],
     "testes": [
       { "dados": { "cidade": "Natal" }, "saida": "Natal" },
       { "dados": { "cidade": "Belém" }, "saida": "Belém" }
     ],
     "dicas": [
       "Use `print()` com a variável dentro dos parênteses.",
-      "Com aspas, apareceria a palavra cidade. Sem aspas, aparece o valor dela."
+      "Não coloque aspas: `print(\"cidade\")` mostraria a palavra cidade, e não o que foi digitado."
     ],
     "solucao": "print(cidade)"
   },
@@ -346,14 +405,18 @@
     "id": "variaveis-facil-20",
     "nivel": "facil",
     "titulo": "Etiqueta de preço",
-    "enunciado": ["Mostre o produto e o preço no formato `Caneta: R$ 3`."],
+    "enunciado": [
+      "Peça ao usuário o nome de um produto (`produto`) e o preço dele, em reais inteiros (`preco`).",
+      "Mostre os dois em uma linha, assim: `Caneta: R$ 3`."
+    ],
     "testes": [
       { "dados": { "produto": "Caneta", "preco": 3 }, "saida": "Caneta: R$ 3" },
       { "dados": { "produto": "Caderno", "preco": 18 }, "saida": "Caderno: R$ 18" }
     ],
     "dicas": [
-      "Uma f-string mistura texto fixo e variáveis.",
-      "Coloque `produto` e `preco` entre chaves, com `: R$ ` no meio."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "Uma f-string mistura texto e variáveis: comece com `f` antes das aspas.",
+      "As variáveis vão entre chaves. O modelo é `print(f\"{nome}: {idade} anos\")`."
     ],
     "solucao": "print(f\"{produto}: R$ {preco}\")"
   },
@@ -362,16 +425,17 @@
     "nivel": "medio",
     "titulo": "Troca de valores",
     "enunciado": [
-      "As variáveis `a` e `b` guardam dois textos. Troque os valores entre elas: `a` deve ficar com o valor de `b`, e `b` com o valor de `a`."
+      "Peça dois textos ao usuário: `a` e `b`.",
+      "Troque os valores: no fim, `a` deve ter o que estava em `b`, e `b` deve ter o que estava em `a`."
     ],
     "testes": [
       { "dados": { "a": "sol", "b": "lua" }, "ver": "(a, b)", "espera": ["lua", "sol"] },
       { "dados": { "a": "café", "b": "leite" }, "ver": "(a, b)", "espera": ["leite", "café"] }
     ],
     "dicas": [
-      "Se você fizer só `a = b`, o valor antigo de `a` se perde. Onde dá para guardá-lo antes?",
-      "Use uma terceira variável como lugar temporário.",
-      "São três passos: guarde `a` em `temp`, coloque `b` em `a` e, por fim, coloque `temp` em `b`."
+      "Se você escrever só `a = b`, o valor antigo de `a` se perde. Guarde-o antes em outro lugar.",
+      "Crie uma terceira variável, como `temp`, para guardar o valor antigo.",
+      "São três passos: guarde `a` em `temp`, coloque `b` em `a` e coloque `temp` em `b`."
     ],
     "solucao": "temp = a\na = b\nb = temp\n\n# Atalho do Python: a, b = b, a"
   },
@@ -380,16 +444,17 @@
     "nivel": "medio",
     "titulo": "Montando uma frase",
     "enunciado": [
-      "Mostre uma frase no formato `Ana tem 25 anos`, usando as variáveis `nome` e `idade`."
+      "Peça ao usuário o nome (`nome`) e a idade (`idade`).",
+      "Mostre uma frase com os dois, assim: `Ana tem 25 anos`."
     ],
     "testes": [
       { "dados": { "nome": "Ana", "idade": 25 }, "saida": "Ana tem 25 anos" },
       { "dados": { "nome": "Beto", "idade": 40 }, "saida": "Beto tem 40 anos" }
     ],
     "dicas": [
-      "A frase muda conforme as variáveis, então não escreva Ana nem 25 diretamente.",
+      "A frase muda conforme o que for digitado, então use as variáveis no lugar de Ana e de 25.",
       "Uma f-string mistura texto e variáveis. Ela começa com `f` antes das aspas.",
-      "Dentro da f-string, cada variável vai entre chaves, como em `f\"Moro em {cidade}\"`."
+      "Cada variável vai entre chaves, como em `f\"Moro em {cidade}\"`."
     ],
     "solucao": "print(f\"{nome} tem {idade} anos\")"
   },
@@ -398,7 +463,8 @@
     "nivel": "medio",
     "titulo": "Celsius para Fahrenheit",
     "enunciado": [
-      "Converta `celsius` para Fahrenheit e guarde em `fahrenheit`. Multiplique por 9, divida por 5 e some 32."
+      "Peça ao usuário uma temperatura em graus Celsius (`celsius`).",
+      "Converta para Fahrenheit e guarde em `fahrenheit`. A conta é: multiplique por 9, divida por 5 e some 32."
     ],
     "testes": [
       { "dados": { "celsius": 0 }, "ver": "fahrenheit", "espera": 32.0 },
@@ -407,8 +473,8 @@
       { "dados": { "celsius": 36.5 }, "ver": "fahrenheit", "espera": 97.7 }
     ],
     "dicas": [
-      "Siga a ordem do enunciado: multiplicação, divisão e, no fim, a soma.",
-      "Multiplicação e divisão já acontecem antes da soma, então não precisa de parênteses."
+      "Escreva a conta na mesma ordem do enunciado, em uma linha só.",
+      "Não precisa de parênteses: o Python multiplica e divide antes de somar."
     ],
     "solucao": "fahrenheit = celsius * 9 / 5 + 32"
   },
@@ -417,7 +483,8 @@
     "nivel": "medio",
     "titulo": "Aplicando desconto",
     "enunciado": [
-      "Um produto custa `preco` e tem `desconto` por cento de desconto. Guarde em `final` o preço com o desconto."
+      "Peça ao usuário o preço de um produto (`preco`) e a porcentagem de desconto (`desconto`). Para 10% de desconto, ele digita 10.",
+      "Calcule o preço já com o desconto e guarde em `final`."
     ],
     "testes": [
       { "dados": { "preco": 100, "desconto": 10 }, "ver": "final", "espera": 90.0 },
@@ -425,8 +492,8 @@
       { "dados": { "preco": 50, "desconto": 0 }, "ver": "final", "espera": 50.0 }
     ],
     "dicas": [
-      "Primeiro descubra quanto vale o desconto em reais.",
-      "Esse valor é `preco * desconto / 100`. Subtraia do preço."
+      "Primeiro descubra quantos reais o desconto vale.",
+      "O desconto em reais é `preco * desconto / 100`. Tire esse valor do preço."
     ],
     "solucao": "final = preco - preco * desconto / 100"
   },
@@ -435,7 +502,8 @@
     "nivel": "medio",
     "titulo": "Texto que parece número",
     "enunciado": [
-      "As variáveis `a` e `b` guardam números inteiros em forma de texto. Guarde em `soma` a soma numérica deles."
+      "Peça dois números inteiros ao usuário: `a` e `b`. O `input()` entrega os dois como texto.",
+      "Transforme em números, some e guarde em `soma`."
     ],
     "testes": [
       { "dados": { "a": "2", "b": "3" }, "ver": "soma", "espera": 5 },
@@ -443,8 +511,8 @@
       { "dados": { "a": "-4", "b": "4" }, "ver": "soma", "espera": 0 }
     ],
     "dicas": [
-      "Com textos, `\"2\" + \"3\"` vale `\"23\"`. É preciso converter antes.",
-      "A função `int()` transforma um texto em número inteiro. Use em cada variável."
+      "Com textos, `\"2\" + \"3\"` vira `\"23\"`. Por isso é preciso converter antes de somar.",
+      "A função `int()` transforma um texto em número inteiro. Use nos dois valores."
     ],
     "solucao": "soma = int(a) + int(b)"
   },
@@ -453,13 +521,17 @@
     "nivel": "medio",
     "titulo": "Iniciais",
     "enunciado": [
-      "Guarde em `iniciais` a primeira letra de `nome` seguida da primeira letra de `sobrenome`."
+      "Peça ao usuário o nome (`nome`) e o sobrenome (`sobrenome`).",
+      "Junte a primeira letra de cada um e guarde em `iniciais`. Para Ana Souza, o resultado é `AS`."
     ],
     "testes": [
       { "dados": { "nome": "Ana", "sobrenome": "Souza" }, "ver": "iniciais", "espera": "AS" },
       { "dados": { "nome": "Caio", "sobrenome": "Lima" }, "ver": "iniciais", "espera": "CL" }
     ],
-    "dicas": ["Colchetes pegam uma letra pela posição.", "A primeira posição é 0: `nome[0]`."],
+    "dicas": [
+      "Colchetes pegam uma letra pela posição, e a contagem começa em 0.",
+      "A primeira letra de um texto é `texto[0]`. Junte as duas letras com `+`."
+    ],
     "solucao": "iniciais = nome[0] + sobrenome[0]"
   },
   {
@@ -467,15 +539,16 @@
     "nivel": "medio",
     "titulo": "Falando alto",
     "enunciado": [
-      "Guarde em `grito` o conteúdo de `texto` em maiúsculas, seguido de um ponto de exclamação."
+      "Peça um texto ao usuário (`texto`).",
+      "Passe tudo para letras maiúsculas, coloque um `!` no fim e guarde em `grito`."
     ],
     "testes": [
       { "dados": { "texto": "socorro" }, "ver": "grito", "espera": "SOCORRO!" },
       { "dados": { "texto": "Bom dia" }, "ver": "grito", "espera": "BOM DIA!" }
     ],
     "dicas": [
-      "Textos têm um método que deixa tudo maiúsculo.",
-      "O método é `.upper()`. Depois dele, junte `\"!\"`."
+      "Para deixar um texto todo em maiúsculas, use `.upper()` depois do nome da variável.",
+      "Junte o ponto de exclamação com `+ \"!\"`."
     ],
     "solucao": "grito = texto.upper() + \"!\""
   },
@@ -483,15 +556,18 @@
     "id": "variaveis-medio-06",
     "nivel": "medio",
     "titulo": "Primeira e última letra",
-    "enunciado": ["Guarde em `primeira` a primeira letra de `palavra` e em `ultima` a última."],
+    "enunciado": [
+      "Peça uma palavra ao usuário (`palavra`).",
+      "Guarde a primeira letra em `primeira` e a última letra em `ultima`."
+    ],
     "testes": [
       { "dados": { "palavra": "python" }, "ver": "(primeira, ultima)", "espera": ["p", "n"] },
       { "dados": { "palavra": "sol" }, "ver": "(primeira, ultima)", "espera": ["s", "l"] },
       { "dados": { "palavra": "a" }, "ver": "(primeira, ultima)", "espera": ["a", "a"] }
     ],
     "dicas": [
-      "A primeira posição é 0.",
-      "Posições negativas contam a partir do fim: -1 é a última."
+      "Colchetes pegam uma letra pela posição. A primeira fica na posição 0.",
+      "A última letra fica na posição -1, em palavras de qualquer tamanho."
     ],
     "solucao": "primeira = palavra[0]\nultima = palavra[-1]"
   },
@@ -499,15 +575,18 @@
     "id": "variaveis-medio-07",
     "nivel": "medio",
     "titulo": "Duas casas decimais",
-    "enunciado": ["Mostre `valor` no formato `R$ 5.00`, sempre com duas casas decimais."],
+    "enunciado": [
+      "Peça um valor em dinheiro ao usuário (`valor`).",
+      "Mostre com R$ na frente e sempre com duas casas decimais, assim: `R$ 5.00`."
+    ],
     "testes": [
       { "dados": { "valor": 5 }, "saida": "R$ 5.00" },
       { "dados": { "valor": 12.5 }, "saida": "R$ 12.50" },
       { "dados": { "valor": 3.14159 }, "saida": "R$ 3.14" }
     ],
     "dicas": [
-      "Dentro das chaves de uma f-string dá para definir o formato do número.",
-      "O formato de duas casas é `:.2f`, logo depois do nome da variável."
+      "Em uma f-string, dá para escolher quantas casas decimais aparecem.",
+      "Coloque `:.2f` depois do nome da variável, dentro das chaves: `{peso:.2f}`."
     ],
     "solucao": "print(f\"R$ {valor:.2f}\")"
   },
@@ -516,7 +595,8 @@
     "nivel": "medio",
     "titulo": "Média ponderada",
     "enunciado": [
-      "A `prova` tem peso 3 e o `trabalho` tem peso 2. Guarde em `media` a média ponderada."
+      "Peça ao usuário a nota da prova (`prova`) e a nota do trabalho (`trabalho`).",
+      "A prova tem peso 3 e o trabalho tem peso 2. Calcule a média com esses pesos e guarde em `media`."
     ],
     "testes": [
       { "dados": { "prova": 8, "trabalho": 6 }, "ver": "media", "espera": 7.2 },
@@ -524,8 +604,8 @@
       { "dados": { "prova": 5, "trabalho": 10 }, "ver": "media", "espera": 7.0 }
     ],
     "dicas": [
-      "Multiplique cada nota pelo peso e some os resultados.",
-      "Divida pela soma dos pesos, que é 5, e não por 2."
+      "Multiplique cada nota pelo peso dela e some os dois resultados.",
+      "Divida essa soma pelo total dos pesos: 3 + 2 = 5."
     ],
     "solucao": "media = (prova * 3 + trabalho * 2) / 5"
   },
@@ -534,7 +614,8 @@
     "nivel": "medio",
     "titulo": "Tirando espaços",
     "enunciado": [
-      "O texto em `entrada` tem espaços sobrando no começo e no fim. Guarde em `limpo` o texto sem eles."
+      "Peça um texto ao usuário (`entrada`). Ele pode vir com espaços sobrando no começo e no fim.",
+      "Tire esses espaços das pontas e guarde em `limpo`."
     ],
     "testes": [
       { "dados": { "entrada": "  oi  " }, "ver": "limpo", "espera": "oi" },
@@ -542,8 +623,8 @@
       { "dados": { "entrada": "ok" }, "ver": "limpo", "espera": "ok" }
     ],
     "dicas": [
-      "Há um método de texto que remove espaços das pontas.",
-      "O método é `.strip()`. Os espaços do meio continuam."
+      "Textos têm um comando que tira os espaços das pontas: `.strip()`.",
+      "Use depois do nome da variável, com os parênteses vazios. Os espaços do meio continuam lá."
     ],
     "solucao": "limpo = entrada.strip()"
   },
@@ -552,16 +633,27 @@
     "nivel": "medio",
     "titulo": "Trocando uma palavra",
     "enunciado": [
-      "Guarde em `nova` o conteúdo de `frase` com todas as ocorrências de `gato` trocadas por `cão`."
+      "Peça uma frase ao usuário (`frase`).",
+      "Troque toda palavra `gato` por `cão` e guarde a frase nova em `nova`."
     ],
     "testes": [
-      { "dados": { "frase": "o gato dormiu" }, "ver": "nova", "espera": "o cão dormiu" },
-      { "dados": { "frase": "gato vê gato" }, "ver": "nova", "espera": "cão vê cão" },
-      { "dados": { "frase": "nada aqui" }, "ver": "nova", "espera": "nada aqui" }
+      {
+        "dados": { "frase": "o gato dormiu" },
+        "livre": true,
+        "ver": "nova",
+        "espera": "o cão dormiu"
+      },
+      {
+        "dados": { "frase": "gato vê gato" },
+        "livre": true,
+        "ver": "nova",
+        "espera": "cão vê cão"
+      },
+      { "dados": { "frase": "nada aqui" }, "livre": true, "ver": "nova", "espera": "nada aqui" }
     ],
     "dicas": [
-      "Textos têm um método de substituição.",
-      "Use `.replace(\"antigo\", \"novo\")` e guarde o resultado em `nova`."
+      "Textos têm um comando que troca um pedaço por outro: `.replace()`.",
+      "O modelo é `texto.replace(\"antigo\", \"novo\")`."
     ],
     "solucao": "nova = frase.replace(\"gato\", \"cão\")"
   },
@@ -570,14 +662,18 @@
     "nivel": "medio",
     "titulo": "Índice de massa corporal",
     "enunciado": [
-      "Calcule o IMC dividindo `peso` pela `altura` ao quadrado. Guarde em `imc`, arredondado para uma casa decimal."
+      "Peça ao usuário o peso em quilos (`peso`) e a altura em metros (`altura`).",
+      "Calcule o IMC: o peso dividido pela altura ao quadrado. Arredonde para uma casa decimal e guarde em `imc`."
     ],
     "testes": [
       { "dados": { "peso": 70, "altura": 1.75 }, "ver": "imc", "espera": 22.9 },
       { "dados": { "peso": 90, "altura": 1.8 }, "ver": "imc", "espera": 27.8 },
       { "dados": { "peso": 50, "altura": 1.6 }, "ver": "imc", "espera": 19.5 }
     ],
-    "dicas": ["Ao quadrado é `altura ** 2`.", "`round(valor, 1)` arredonda para uma casa."],
+    "dicas": [
+      "A altura ao quadrado é `altura ** 2`.",
+      "Para arredondar para uma casa, use `round(conta, 1)`."
+    ],
     "solucao": "imc = round(peso / altura ** 2, 1)"
   },
   {
@@ -585,7 +681,8 @@
     "nivel": "medio",
     "titulo": "Velocidade média",
     "enunciado": [
-      "Um carro percorreu `distancia` quilômetros em `minutos` minutos. Guarde em `velocidade` a média em quilômetros por hora."
+      "Peça ao usuário a distância de uma viagem em quilômetros (`distancia`) e o tempo gasto em minutos (`minutos`).",
+      "Calcule a velocidade média em quilômetros por hora e guarde em `velocidade`."
     ],
     "testes": [
       { "dados": { "distancia": 60, "minutos": 60 }, "ver": "velocidade", "espera": 60.0 },
@@ -593,8 +690,8 @@
       { "dados": { "distancia": 10, "minutos": 15 }, "ver": "velocidade", "espera": 40.0 }
     ],
     "dicas": [
-      "Primeiro transforme os minutos em horas.",
-      "Horas são `minutos / 60`. Divida a distância por esse valor."
+      "A velocidade é por hora, mas o tempo está em minutos. Converta primeiro.",
+      "O tempo em horas é `minutos / 60`. Divida a distância por esse resultado."
     ],
     "solucao": "horas = minutos / 60\nvelocidade = distancia / horas"
   },
@@ -602,15 +699,18 @@
     "id": "variaveis-medio-13",
     "nivel": "medio",
     "titulo": "Vizinhos do número",
-    "enunciado": ["Guarde em `antes` o número anterior a `numero` e em `depois` o seguinte."],
+    "enunciado": [
+      "Peça um número inteiro ao usuário (`numero`).",
+      "Guarde em `antes` o número que vem logo antes dele e em `depois` o que vem logo depois."
+    ],
     "testes": [
       { "dados": { "numero": 5 }, "ver": "(antes, depois)", "espera": [4, 6] },
       { "dados": { "numero": 0 }, "ver": "(antes, depois)", "espera": [-1, 1] },
       { "dados": { "numero": 100 }, "ver": "(antes, depois)", "espera": [99, 101] }
     ],
     "dicas": [
-      "São duas variáveis e duas contas simples.",
-      "Subtraia 1 para uma e some 1 para a outra."
+      "Para o número 5, o anterior é 4 e o seguinte é 6.",
+      "Tire 1 para achar o anterior e some 1 para achar o seguinte."
     ],
     "solucao": "antes = numero - 1\ndepois = numero + 1"
   },
@@ -619,7 +719,8 @@
     "nivel": "medio",
     "titulo": "Rachando a conta",
     "enunciado": [
-      "A `conta` do restaurante recebe 10% de serviço e é dividida entre `pessoas`. Guarde em `cada` o valor por pessoa, arredondado para duas casas."
+      "Peça ao usuário o valor da conta do restaurante (`conta`) e quantas pessoas vão dividir (`pessoas`).",
+      "Some 10% de serviço à conta e divida pelas pessoas. Guarde em `cada` o valor que cada uma paga, com duas casas decimais."
     ],
     "testes": [
       { "dados": { "conta": 100, "pessoas": 4 }, "ver": "cada", "espera": 27.5 },
@@ -627,8 +728,8 @@
       { "dados": { "conta": 60, "pessoas": 1 }, "ver": "cada", "espera": 66.0 }
     ],
     "dicas": [
-      "Some o serviço antes de dividir.",
-      "Somar 10% é multiplicar por 1.1. Depois divida e use `round(valor, 2)`."
+      "Primeiro some o serviço e só depois divida.",
+      "Somar 10% é multiplicar por 1.1. Para arredondar, use `round(conta, 2)`."
     ],
     "solucao": "cada = round(conta * 1.1 / pessoas, 2)"
   },
@@ -636,15 +737,18 @@
     "id": "variaveis-medio-15",
     "nivel": "medio",
     "titulo": "Sigla do mês",
-    "enunciado": ["Guarde em `sigla` as três primeiras letras de `mes`, em maiúsculas."],
+    "enunciado": [
+      "Peça ao usuário o nome de um mês (`mes`).",
+      "Pegue as três primeiras letras, em maiúsculas, e guarde em `sigla`. Para janeiro, o resultado é `JAN`."
+    ],
     "testes": [
       { "dados": { "mes": "janeiro" }, "ver": "sigla", "espera": "JAN" },
       { "dados": { "mes": "agosto" }, "ver": "sigla", "espera": "AGO" },
       { "dados": { "mes": "maio" }, "ver": "sigla", "espera": "MAI" }
     ],
     "dicas": [
-      "Um intervalo entre colchetes pega um pedaço do texto.",
-      "`mes[:3]` pega as posições 0, 1 e 2. Depois aplique `.upper()`."
+      "Dá para pegar um pedaço do texto com colchetes: `texto[:3]` são as três primeiras letras.",
+      "Depois, aplique `.upper()` para deixar tudo em maiúsculas."
     ],
     "solucao": "sigla = mes[:3].upper()"
   },
@@ -652,28 +756,37 @@
     "id": "variaveis-medio-16",
     "nivel": "medio",
     "titulo": "Último dígito",
-    "enunciado": ["Guarde em `digito` o último algarismo do número inteiro positivo `numero`."],
+    "enunciado": [
+      "Peça ao usuário um número inteiro positivo (`numero`).",
+      "Guarde em `digito` o último algarismo dele. Para 1234, o resultado é 4."
+    ],
     "testes": [
       { "dados": { "numero": 1234 }, "ver": "digito", "espera": 4 },
       { "dados": { "numero": 70 }, "ver": "digito", "espera": 0 },
       { "dados": { "numero": 5 }, "ver": "digito", "espera": 5 }
     ],
-    "dicas": ["Pense no resto da divisão por 10.", "`57 % 10` vale 7."],
+    "dicas": [
+      "O último algarismo é o resto da divisão por 10.",
+      "O sinal `%` calcula o resto. Por exemplo, `57 % 10` vale 7."
+    ],
     "solucao": "digito = numero % 10"
   },
   {
     "id": "variaveis-medio-17",
     "nivel": "medio",
     "titulo": "Frase com cálculo",
-    "enunciado": ["Mostre uma frase no formato `O dobro de 4 é 8`, usando `numero`."],
+    "enunciado": [
+      "Peça um número inteiro ao usuário (`numero`).",
+      "Mostre uma frase com o número e o dobro dele, assim: `O dobro de 4 é 8`."
+    ],
     "testes": [
       { "dados": { "numero": 4 }, "saida": "O dobro de 4 é 8" },
       { "dados": { "numero": 15 }, "saida": "O dobro de 15 é 30" },
       { "dados": { "numero": 0 }, "saida": "O dobro de 0 é 0" }
     ],
     "dicas": [
-      "As chaves da f-string aceitam contas, não só variáveis.",
-      "Use `{numero}` em um ponto e `{numero * 2}` no outro."
+      "Em uma f-string, as chaves aceitam variáveis e também contas.",
+      "Coloque `{numero}` no primeiro lugar e `{numero * 2}` no segundo."
     ],
     "solucao": "print(f\"O dobro de {numero} é {numero * 2}\")"
   },
@@ -681,15 +794,18 @@
     "id": "variaveis-medio-18",
     "nivel": "medio",
     "titulo": "Contando uma letra",
-    "enunciado": ["Guarde em `total` quantas vezes a letra `a` minúscula aparece em `texto`."],
+    "enunciado": [
+      "Peça um texto ao usuário (`texto`).",
+      "Conte quantas vezes a letra `a` minúscula aparece nele e guarde em `total`."
+    ],
     "testes": [
       { "dados": { "texto": "banana" }, "ver": "total", "espera": 3 },
       { "dados": { "texto": "casa amarela" }, "ver": "total", "espera": 5 },
       { "dados": { "texto": "sol" }, "ver": "total", "espera": 0 }
     ],
     "dicas": [
-      "Textos têm um método que conta ocorrências.",
-      "O método é `.count()`, com o que você procura dentro dos parênteses."
+      "Textos têm um comando que conta quantas vezes algo aparece: `.count()`.",
+      "Coloque entre os parênteses o que você procura, com aspas."
     ],
     "solucao": "total = texto.count(\"a\")"
   },
@@ -698,7 +814,8 @@
     "nivel": "medio",
     "titulo": "Juros simples",
     "enunciado": [
-      "Um `capital` rende `taxa` por cento ao mês, sempre sobre o valor inicial, por `meses` meses. Guarde em `montante` o valor final."
+      "Peça ao usuário o valor investido (`capital`), os juros por mês em porcentagem (`taxa`) e a quantidade de meses (`meses`).",
+      "Os juros de cada mês são sempre calculados sobre o valor investido. Guarde em `montante` o valor final, com os juros somados."
     ],
     "testes": [
       { "dados": { "capital": 1000, "taxa": 2, "meses": 5 }, "ver": "montante", "espera": 1100.0 },
@@ -706,8 +823,8 @@
       { "dados": { "capital": 200, "taxa": 10, "meses": 0 }, "ver": "montante", "espera": 200.0 }
     ],
     "dicas": [
-      "O juro de um mês é `capital * taxa / 100`.",
-      "Multiplique o juro pelos meses e some ao capital."
+      "Os juros de um mês são `capital * taxa / 100`.",
+      "Multiplique esses juros pela quantidade de meses e some ao valor investido."
     ],
     "solucao": "juros = capital * taxa / 100 * meses\nmontante = capital + juros"
   },
@@ -716,7 +833,8 @@
     "nivel": "medio",
     "titulo": "Zeros à esquerda",
     "enunciado": [
-      "Transforme `numero` em um texto de quatro dígitos, completando com zeros à esquerda. Guarde em `codigo`."
+      "Peça um número inteiro ao usuário (`numero`).",
+      "Transforme em um texto de quatro dígitos, com zeros na frente se faltar, e guarde em `codigo`. O 42 vira `0042`."
     ],
     "testes": [
       { "dados": { "numero": 42 }, "ver": "codigo", "espera": "0042" },
@@ -724,8 +842,8 @@
       { "dados": { "numero": 1234 }, "ver": "codigo", "espera": "1234" }
     ],
     "dicas": [
-      "O resultado é um texto, porque números não guardam zeros à esquerda.",
-      "Converta com `str()` e use `.zfill(4)`, ou use o formato `:04d` em uma f-string."
+      "O resultado precisa ser um texto, porque um número não guarda zeros na frente.",
+      "Converta com `str()` e complete com `.zfill(4)`. Outra opção é a f-string com `:04d`."
     ],
     "solucao": "codigo = str(numero).zfill(4)"
   },
@@ -734,7 +852,8 @@
     "nivel": "dificil",
     "titulo": "Relógio digital",
     "enunciado": [
-      "Converta `total` segundos para o formato `01:02:05` (horas, minutos e segundos com dois dígitos). Guarde em `relogio`."
+      "Peça ao usuário uma quantidade de segundos (`total`).",
+      "Converta para horas, minutos e segundos, com dois dígitos cada, e guarde em `relogio`. Para 3725, o resultado é `01:02:05`."
     ],
     "testes": [
       { "dados": { "total": 3725 }, "ver": "relogio", "espera": "01:02:05" },
@@ -743,8 +862,8 @@
       { "dados": { "total": 600 }, "ver": "relogio", "espera": "00:10:00" }
     ],
     "dicas": [
-      "Uma hora tem 3600 segundos. Use `//` e `%` para separar as partes.",
-      "Os minutos são `total % 3600 // 60`. Na f-string, `:02d` garante dois dígitos."
+      "Uma hora tem 3600 segundos. Use `//` para contar as horas completas e `%` para ver o que sobra.",
+      "Os minutos são `total % 3600 // 60`. Na f-string, `:02d` mostra o número com dois dígitos."
     ],
     "solucao": "horas = total // 3600\nminutos = total % 3600 // 60\nsegundos = total % 60\nrelogio = f\"{horas:02d}:{minutos:02d}:{segundos:02d}\""
   },
@@ -753,7 +872,8 @@
     "nivel": "dificil",
     "titulo": "Separando o nome",
     "enunciado": [
-      "A variável `completo` tem um nome e um sobrenome separados por espaço. Guarde cada parte em `nome` e `sobrenome`."
+      "Peça ao usuário o nome e o sobrenome de uma vez só, separados por um espaço (`completo`).",
+      "Separe as duas partes e guarde em `nome` e `sobrenome`."
     ],
     "testes": [
       {
@@ -768,7 +888,7 @@
       }
     ],
     "dicas": [
-      "O método `.split()` corta um texto nos espaços e devolve uma lista.",
+      "O comando `.split()` corta o texto nos espaços e devolve uma lista com as partes.",
       "Uma lista de dois itens pode preencher duas variáveis de uma vez: `x, y = lista`."
     ],
     "solucao": "nome, sobrenome = completo.split()"
@@ -778,15 +898,16 @@
     "nivel": "dificil",
     "titulo": "Data brasileira",
     "enunciado": [
-      "A variável `data` está no formato `2024-03-15`. Guarde em `brasileira` a mesma data no formato `15/03/2024`."
+      "Peça ao usuário uma data no formato `2024-03-15`, com ano, mês e dia (`data`).",
+      "Passe para o formato brasileiro, `15/03/2024`, e guarde em `brasileira`."
     ],
     "testes": [
       { "dados": { "data": "2024-03-15" }, "ver": "brasileira", "espera": "15/03/2024" },
       { "dados": { "data": "1999-12-01" }, "ver": "brasileira", "espera": "01/12/1999" }
     ],
     "dicas": [
-      "`.split(\"-\")` separa ano, mês e dia.",
-      "Guarde as três partes em variáveis e remonte com uma f-string na ordem nova."
+      "O comando `.split(\"-\")` separa o ano, o mês e o dia.",
+      "Guarde as três partes em variáveis e monte a data nova com uma f-string."
     ],
     "solucao": "ano, mes, dia = data.split(\"-\")\nbrasileira = f\"{dia}/{mes}/{ano}\""
   },
@@ -795,7 +916,8 @@
     "nivel": "dificil",
     "titulo": "Número ao contrário",
     "enunciado": [
-      "Guarde em `invertido` o número inteiro positivo `numero` com os algarismos na ordem inversa. O resultado deve ser um número."
+      "Peça ao usuário um número inteiro positivo (`numero`).",
+      "Inverta a ordem dos algarismos e guarde em `invertido`, como número. O 123 vira 321."
     ],
     "testes": [
       { "dados": { "numero": 123 }, "ver": "invertido", "espera": 321 },
@@ -803,8 +925,8 @@
       { "dados": { "numero": 120 }, "ver": "invertido", "espera": 21 }
     ],
     "dicas": [
-      "É mais fácil inverter um texto do que um número.",
-      "Converta com `str()`, inverta com `[::-1]` e volte com `int()`."
+      "É mais fácil inverter um texto do que um número. Converta antes com `str()`.",
+      "Inverta o texto com `[::-1]` e volte para número com `int()`."
     ],
     "solucao": "invertido = int(str(numero)[::-1])"
   },
@@ -812,15 +934,18 @@
     "id": "variaveis-dificil-05",
     "nivel": "dificil",
     "titulo": "Soma dos três dígitos",
-    "enunciado": ["O `numero` tem exatamente três algarismos. Guarde em `soma` a soma deles."],
+    "enunciado": [
+      "Peça ao usuário um número inteiro de três algarismos (`numero`).",
+      "Some os três algarismos e guarde em `soma`. Para 123, a conta é 1 + 2 + 3 = 6."
+    ],
     "testes": [
       { "dados": { "numero": 123 }, "ver": "soma", "espera": 6 },
       { "dados": { "numero": 999 }, "ver": "soma", "espera": 27 },
       { "dados": { "numero": 100 }, "ver": "soma", "espera": 1 }
     ],
     "dicas": [
-      "Separe centena, dezena e unidade com `//` e `%`.",
-      "A dezena é `numero // 10 % 10`."
+      "Separe a centena, a dezena e a unidade com `//` e `%`.",
+      "A centena é `numero // 100`, a dezena é `numero // 10 % 10` e a unidade é `numero % 10`."
     ],
     "solucao": "centena = numero // 100\ndezena = numero // 10 % 10\nunidade = numero % 10\nsoma = centena + dezena + unidade"
   },
@@ -829,7 +954,8 @@
     "nivel": "dificil",
     "titulo": "Rodízio de valores",
     "enunciado": [
-      "Faça um rodízio: `a` recebe o valor de `b`, `b` recebe o de `c` e `c` recebe o valor original de `a`."
+      "Peça três textos ao usuário: `a`, `b` e `c`.",
+      "Troque os valores de lugar: `a` fica com o de `b`, `b` fica com o de `c` e `c` fica com o que `a` tinha no começo."
     ],
     "testes": [
       {
@@ -840,8 +966,8 @@
       { "dados": { "a": "x", "b": "y", "c": "z" }, "ver": "(a, b, c)", "espera": ["y", "z", "x"] }
     ],
     "dicas": [
-      "Se trocar uma por vez, algum valor se perde. Guarde um deles antes.",
-      "O Python permite atribuir várias variáveis juntas: `x, y = y, x`."
+      "Se você trocar um por vez, o valor de `a` se perde. Guarde-o antes em outra variável.",
+      "O Python também troca várias variáveis de uma vez: `x, y = y, x`."
     ],
     "solucao": "a, b, c = b, c, a"
   },
@@ -850,7 +976,8 @@
     "nivel": "dificil",
     "titulo": "Hipotenusa",
     "enunciado": [
-      "Os lados menores de um triângulo retângulo medem `a` e `b`. Guarde em `hipotenusa` o lado maior."
+      "Peça ao usuário os dois lados menores de um triângulo retângulo: `a` e `b`.",
+      "Calcule o lado maior, chamado de hipotenusa, e guarde em `hipotenusa`."
     ],
     "testes": [
       { "dados": { "a": 3, "b": 4 }, "ver": "hipotenusa", "espera": 5.0 },
@@ -858,8 +985,8 @@
       { "dados": { "a": 1, "b": 1 }, "ver": "hipotenusa", "espera": 1.4142135623730951 }
     ],
     "dicas": [
-      "A hipotenusa ao quadrado é a soma dos quadrados dos outros dois lados.",
-      "Elevar a 0.5 é o mesmo que tirar a raiz quadrada."
+      "Some o quadrado de `a` com o quadrado de `b`. A hipotenusa é a raiz quadrada dessa soma.",
+      "Para tirar a raiz quadrada, eleve a 0.5: `16 ** 0.5` vale 4.0."
     ],
     "solucao": "hipotenusa = (a ** 2 + b ** 2) ** 0.5"
   },
@@ -868,7 +995,8 @@
     "nivel": "dificil",
     "titulo": "Notas do caixa",
     "enunciado": [
-      "Entregue `valor` reais usando o máximo de notas de 50 e depois o máximo de notas de 20. Guarde as quantidades em `n50` e `n20`, e o que faltar em `resto`."
+      "Peça ao usuário o valor de um saque, em reais inteiros (`valor`).",
+      "Use o máximo de notas de 50 e, com o que sobrar, o máximo de notas de 20. Guarde as quantidades em `n50` e `n20`, e o que não deu para entregar em `resto`."
     ],
     "testes": [
       { "dados": { "valor": 190 }, "ver": "(n50, n20, resto)", "espera": [3, 2, 0] },
@@ -877,8 +1005,8 @@
       { "dados": { "valor": 15 }, "ver": "(n50, n20, resto)", "espera": [0, 0, 15] }
     ],
     "dicas": [
-      "Use `//` para contar as notas e `%` para saber o que sobrou.",
-      "Calcule as notas de 20 sobre o que sobrou depois das de 50, não sobre o valor inteiro."
+      "Use `//` para contar as notas e `%` para saber quanto sobrou.",
+      "As notas de 20 são calculadas sobre o que sobrou das de 50, não sobre o valor inteiro."
     ],
     "solucao": "n50 = valor // 50\nresto = valor % 50\nn20 = resto // 20\nresto = resto % 20"
   },
@@ -887,7 +1015,8 @@
     "nivel": "dificil",
     "titulo": "Juros compostos",
     "enunciado": [
-      "Um `capital` cresce `taxa` por cento ao mês, com juros sobre juros, por `meses` meses. Guarde em `montante` o valor final, arredondado para duas casas."
+      "Peça ao usuário o valor investido (`capital`), os juros por mês em porcentagem (`taxa`) e a quantidade de meses (`meses`).",
+      "A cada mês, os juros são calculados sobre o valor já aumentado. Guarde em `montante` o valor final, com duas casas decimais."
     ],
     "testes": [
       { "dados": { "capital": 1000, "taxa": 10, "meses": 2 }, "ver": "montante", "espera": 1210.0 },
@@ -895,7 +1024,7 @@
       { "dados": { "capital": 100, "taxa": 5, "meses": 0 }, "ver": "montante", "espera": 100.0 }
     ],
     "dicas": [
-      "Crescer 10% é multiplicar por 1.1. Fazer isso por dois meses é multiplicar duas vezes.",
+      "Crescer 10% é multiplicar por 1.1. Em dois meses, você multiplica por 1.1 duas vezes.",
       "Multiplicar várias vezes pelo mesmo número é uma potência: `(1 + taxa / 100) ** meses`."
     ],
     "solucao": "montante = round(capital * (1 + taxa / 100) ** meses, 2)"
@@ -904,14 +1033,17 @@
     "id": "variaveis-dificil-10",
     "nivel": "dificil",
     "titulo": "Domínio do e-mail",
-    "enunciado": ["Guarde em `dominio` a parte de `email` que vem depois do `@`."],
+    "enunciado": [
+      "Peça ao usuário um e-mail (`email`).",
+      "Guarde em `dominio` só a parte que vem depois do `@`. Para `ana@exemplo.com`, é `exemplo.com`."
+    ],
     "testes": [
       { "dados": { "email": "ana@exemplo.com" }, "ver": "dominio", "espera": "exemplo.com" },
       { "dados": { "email": "contato@loja.com.br" }, "ver": "dominio", "espera": "loja.com.br" }
     ],
     "dicas": [
       "Corte o texto no `@` e fique com a segunda parte.",
-      "`.split(\"@\")` devolve uma lista. A segunda parte está na posição 1."
+      "O comando `.split(\"@\")` devolve uma lista. A segunda parte está na posição 1."
     ],
     "solucao": "dominio = email.split(\"@\")[1]"
   },
@@ -920,7 +1052,8 @@
     "nivel": "dificil",
     "titulo": "Nome arrumado",
     "enunciado": [
-      "O texto em `nome` veio com espaços nas pontas e letras misturadas. Guarde em `arrumado` o nome sem esses espaços, só com a primeira letra maiúscula."
+      "Peça ao usuário um nome (`nome`). Ele pode vir com espaços nas pontas e letras misturadas, como `  mARIA `.",
+      "Tire os espaços das pontas, deixe só a primeira letra maiúscula e guarde em `arrumado`."
     ],
     "testes": [
       { "dados": { "nome": "  mARIA " }, "ver": "arrumado", "espera": "Maria" },
@@ -928,8 +1061,8 @@
       { "dados": { "nome": " PEDRO" }, "ver": "arrumado", "espera": "Pedro" }
     ],
     "dicas": [
-      "São duas etapas: remover espaços e ajustar as letras.",
-      "Métodos podem ser encadeados: `.strip()` e depois `.capitalize()`. A ordem importa."
+      "São dois passos: tirar os espaços e depois ajustar as letras.",
+      "Você pode usar um comando depois do outro: `.strip()` e, em seguida, `.capitalize()`."
     ],
     "solucao": "arrumado = nome.strip().capitalize()"
   },
@@ -938,7 +1071,8 @@
     "nivel": "dificil",
     "titulo": "Distância entre pontos",
     "enunciado": [
-      "Calcule a distância em linha reta entre os pontos (`x1`, `y1`) e (`x2`, `y2`). Guarde em `distancia`, arredondada para duas casas."
+      "Peça ao usuário a posição de dois pontos: `x1` e `y1` para o primeiro, `x2` e `y2` para o segundo.",
+      "Calcule a distância em linha reta entre eles, com duas casas decimais, e guarde em `distancia`."
     ],
     "testes": [
       { "dados": { "x1": 0, "y1": 0, "x2": 3, "y2": 4 }, "ver": "distancia", "espera": 5.0 },
@@ -946,8 +1080,8 @@
       { "dados": { "x1": -2, "y1": 5, "x2": -2, "y2": 1 }, "ver": "distancia", "espera": 4.0 }
     ],
     "dicas": [
-      "As diferenças em x e em y são os lados menores de um triângulo retângulo.",
-      "Some os quadrados das diferenças e eleve a 0.5."
+      "Calcule a diferença entre os x e a diferença entre os y. Elas formam um triângulo retângulo.",
+      "Some os quadrados das diferenças e tire a raiz, elevando a 0.5. Arredonde com `round(conta, 2)`."
     ],
     "solucao": "dx = x2 - x1\ndy = y2 - y1\ndistancia = round((dx ** 2 + dy ** 2) ** 0.5, 2)"
   },
@@ -956,7 +1090,8 @@
     "nivel": "dificil",
     "titulo": "Desmontando a lista",
     "enunciado": [
-      "Da lista `fila`, guarde o primeiro item em `primeiro`, o último em `ultimo` e uma lista com todos os outros em `meio`."
+      "Crie a lista `fila` com pelo menos dois itens.",
+      "Guarde o primeiro item em `primeiro`, o último em `ultimo` e uma lista com os do meio em `meio`."
     ],
     "testes": [
       {
@@ -972,8 +1107,8 @@
       { "dados": { "fila": [9, 8, 7] }, "ver": "(primeiro, meio, ultimo)", "espera": [9, [8], 7] }
     ],
     "dicas": [
-      "Posições 0 e -1 dão as pontas. Um intervalo dá o meio.",
-      "`fila[1:-1]` pega tudo, menos o primeiro e o último."
+      "O primeiro item está na posição 0 e o último na posição -1.",
+      "O pedaço `fila[1:-1]` pega tudo, menos o primeiro e o último."
     ],
     "solucao": "primeiro, *meio, ultimo = fila"
   },
@@ -982,15 +1117,16 @@
     "nivel": "dificil",
     "titulo": "CPF com pontuação",
     "enunciado": [
-      "A variável `cpf` tem 11 dígitos em um texto. Guarde em `formatado` o CPF no formato `123.456.789-01`."
+      "Peça ao usuário um CPF só com os 11 números (`cpf`).",
+      "Coloque os pontos e o traço, no formato `123.456.789-01`, e guarde em `formatado`."
     ],
     "testes": [
       { "dados": { "cpf": "12345678901" }, "ver": "formatado", "espera": "123.456.789-01" },
       { "dados": { "cpf": "00011122233" }, "ver": "formatado", "espera": "000.111.222-33" }
     ],
     "dicas": [
-      "Corte o texto em quatro pedaços: três de 3 dígitos e um de 2.",
-      "O segundo pedaço é `cpf[3:6]`. Junte todos em uma f-string com os sinais."
+      "Mantenha o CPF como texto. Corte em quatro pedaços: três de 3 números e um de 2.",
+      "O segundo pedaço é `cpf[3:6]`. Junte todos em uma f-string, com os pontos e o traço."
     ],
     "solucao": "formatado = f\"{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:]}\""
   },
@@ -999,7 +1135,8 @@
     "nivel": "dificil",
     "titulo": "Preço antes do desconto",
     "enunciado": [
-      "Depois de `desconto` por cento de desconto, um produto saiu por `pago`. Guarde em `original` o preço antes do desconto, arredondado para duas casas."
+      "Um produto foi vendido com desconto. Peça ao usuário quanto ele pagou (`pago`) e a porcentagem do desconto (`desconto`).",
+      "Descubra o preço antes do desconto, com duas casas decimais, e guarde em `original`."
     ],
     "testes": [
       { "dados": { "pago": 90, "desconto": 10 }, "ver": "original", "espera": 100.0 },
@@ -1007,8 +1144,8 @@
       { "dados": { "pago": 50, "desconto": 0 }, "ver": "original", "espera": 50.0 }
     ],
     "dicas": [
-      "Somar 10% a 90 dá 99, não 100. O desconto foi sobre o preço original.",
-      "Com 10% de desconto você paga 0.9 do original. Desfaça com uma divisão."
+      "Somar 10% ao valor pago não funciona: o desconto foi calculado sobre o preço antigo.",
+      "Com 10% de desconto, paga-se 0.9 do preço antigo. Para voltar, divida o valor pago por 0.9."
     ],
     "solucao": "original = round(pago / (1 - desconto / 100), 2)"
   },
@@ -1017,7 +1154,8 @@
     "nivel": "dificil",
     "titulo": "Palavra do meio",
     "enunciado": [
-      "A `frase` tem exatamente três palavras. Guarde em `meio` a segunda, com as letras invertidas."
+      "Peça ao usuário uma frase com três palavras (`frase`).",
+      "Pegue a palavra do meio, inverta as letras e guarde em `meio`. Para `eu amo python`, o resultado é `oma`."
     ],
     "testes": [
       { "dados": { "frase": "eu amo python" }, "ver": "meio", "espera": "oma" },
@@ -1025,7 +1163,7 @@
       { "dados": { "frase": "um dois tres" }, "ver": "meio", "espera": "siod" }
     ],
     "dicas": [
-      "Separe as palavras com `.split()` e pegue a posição 1.",
+      "Separe as palavras com `.split()`. A do meio está na posição 1.",
       "Para inverter um texto, use `[::-1]`."
     ],
     "solucao": "meio = frase.split()[1][::-1]"
@@ -1035,7 +1173,8 @@
     "nivel": "dificil",
     "titulo": "Média da lista",
     "enunciado": [
-      "Guarde em `media` a média dos números da lista `notas`, arredondada para uma casa decimal. Não use laços."
+      "Crie a lista `notas` com alguns números.",
+      "Calcule a média deles, com uma casa decimal, e guarde em `media`. Não use `for` nem `while`."
     ],
     "testes": [
       { "dados": { "notas": [7, 8, 9] }, "ver": "media", "espera": 8.0 },
@@ -1043,8 +1182,8 @@
       { "dados": { "notas": [6, 7, 7, 8.5] }, "ver": "media", "espera": 7.1 }
     ],
     "dicas": [
-      "Média é a soma dividida pela quantidade.",
-      "`sum()` soma uma lista e `len()` conta os itens."
+      "A média é a soma dos números dividida pela quantidade deles.",
+      "`sum()` soma os números de uma lista e `len()` conta quantos são. Arredonde com `round(conta, 1)`."
     ],
     "solucao": "media = round(sum(notas) / len(notas), 1)"
   },
@@ -1052,15 +1191,18 @@
     "id": "variaveis-dificil-18",
     "nivel": "dificil",
     "titulo": "Extensão do arquivo",
-    "enunciado": ["Guarde em `extensao` o que vem depois do último ponto do nome em `arquivo`."],
+    "enunciado": [
+      "Peça ao usuário o nome de um arquivo, como `foto.png` (`arquivo`).",
+      "Guarde em `extensao` o que vem depois do último ponto. Para `foto.png`, é `png`."
+    ],
     "testes": [
       { "dados": { "arquivo": "foto.png" }, "ver": "extensao", "espera": "png" },
       { "dados": { "arquivo": "relatorio.final.pdf" }, "ver": "extensao", "espera": "pdf" },
       { "dados": { "arquivo": "dados.2024.csv" }, "ver": "extensao", "espera": "csv" }
     ],
     "dicas": [
-      "O nome pode ter vários pontos. Só o último interessa.",
-      "Depois de `.split(\".\")`, o último pedaço está na posição -1."
+      "O nome pode ter vários pontos, mas só o último interessa.",
+      "Corte com `.split(\".\")` e pegue o último pedaço, na posição -1."
     ],
     "solucao": "extensao = arquivo.split(\".\")[-1]"
   },
@@ -1069,7 +1211,8 @@
     "nivel": "dificil",
     "titulo": "Linha de nota fiscal",
     "enunciado": [
-      "Monte em `linha` o `produto` alinhado à esquerda em 10 espaços, seguido do `preco` com duas casas, alinhado à direita em 8 espaços."
+      "Peça ao usuário o nome de um produto (`produto`) e o preço (`preco`).",
+      "Monte um texto com o produto ocupando 10 espaços, à esquerda, e o preço ocupando 8 espaços, à direita, com duas casas decimais. Guarde em `linha`."
     ],
     "testes": [
       {
@@ -1089,8 +1232,8 @@
       }
     ],
     "dicas": [
-      "Em f-strings, `:<10` alinha à esquerda em 10 espaços e `:>8` alinha à direita em 8.",
-      "Dá para juntar alinhamento e casas decimais: `{preco:>8.2f}`."
+      "Em uma f-string, `:<10` ocupa 10 espaços alinhando à esquerda e `:>8` ocupa 8 alinhando à direita.",
+      "Dá para juntar o alinhamento e as casas decimais: `{preco:>8.2f}`."
     ],
     "solucao": "linha = f\"{produto:<10}{preco:>8.2f}\""
   },
@@ -1099,7 +1242,8 @@
     "nivel": "dificil",
     "titulo": "Ficha em dicionário",
     "enunciado": [
-      "Crie o dicionário `pessoa` com as chaves `nome`, `idade` e `adulto`. As duas primeiras usam as variáveis `nome` e `idade`. A última vale `True` se a idade for 18 ou mais e `False` se não for."
+      "Peça ao usuário o nome (`nome`) e a idade (`idade`).",
+      "Crie o dicionário `pessoa` com três chaves: `nome`, `idade` e `adulto`. A chave `adulto` vale `True` para 18 anos ou mais e `False` para menos."
     ],
     "testes": [
       {
@@ -1114,8 +1258,8 @@
       }
     ],
     "dicas": [
-      "Um dicionário usa chaves e pares separados por dois-pontos: `{\"cor\": \"azul\"}`.",
-      "O valor de `adulto` pode ser a própria comparação `idade >= 18`."
+      "Um dicionário liga chaves a valores: `{\"cor\": \"azul\", \"tamanho\": 3}`.",
+      "O valor de `adulto` pode ser a própria comparação: `idade >= 18`."
     ],
     "solucao": "pessoa = {\"nome\": nome, \"idade\": idade, \"adulto\": idade >= 18}"
   }

@@ -3,16 +3,20 @@
     "id": "par",
     "nivel": "facil",
     "titulo": "É par?",
-    "enunciado": ["Crie `par`, que vale `True` se `numero` for par e `False` se for ímpar."],
+    "enunciado": [
+      "Peça um número inteiro ao usuário (`numero`).",
+      "Crie `par` com `True` se ele for par e `False` se for ímpar."
+    ],
     "testes": [
       { "dados": { "numero": 4 }, "ver": "par", "espera": true },
       { "dados": { "numero": 7 }, "ver": "par", "espera": false },
       { "dados": { "numero": 0 }, "ver": "par", "espera": true }
     ],
     "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
       "Um número é par quando a divisão por 2 não deixa resto.",
-      "O operador `%` dá o resto da divisão: `7 % 2` vale 1.",
-      "Compare o resto com zero usando `==`. A comparação já produz `True` ou `False`."
+      "O sinal `%` calcula o resto da divisão: `7 % 2` vale 1.",
+      "Compare o resto com zero usando `==`. A comparação já dá `True` ou `False`."
     ],
     "solucao": "par = numero % 2 == 0"
   },
@@ -21,7 +25,8 @@
     "nivel": "facil",
     "titulo": "Nota válida",
     "enunciado": [
-      "Crie `valida`, que vale `True` quando a `nota` está entre 0 e 10, incluindo o 0 e o 10. Nos outros casos, vale `False`."
+      "Peça uma nota ao usuário (`nota`).",
+      "Crie `valida` com `True` se a nota estiver entre 0 e 10 e `False` se não estiver. O 0 e o 10 também são notas válidas."
     ],
     "testes": [
       { "dados": { "nota": 7.5 }, "ver": "valida", "espera": true },
@@ -31,9 +36,10 @@
       { "dados": { "nota": -1 }, "ver": "valida", "espera": false }
     ],
     "dicas": [
-      "São duas condições ao mesmo tempo: a nota não pode ser baixa demais nem alta demais.",
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `float()`, que aceita casas decimais.",
+      "São duas condições: a nota não pode ser menor que 0 nem maior que 10.",
       "Use `and` para exigir que as duas sejam verdadeiras.",
-      "O 0 e o 10 contam como válidos, então use `>=` e `<=`, não `>` e `<`."
+      "Como o 0 e o 10 valem, use `>=` e `<=`."
     ],
     "solucao": "valida = nota >= 0 and nota <= 10\n\n# Também funciona: valida = 0 <= nota <= 10"
   },
@@ -42,8 +48,9 @@
     "nivel": "facil",
     "titulo": "Entrada liberada",
     "enunciado": [
-      "Para entrar no show é preciso ter 18 anos ou mais **e** ter ingresso.",
-      "Conforme `idade` e `tem_ingresso` (`True` ou `False`), crie `pode_entrar` com `True` ou `False`."
+      "Para entrar no show, a pessoa precisa ter 18 anos ou mais **e** ter ingresso.",
+      "Peça a idade (`idade`) e crie `tem_ingresso` com `True` ou `False`.",
+      "Crie `pode_entrar` com `True` se a pessoa puder entrar e `False` se não puder."
     ],
     "testes": [
       { "dados": { "idade": 20, "tem_ingresso": true }, "ver": "pode_entrar", "espera": true },
@@ -52,8 +59,9 @@
       { "dados": { "idade": 16, "tem_ingresso": true }, "ver": "pode_entrar", "espera": false }
     ],
     "dicas": [
-      "As duas exigências precisam ser cumpridas juntas. Qual operador faz isso: `and` ou `or`?",
-      "`tem_ingresso` já é `True` ou `False`, então pode entrar direto na expressão.",
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "As duas exigências precisam ser cumpridas juntas. Qual palavra faz isso: `and` ou `or`?",
+      "`tem_ingresso` já é `True` ou `False`, então use a variável direto, sem comparar.",
       "Junte a comparação da idade (`>=`) com `tem_ingresso` usando `and`."
     ],
     "solucao": "pode_entrar = idade >= 18 and tem_ingresso"
@@ -62,15 +70,19 @@
     "id": "logica-facil-01",
     "nivel": "facil",
     "titulo": "Qual é maior?",
-    "enunciado": ["Crie `maior`, que vale `True` se `a` for maior que `b` e `False` se não for."],
+    "enunciado": [
+      "Peça dois números ao usuário: `a` e `b`.",
+      "Crie `maior` com `True` se `a` for maior que `b` e `False` se não for."
+    ],
     "testes": [
       { "dados": { "a": 5, "b": 3 }, "ver": "maior", "espera": true },
       { "dados": { "a": 2, "b": 9 }, "ver": "maior", "espera": false },
       { "dados": { "a": 4, "b": 4 }, "ver": "maior", "espera": false }
     ],
     "dicas": [
-      "Uma comparação já produz `True` ou `False`.",
-      "Guarde a própria comparação: o sinal de maior é `>`."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "Uma comparação já dá `True` ou `False`. Não precisa de `if`.",
+      "O sinal de maior é `>`. O modelo é `resultado = x > y`."
     ],
     "solucao": "maior = a > b"
   },
@@ -79,7 +91,8 @@
     "nivel": "facil",
     "titulo": "São iguais?",
     "enunciado": [
-      "Crie `iguais`, que vale `True` se `a` e `b` tiverem o mesmo valor e `False` se não tiverem."
+      "Peça dois textos ao usuário: `a` e `b`.",
+      "Crie `iguais` com `True` se os dois forem iguais e `False` se não forem."
     ],
     "testes": [
       { "dados": { "a": "lua", "b": "lua" }, "ver": "iguais", "espera": true },
@@ -87,8 +100,8 @@
       { "dados": { "a": "sol", "b": "sol" }, "ver": "iguais", "espera": true }
     ],
     "dicas": [
-      "Um sinal de igual guarda. Dois sinais comparam.",
-      "Escreva a comparação com `==` do lado direito do `=`."
+      "Um sinal `=` guarda um valor. Dois sinais `==` comparam.",
+      "O modelo é `resultado = x == y`."
     ],
     "solucao": "iguais = a == b"
   },
@@ -96,13 +109,20 @@
     "id": "logica-facil-03",
     "nivel": "facil",
     "titulo": "É ímpar?",
-    "enunciado": ["Crie `impar`, que vale `True` se `numero` for ímpar e `False` se for par."],
+    "enunciado": [
+      "Peça um número inteiro ao usuário (`numero`).",
+      "Crie `impar` com `True` se ele for ímpar e `False` se for par."
+    ],
     "testes": [
       { "dados": { "numero": 7 }, "ver": "impar", "espera": true },
       { "dados": { "numero": 10 }, "ver": "impar", "espera": false },
       { "dados": { "numero": 1 }, "ver": "impar", "espera": true }
     ],
-    "dicas": ["Um número ímpar deixa resto quando dividido por 2.", "Compare `numero % 2` com 1."],
+    "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "Um número é ímpar quando a divisão por 2 deixa resto 1.",
+      "O resto é `numero % 2`. Compare com 1 usando `==`."
+    ],
     "solucao": "impar = numero % 2 == 1"
   },
   {
@@ -110,14 +130,18 @@
     "nivel": "facil",
     "titulo": "Senhas diferentes",
     "enunciado": [
-      "Crie `diferentes`, que vale `True` se `senha` e `confirmacao` não forem iguais e `False` se forem."
+      "Peça ao usuário uma senha (`senha`) e peça para digitar de novo (`confirmacao`).",
+      "Crie `diferentes` com `True` se as duas não forem iguais e `False` se forem."
     ],
     "testes": [
       { "dados": { "senha": "abc", "confirmacao": "abc" }, "ver": "diferentes", "espera": false },
       { "dados": { "senha": "abc", "confirmacao": "abd" }, "ver": "diferentes", "espera": true },
       { "dados": { "senha": "A", "confirmacao": "a" }, "ver": "diferentes", "espera": true }
     ],
-    "dicas": ["Existe um operador próprio para \"diferente de\".", "O operador é `!=`."],
+    "dicas": [
+      "Existe um sinal que pergunta se dois valores são diferentes.",
+      "O sinal é `!=`. Ele dá `True` quando os valores não são iguais."
+    ],
     "solucao": "diferentes = senha != confirmacao"
   },
   {
@@ -125,15 +149,16 @@
     "nivel": "facil",
     "titulo": "O contrário",
     "enunciado": [
-      "A variável `chovendo` vale `True` ou `False`. Crie `seco` com o valor contrário."
+      "Crie `chovendo` com `True` ou `False`.",
+      "Crie `seco` com o valor contrário: se `chovendo` for `True`, `seco` é `False`, e o inverso também."
     ],
     "testes": [
       { "dados": { "chovendo": true }, "ver": "seco", "espera": false },
       { "dados": { "chovendo": false }, "ver": "seco", "espera": true }
     ],
     "dicas": [
-      "Um operador lógico inverte valores.",
-      "O operador é `not`, escrito antes da variável."
+      "A palavra `not` inverte: `not True` vale `False`.",
+      "Escreva `not` antes da variável que você quer inverter."
     ],
     "solucao": "seco = not chovendo"
   },
@@ -142,7 +167,9 @@
     "nivel": "facil",
     "titulo": "Chave e senha",
     "enunciado": [
-      "O cofre só abre com as duas coisas: `tem_chave` e `tem_senha`. Crie `abre` com `True` ou `False`."
+      "Um cofre só abre com a chave **e** com a senha.",
+      "Crie `tem_chave` e `tem_senha`, cada uma com `True` ou `False`.",
+      "Crie `abre` com `True` se o cofre abrir e `False` se não abrir."
     ],
     "testes": [
       { "dados": { "tem_chave": true, "tem_senha": true }, "ver": "abre", "espera": true },
@@ -150,8 +177,8 @@
       { "dados": { "tem_chave": false, "tem_senha": false }, "ver": "abre", "espera": false }
     ],
     "dicas": [
-      "As duas condições precisam ser verdadeiras ao mesmo tempo.",
-      "Use `and` entre as duas variáveis."
+      "As duas coisas precisam ser verdadeiras ao mesmo tempo.",
+      "Junte as duas variáveis com `and`."
     ],
     "solucao": "abre = tem_chave and tem_senha"
   },
@@ -160,7 +187,9 @@
     "nivel": "facil",
     "titulo": "Dinheiro ou cartão",
     "enunciado": [
-      "Basta uma das formas de pagamento: `tem_dinheiro` ou `tem_cartao`. Crie `pode_pagar` com `True` ou `False`."
+      "Para pagar, basta ter dinheiro **ou** cartão.",
+      "Crie `tem_dinheiro` e `tem_cartao`, cada uma com `True` ou `False`.",
+      "Crie `pode_pagar` com `True` se der para pagar e `False` se não der."
     ],
     "testes": [
       {
@@ -180,7 +209,7 @@
       },
       { "dados": { "tem_dinheiro": true, "tem_cartao": true }, "ver": "pode_pagar", "espera": true }
     ],
-    "dicas": ["Basta que uma das condições seja verdadeira.", "Use `or` entre as duas variáveis."],
+    "dicas": ["Basta que uma das duas seja verdadeira.", "Junte as duas variáveis com `or`."],
     "solucao": "pode_pagar = tem_dinheiro or tem_cartao"
   },
   {
@@ -188,14 +217,19 @@
     "nivel": "facil",
     "titulo": "É positivo?",
     "enunciado": [
-      "Crie `positivo`, que vale `True` se `numero` for maior que zero e `False` se não for."
+      "Peça um número ao usuário (`numero`).",
+      "Crie `positivo` com `True` se ele for maior que zero e `False` se não for."
     ],
     "testes": [
       { "dados": { "numero": 3 }, "ver": "positivo", "espera": true },
       { "dados": { "numero": -3 }, "ver": "positivo", "espera": false },
       { "dados": { "numero": 0 }, "ver": "positivo", "espera": false }
     ],
-    "dicas": ["O zero não é positivo.", "Compare com zero usando `>`."],
+    "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "O zero não é positivo.",
+      "Compare o número com 0 usando `>`."
+    ],
     "solucao": "positivo = numero > 0"
   },
   {
@@ -203,7 +237,8 @@
     "nivel": "facil",
     "titulo": "Múltiplo de cinco",
     "enunciado": [
-      "Crie `multiplo`, que vale `True` se `numero` for múltiplo de 5 e `False` se não for."
+      "Peça um número inteiro ao usuário (`numero`).",
+      "Crie `multiplo` com `True` se ele for múltiplo de 5 (5, 10, 15...) e `False` se não for."
     ],
     "testes": [
       { "dados": { "numero": 15 }, "ver": "multiplo", "espera": true },
@@ -212,8 +247,9 @@
       { "dados": { "numero": 100 }, "ver": "multiplo", "espera": true }
     ],
     "dicas": [
-      "Múltiplos de 5 não deixam resto na divisão por 5.",
-      "Compare `numero % 5` com zero."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "Um múltiplo de 5 não deixa resto quando é dividido por 5.",
+      "O resto é `numero % 5`. Compare com 0 usando `==`."
     ],
     "solucao": "multiplo = numero % 5 == 0"
   },
@@ -222,14 +258,19 @@
     "nivel": "facil",
     "titulo": "Frete grátis",
     "enunciado": [
-      "O frete é grátis em compras de 100 reais ou mais. Crie `gratis` com `True` ou `False`, conforme o `total`."
+      "Uma loja dá frete grátis em compras de 100 reais ou mais.",
+      "Peça o valor da compra (`total`) e crie `gratis` com `True` se o frete for grátis e `False` se não for."
     ],
     "testes": [
       { "dados": { "total": 150 }, "ver": "gratis", "espera": true },
       { "dados": { "total": 100 }, "ver": "gratis", "espera": true },
       { "dados": { "total": 99.9 }, "ver": "gratis", "espera": false }
     ],
-    "dicas": ["Exatamente 100 também conta.", "O sinal de maior ou igual é `>=`."],
+    "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `float()`, que aceita casas decimais.",
+      "Uma compra de exatamente 100 reais também ganha frete grátis.",
+      "O sinal de maior ou igual é `>=`."
+    ],
     "solucao": "gratis = total >= 100"
   },
   {
@@ -237,7 +278,8 @@
     "nivel": "facil",
     "titulo": "Termina em zero?",
     "enunciado": [
-      "Crie `redondo`, que vale `True` se o último algarismo de `numero` for 0 e `False` se não for."
+      "Peça um número inteiro ao usuário (`numero`).",
+      "Crie `redondo` com `True` se ele terminar em 0, como 120, e `False` se não terminar."
     ],
     "testes": [
       { "dados": { "numero": 120 }, "ver": "redondo", "espera": true },
@@ -245,8 +287,9 @@
       { "dados": { "numero": 7 }, "ver": "redondo", "espera": false }
     ],
     "dicas": [
-      "Números que terminam em zero são múltiplos de 10.",
-      "Veja o resto da divisão por 10."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "O resto da divisão por 10 é o último algarismo do número.",
+      "Calcule `numero % 10` e compare com 0."
     ],
     "solucao": "redondo = numero % 10 == 0"
   },
@@ -255,14 +298,18 @@
     "nivel": "facil",
     "titulo": "Campo vazio",
     "enunciado": [
-      "Crie `vazio`, que vale `True` se `texto` não tiver nenhum caractere e `False` se tiver."
+      "Peça um texto ao usuário (`texto`). Ele pode apertar Enter sem digitar nada.",
+      "Crie `vazio` com `True` se o texto estiver vazio e `False` se tiver algo escrito."
     ],
     "testes": [
       { "dados": { "texto": "" }, "ver": "vazio", "espera": true },
       { "dados": { "texto": "oi" }, "ver": "vazio", "espera": false },
       { "dados": { "texto": " " }, "ver": "vazio", "espera": false }
     ],
-    "dicas": ["Um texto vazio são duas aspas sem nada dentro.", "Compare `texto` com `\"\"`."],
+    "dicas": [
+      "Um texto vazio são duas aspas sem nada dentro: `\"\"`.",
+      "Compare `texto` com `\"\"` usando `==`."
+    ],
     "solucao": "vazio = texto == \"\""
   },
   {
@@ -270,7 +317,8 @@
     "nivel": "facil",
     "titulo": "A letra está na palavra?",
     "enunciado": [
-      "Crie `contem`, que vale `True` se `letra` aparecer em `palavra` e `False` se não aparecer."
+      "Peça ao usuário uma letra (`letra`) e uma palavra (`palavra`).",
+      "Crie `contem` com `True` se a letra aparecer na palavra e `False` se não aparecer."
     ],
     "testes": [
       { "dados": { "letra": "a", "palavra": "casa" }, "ver": "contem", "espera": true },
@@ -278,8 +326,8 @@
       { "dados": { "letra": "o", "palavra": "sol" }, "ver": "contem", "espera": true }
     ],
     "dicas": [
-      "O operador `in` verifica se algo está dentro de outra coisa.",
-      "A ordem é: o que você procura, `in`, onde procurar."
+      "A palavra `in` pergunta se uma coisa está dentro da outra.",
+      "Primeiro vem o que você procura, depois `in` e depois onde procurar."
     ],
     "solucao": "contem = letra in palavra"
   },
@@ -288,14 +336,19 @@
     "nivel": "facil",
     "titulo": "Doces que sobram",
     "enunciado": [
-      "São `doces` doces divididos igualmente entre `criancas` crianças. Guarde em `sobra` quantos restam."
+      "Peça ao usuário a quantidade de doces (`doces`) e de crianças (`criancas`).",
+      "Divida os doces igualmente entre as crianças e guarde em `sobra` quantos doces sobram."
     ],
     "testes": [
       { "dados": { "doces": 10, "criancas": 3 }, "ver": "sobra", "espera": 1 },
       { "dados": { "doces": 12, "criancas": 4 }, "ver": "sobra", "espera": 0 },
       { "dados": { "doces": 2, "criancas": 5 }, "ver": "sobra", "espera": 2 }
     ],
-    "dicas": ["O que sobra de uma divisão é o resto.", "Use o operador `%`."],
+    "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "O que sobra de uma divisão é o resto dela.",
+      "O sinal `%` calcula o resto: `7 % 2` vale 1."
+    ],
     "solucao": "sobra = doces % criancas"
   },
   {
@@ -303,7 +356,8 @@
     "nivel": "facil",
     "titulo": "Caixas completas",
     "enunciado": [
-      "Cada caixa leva 12 ovos. Guarde em `caixas` quantas caixas completas dá para encher com `ovos` ovos."
+      "Em cada caixa cabem 12 ovos. Peça ao usuário quantos ovos ele tem (`ovos`).",
+      "Guarde em `caixas` quantas caixas ele consegue encher por completo."
     ],
     "testes": [
       { "dados": { "ovos": 30 }, "ver": "caixas", "espera": 2 },
@@ -311,8 +365,9 @@
       { "dados": { "ovos": 11 }, "ver": "caixas", "espera": 0 }
     ],
     "dicas": [
-      "Só interessam as caixas cheias, sem parte decimal.",
-      "O operador `//` divide e descarta a parte quebrada."
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "Só contam as caixas cheias. Com 30 ovos, são 2 caixas, e sobram ovos.",
+      "O sinal `//` divide e joga fora a parte decimal."
     ],
     "solucao": "caixas = ovos // 12"
   },
@@ -321,14 +376,19 @@
     "nivel": "facil",
     "titulo": "Dentro do limite",
     "enunciado": [
-      "Crie `permitido`, que vale `True` se `velocidade` não passar de `limite` e `False` se passar."
+      "Peça ao usuário a velocidade do carro (`velocidade`) e o limite da via (`limite`).",
+      "Crie `permitido` com `True` se o carro não passou do limite e `False` se passou."
     ],
     "testes": [
       { "dados": { "velocidade": 60, "limite": 80 }, "ver": "permitido", "espera": true },
       { "dados": { "velocidade": 80, "limite": 80 }, "ver": "permitido", "espera": true },
       { "dados": { "velocidade": 81, "limite": 80 }, "ver": "permitido", "espera": false }
     ],
-    "dicas": ["Andar exatamente no limite é permitido.", "Use `<=`."],
+    "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `int()`, que serve para números inteiros.",
+      "Andar exatamente no limite é permitido.",
+      "O sinal de menor ou igual é `<=`."
+    ],
     "solucao": "permitido = velocidade <= limite"
   },
   {
@@ -336,14 +396,19 @@
     "nivel": "facil",
     "titulo": "Está com febre?",
     "enunciado": [
-      "Considere febre a partir de 37.8 graus. Crie `febre` com `True` ou `False`, conforme a `temperatura`."
+      "Uma pessoa está com febre a partir de 37.8 graus.",
+      "Peça a temperatura dela (`temperatura`) e crie `febre` com `True` se estiver com febre e `False` se não estiver."
     ],
     "testes": [
       { "dados": { "temperatura": 38.5 }, "ver": "febre", "espera": true },
       { "dados": { "temperatura": 37.8 }, "ver": "febre", "espera": true },
       { "dados": { "temperatura": 36.5 }, "ver": "febre", "espera": false }
     ],
-    "dicas": ["A partir de 37.8 inclui o próprio 37.8.", "Use `>=` e escreva o número com ponto."],
+    "dicas": [
+      "O `input()` sempre devolve um texto. Antes de fazer contas ou comparar números, converta com `float()`, que aceita casas decimais.",
+      "Quem tem exatamente 37.8 já está com febre.",
+      "Use `>=` e escreva 37.8 com ponto, não com vírgula."
+    ],
     "solucao": "febre = temperatura >= 37.8"
   },
   {
@@ -351,7 +416,8 @@
     "nivel": "facil",
     "titulo": "Está na lista?",
     "enunciado": [
-      "Crie `convidado`, que vale `True` se `nome` estiver na lista `convidados` e `False` se não estiver."
+      "Peça um nome ao usuário (`nome`) e crie a lista `convidados` com alguns nomes.",
+      "Crie `convidado` com `True` se o nome estiver na lista e `False` se não estiver."
     ],
     "testes": [
       {
@@ -367,8 +433,8 @@
       { "dados": { "nome": "Ana", "convidados": [] }, "ver": "convidado", "espera": false }
     ],
     "dicas": [
-      "O operador `in` também funciona com listas.",
-      "Escreva `nome in convidados` do lado direito do `=`."
+      "A palavra `in` pergunta se um item está em uma lista.",
+      "O modelo é `resultado = item in lista`."
     ],
     "solucao": "convidado = nome in convidados"
   },
@@ -377,7 +443,8 @@
     "nivel": "facil",
     "titulo": "Nem fome, nem sede",
     "enunciado": [
-      "Crie `satisfeito`, que vale `True` só quando `fome` e `sede` são falsos. Nos outros casos, vale `False`."
+      "Crie `fome` e `sede`, cada uma com `True` ou `False`.",
+      "Crie `satisfeito` com `True` só se a pessoa não tiver fome **nem** sede. Se tiver uma das duas, o valor é `False`."
     ],
     "testes": [
       { "dados": { "fome": false, "sede": false }, "ver": "satisfeito", "espera": true },
@@ -386,8 +453,8 @@
       { "dados": { "fome": true, "sede": true }, "ver": "satisfeito", "espera": false }
     ],
     "dicas": [
-      "As duas precisam ser falsas ao mesmo tempo.",
-      "Use `not` em cada variável e junte com `and`."
+      "As duas variáveis precisam ser falsas ao mesmo tempo.",
+      "Coloque `not` antes de cada variável e junte as duas partes com `and`."
     ],
     "solucao": "satisfeito = not fome and not sede"
   },
@@ -396,14 +463,18 @@
     "nivel": "facil",
     "titulo": "Palavra longa",
     "enunciado": [
-      "Crie `longa`, que vale `True` se `palavra` tiver mais de 6 letras e `False` se não tiver."
+      "Peça uma palavra ao usuário (`palavra`).",
+      "Crie `longa` com `True` se ela tiver mais de 6 letras e `False` se não tiver."
     ],
     "testes": [
       { "dados": { "palavra": "computador" }, "ver": "longa", "espera": true },
       { "dados": { "palavra": "python" }, "ver": "longa", "espera": false },
       { "dados": { "palavra": "janelas" }, "ver": "longa", "espera": true }
     ],
-    "dicas": ["Primeiro descubra o tamanho com `len()`.", "Mais de 6 não inclui o 6: use `>`."],
+    "dicas": [
+      "Descubra o tamanho da palavra com `len()`.",
+      "Mais de 6 não inclui o 6, então use `>`."
+    ],
     "solucao": "longa = len(palavra) > 6"
   },
   {
@@ -411,8 +482,9 @@
     "nivel": "medio",
     "titulo": "Dia de descanso",
     "enunciado": [
-      "Você descansa se for fim de semana **ou** feriado, desde que **não** esteja de plantão.",
-      "As variáveis `fim_de_semana`, `feriado` e `plantao` valem `True` ou `False`. Crie `descansa` com `True` ou `False`."
+      "Uma pessoa descansa se for fim de semana **ou** feriado, mas só se **não** estiver de plantão.",
+      "Crie `fim_de_semana`, `feriado` e `plantao`, cada uma com `True` ou `False`.",
+      "Crie `descansa` com `True` se ela descansar e `False` se não descansar."
     ],
     "testes": [
       {
@@ -437,9 +509,9 @@
       }
     ],
     "dicas": [
-      "Separe em duas partes: \"é dia de folga?\" e \"não estou de plantão?\".",
-      "O `not` inverte um valor: `not True` vale `False`.",
-      "O Python resolve `and` antes de `or`. Coloque a parte do `or` entre parênteses."
+      "Separe em duas perguntas: é fim de semana ou feriado? A pessoa está sem plantão?",
+      "A palavra `not` inverte: `not True` vale `False`.",
+      "O Python resolve o `and` antes do `or`. Coloque a parte do `or` entre parênteses."
     ],
     "solucao": "descansa = (fim_de_semana or feriado) and not plantao"
   },
@@ -448,7 +520,8 @@
     "nivel": "medio",
     "titulo": "Horas e minutos",
     "enunciado": [
-      "A variável `total` guarda uma duração em minutos. Crie `horas` com as horas completas e `minutos` com o que sobra."
+      "Peça ao usuário uma duração em minutos (`total`).",
+      "Guarde em `horas` quantas horas completas há nela e em `minutos` quantos minutos sobram. Para 135, são 2 horas e 15 minutos."
     ],
     "testes": [
       { "dados": { "total": 135 }, "ver": "(horas, minutos)", "espera": [2, 15] },
@@ -456,9 +529,9 @@
       { "dados": { "total": 45 }, "ver": "(horas, minutos)", "espera": [0, 45] }
     ],
     "dicas": [
-      "Quantos grupos completos de 60 cabem no total? E quanto sobra?",
-      "O operador `//` divide e descarta a parte quebrada: `7 // 2` vale 3.",
-      "Use `//` para as horas e `%`, o resto da divisão, para os minutos."
+      "Uma hora tem 60 minutos. Quantos grupos de 60 cabem no total?",
+      "O sinal `//` divide e joga fora a parte decimal: `7 // 2` vale 3.",
+      "Use `//` para achar as horas e `%`, que é o resto da divisão, para achar os minutos."
     ],
     "solucao": "horas = total // 60\nminutos = total % 60"
   },
@@ -467,7 +540,8 @@
     "nivel": "medio",
     "titulo": "Só um dos dois",
     "enunciado": [
-      "Crie `apenas_um`, que vale `True` quando exatamente um entre `a` e `b` é verdadeiro. Nos outros casos, vale `False`."
+      "Crie `a` e `b`, cada uma com `True` ou `False`.",
+      "Crie `apenas_um` com `True` se só uma das duas for verdadeira. Se as duas forem iguais, o valor é `False`."
     ],
     "testes": [
       { "dados": { "a": true, "b": false }, "ver": "apenas_um", "espera": true },
@@ -476,8 +550,8 @@
       { "dados": { "a": false, "b": false }, "ver": "apenas_um", "espera": false }
     ],
     "dicas": [
-      "O `or` sozinho não serve, porque aceita os dois verdadeiros.",
-      "Se só um é verdadeiro, os dois valores são diferentes."
+      "O `or` sozinho não serve, porque também aceita as duas verdadeiras.",
+      "Se só uma é verdadeira, então as duas são diferentes. O sinal de diferente é `!=`."
     ],
     "solucao": "apenas_um = a != b"
   },
@@ -486,7 +560,8 @@
     "nivel": "medio",
     "titulo": "Divisível por 3 e por 5",
     "enunciado": [
-      "Crie `divisivel`, que vale `True` se `numero` for divisível por 3 e também por 5. Se não, vale `False`."
+      "Peça um número inteiro ao usuário (`numero`).",
+      "Crie `divisivel` com `True` se ele for divisível por 3 **e** por 5 e `False` se não for."
     ],
     "testes": [
       { "dados": { "numero": 15 }, "ver": "divisivel", "espera": true },
@@ -495,8 +570,8 @@
       { "dados": { "numero": 30 }, "ver": "divisivel", "espera": true }
     ],
     "dicas": [
-      "São duas comparações de resto.",
-      "Junte `numero % 3 == 0` e `numero % 5 == 0` com `and`."
+      "Um número é divisível por outro quando a divisão não deixa resto.",
+      "Teste `numero % 3 == 0` e `numero % 5 == 0`, e junte os dois testes com `and`."
     ],
     "solucao": "divisivel = numero % 3 == 0 and numero % 5 == 0"
   },
@@ -505,7 +580,8 @@
     "nivel": "medio",
     "titulo": "Alerta de temperatura",
     "enunciado": [
-      "O sensor deve alertar abaixo de 10 ou acima de 30 graus. Crie `alerta` com `True` ou `False`, conforme a `temperatura`."
+      "Um sensor dá alerta quando a temperatura fica abaixo de 10 ou acima de 30 graus.",
+      "Peça a temperatura (`temperatura`) e crie `alerta` com `True` se houver alerta e `False` se não houver."
     ],
     "testes": [
       { "dados": { "temperatura": 5 }, "ver": "alerta", "espera": true },
@@ -515,8 +591,8 @@
       { "dados": { "temperatura": 30 }, "ver": "alerta", "espera": false }
     ],
     "dicas": [
-      "Uma temperatura não pode ser baixa e alta ao mesmo tempo. Qual operador usar?",
-      "Use `or`. Os valores 10 e 30 ainda são normais."
+      "Os valores 10 e 30 ainda são normais, então use `<` e `>`.",
+      "Basta que uma das duas situações aconteça. Junte com `or`."
     ],
     "solucao": "alerta = temperatura < 10 or temperatura > 30"
   },
@@ -525,7 +601,8 @@
     "nivel": "medio",
     "titulo": "Forma um triângulo?",
     "enunciado": [
-      "Três medidas formam um triângulo se cada uma for menor que a soma das outras duas. Crie `triangulo` com `True` ou `False` para `a`, `b` e `c`."
+      "Peça três medidas ao usuário: `a`, `b` e `c`.",
+      "Elas formam um triângulo se cada medida for menor que a soma das outras duas. Crie `triangulo` com `True` se formarem e `False` se não formarem."
     ],
     "testes": [
       { "dados": { "a": 3, "b": 4, "c": 5 }, "ver": "triangulo", "espera": true },
@@ -535,8 +612,8 @@
       { "dados": { "a": 1, "b": 2, "c": 3 }, "ver": "triangulo", "espera": false }
     ],
     "dicas": [
-      "São três comparações, uma para cada lado.",
-      "Todas precisam ser verdadeiras: `a < b + c`, e assim por diante, ligadas com `and`."
+      "São três comparações, uma para cada medida. A primeira é `a < b + c`.",
+      "As três precisam ser verdadeiras. Junte com `and`."
     ],
     "solucao": "triangulo = a < b + c and b < a + c and c < a + b"
   },
@@ -545,7 +622,8 @@
     "nivel": "medio",
     "titulo": "Mesmo sinal",
     "enunciado": [
-      "Os números `a` e `b` nunca são zero. Crie `mesmo_sinal`, que vale `True` se os dois forem positivos ou os dois negativos. Se não, vale `False`."
+      "Peça dois números ao usuário, diferentes de zero: `a` e `b`.",
+      "Crie `mesmo_sinal` com `True` se os dois forem positivos ou se os dois forem negativos. Se os sinais forem diferentes, o valor é `False`."
     ],
     "testes": [
       { "dados": { "a": 3, "b": 8 }, "ver": "mesmo_sinal", "espera": true },
@@ -554,8 +632,8 @@
       { "dados": { "a": -1, "b": 2 }, "ver": "mesmo_sinal", "espera": false }
     ],
     "dicas": [
-      "O que acontece com o sinal quando você multiplica os dois?",
-      "O produto é positivo quando os sinais são iguais."
+      "Multiplique os dois e pense no sinal do resultado.",
+      "Números de mesmo sinal multiplicados dão um resultado maior que zero."
     ],
     "solucao": "mesmo_sinal = a * b > 0"
   },
@@ -564,7 +642,8 @@
     "nivel": "medio",
     "titulo": "Quantas páginas?",
     "enunciado": [
-      "Uma lista tem `itens` itens e cada página mostra `por_pagina`. Guarde em `paginas` quantas páginas são necessárias, contando a última incompleta."
+      "Peça ao usuário quantos itens há em uma lista (`itens`) e quantos cabem em cada página (`por_pagina`).",
+      "Guarde em `paginas` quantas páginas são necessárias para mostrar todos. Com 25 itens e 10 por página, são 3 páginas."
     ],
     "testes": [
       { "dados": { "itens": 25, "por_pagina": 10 }, "ver": "paginas", "espera": 3 },
@@ -573,8 +652,8 @@
       { "dados": { "itens": 0, "por_pagina": 10 }, "ver": "paginas", "espera": 0 }
     ],
     "dicas": [
-      "`//` arredonda para baixo, mas aqui a sobra exige mais uma página.",
-      "Some `por_pagina - 1` aos itens antes de dividir com `//`."
+      "O sinal `//` arredonda para baixo, mas os itens que sobram precisam de mais uma página.",
+      "Some `por_pagina - 1` aos itens antes de dividir com `//`. Assim a conta arredonda para cima."
     ],
     "solucao": "paginas = (itens + por_pagina - 1) // por_pagina"
   },
@@ -583,7 +662,8 @@
     "nivel": "medio",
     "titulo": "Tamanho da senha",
     "enunciado": [
-      "Uma senha válida tem de 8 a 16 caracteres. Crie `valida` com `True` ou `False`, conforme `senha`."
+      "Uma senha válida tem de 8 a 16 caracteres.",
+      "Peça a senha (`senha`) e crie `valida` com `True` se o tamanho estiver certo e `False` se não estiver."
     ],
     "testes": [
       { "dados": { "senha": "abcdefgh" }, "ver": "valida", "espera": true },
@@ -592,8 +672,8 @@
       { "dados": { "senha": "abcdefghijklmnopq" }, "ver": "valida", "espera": false }
     ],
     "dicas": [
-      "Meça com `len()` e verifique os dois limites.",
-      "O Python aceita comparações encadeadas: `8 <= x <= 16`."
+      "Descubra o tamanho com `len()`. O 8 e o 16 também valem.",
+      "O Python aceita duas comparações juntas: `8 <= tamanho <= 16`."
     ],
     "solucao": "valida = 8 <= len(senha) <= 16"
   },
@@ -602,7 +682,8 @@
     "nivel": "medio",
     "titulo": "Acesso de administrador",
     "enunciado": [
-      "O acesso exige `usuario` igual a `admin`, `senha` igual a `1234` (texto) e conta não bloqueada. A variável `bloqueado` vale `True` ou `False`. Crie `acesso` com `True` ou `False`."
+      "Peça o usuário (`usuario`) e a senha (`senha`), e crie `bloqueado` com `True` ou `False`.",
+      "Crie `acesso` com `True` se o usuário for `admin`, a senha for `1234` e a conta não estiver bloqueada. Se faltar algo, o valor é `False`."
     ],
     "testes": [
       {
@@ -627,8 +708,8 @@
       }
     ],
     "dicas": [
-      "São três exigências ligadas por `and`.",
-      "Compare a senha com `\"1234\"`, entre aspas, e use `not bloqueado`."
+      "São três exigências, e todas precisam ser cumpridas. Junte com `and`.",
+      "A senha é um texto: compare com `\"1234\"`, entre aspas. Para a conta, use `not bloqueado`."
     ],
     "solucao": "acesso = usuario == \"admin\" and senha == \"1234\" and not bloqueado"
   },
@@ -637,7 +718,8 @@
     "nivel": "medio",
     "titulo": "Três iguais",
     "enunciado": [
-      "Crie `iguais`, que vale `True` se `a`, `b` e `c` tiverem todos o mesmo valor e `False` se não tiverem."
+      "Peça três números ao usuário: `a`, `b` e `c`.",
+      "Crie `iguais` com `True` se os três forem iguais e `False` se algum for diferente."
     ],
     "testes": [
       { "dados": { "a": 2, "b": 2, "c": 2 }, "ver": "iguais", "espera": true },
@@ -645,7 +727,10 @@
       { "dados": { "a": 1, "b": 2, "c": 2 }, "ver": "iguais", "espera": false },
       { "dados": { "a": 1, "b": 2, "c": 1 }, "ver": "iguais", "espera": false }
     ],
-    "dicas": ["Comparar só dois deles não basta.", "O Python aceita `a == b == c`."],
+    "dicas": [
+      "Comparar só dois deles não basta.",
+      "O Python aceita duas comparações juntas: `x == y == z`."
+    ],
     "solucao": "iguais = a == b == c"
   },
   {
@@ -653,7 +738,8 @@
     "nivel": "medio",
     "titulo": "Em ordem crescente",
     "enunciado": [
-      "Crie `crescente`, que vale `True` se `a`, `b` e `c` estiverem em ordem crescente, sem valores repetidos. Se não, vale `False`."
+      "Peça três números ao usuário: `a`, `b` e `c`.",
+      "Crie `crescente` com `True` se cada número for menor que o seguinte (`a`, depois `b`, depois `c`) e `False` se não for. Números repetidos não valem."
     ],
     "testes": [
       { "dados": { "a": 1, "b": 2, "c": 3 }, "ver": "crescente", "espera": true },
@@ -662,8 +748,8 @@
       { "dados": { "a": 3, "b": 2, "c": 1 }, "ver": "crescente", "espera": false }
     ],
     "dicas": [
-      "Cada número precisa ser menor que o próximo.",
-      "Encadeie as comparações: `a < b < c`."
+      "O primeiro precisa ser menor que o segundo, e o segundo menor que o terceiro.",
+      "O Python aceita duas comparações juntas: `x < y < z`."
     ],
     "solucao": "crescente = a < b < c"
   },
@@ -671,7 +757,10 @@
     "id": "logica-medio-11",
     "nivel": "medio",
     "titulo": "Algarismo das dezenas",
-    "enunciado": ["Guarde em `dezena` o algarismo das dezenas do inteiro positivo `numero`."],
+    "enunciado": [
+      "Peça ao usuário um número inteiro positivo (`numero`).",
+      "Guarde em `dezena` o algarismo das dezenas, que é o penúltimo. Para 1234, é o 3."
+    ],
     "testes": [
       { "dados": { "numero": 1234 }, "ver": "dezena", "espera": 3 },
       { "dados": { "numero": 57 }, "ver": "dezena", "espera": 5 },
@@ -679,8 +768,8 @@
       { "dados": { "numero": 905 }, "ver": "dezena", "espera": 0 }
     ],
     "dicas": [
-      "Primeiro jogue fora a unidade, depois pegue o último algarismo.",
-      "`numero // 10` remove a unidade. Em seguida use `% 10`."
+      "Primeiro tire o último algarismo. Depois pegue o último do que sobrou.",
+      "`numero // 10` tira o último algarismo, e `% 10` pega o último."
     ],
     "solucao": "dezena = numero // 10 % 10"
   },
@@ -689,7 +778,8 @@
     "nivel": "medio",
     "titulo": "Dia da semana futuro",
     "enunciado": [
-      "Os dias vão de 0 (domingo) a 6 (sábado). Hoje é `hoje`. Guarde em `futuro` o número do dia da semana daqui a `dias` dias."
+      "Os dias da semana são números de 0 (domingo) a 6 (sábado). Peça o dia de hoje (`hoje`) e quantos dias vão passar (`dias`).",
+      "Guarde em `futuro` o número do dia da semana depois desse tempo. Se hoje é 5 e passam 3 dias, o resultado é 1."
     ],
     "testes": [
       { "dados": { "hoje": 5, "dias": 3 }, "ver": "futuro", "espera": 1 },
@@ -698,8 +788,8 @@
       { "dados": { "hoje": 6, "dias": 100 }, "ver": "futuro", "espera": 1 }
     ],
     "dicas": [
-      "Depois do 6, a contagem volta para o 0.",
-      "O resto da divisão por 7 faz essa volta."
+      "Depois do dia 6, a contagem volta para o 0.",
+      "Some os dois números e pegue o resto da divisão por 7 com `%`."
     ],
     "solucao": "futuro = (hoje + dias) % 7"
   },
@@ -708,7 +798,8 @@
     "nivel": "medio",
     "titulo": "É vogal?",
     "enunciado": [
-      "Crie `vogal`, que vale `True` se `letra` for uma vogal sem acento, maiúscula ou minúscula. Se não, vale `False`."
+      "Peça uma letra ao usuário (`letra`), sem acento. Ela pode ser maiúscula ou minúscula.",
+      "Crie `vogal` com `True` se for uma vogal e `False` se não for."
     ],
     "testes": [
       { "dados": { "letra": "a" }, "ver": "vogal", "espera": true },
@@ -717,8 +808,8 @@
       { "dados": { "letra": "Z" }, "ver": "vogal", "espera": false }
     ],
     "dicas": [
-      "Verifique se a letra está dentro do texto `\"aeiou\"`.",
-      "Use `letra.lower()` para tratar as maiúsculas."
+      "Verifique se a letra está dentro do texto `\"aeiou\"`, usando `in`.",
+      "Para aceitar maiúsculas, passe a letra para minúscula antes: `letra.lower()`."
     ],
     "solucao": "vogal = letra.lower() in \"aeiou\""
   },
@@ -727,7 +818,8 @@
     "nivel": "medio",
     "titulo": "Os dois são pares",
     "enunciado": [
-      "Crie `ambos_pares`, que vale `True` se `a` e `b` forem pares e `False` se não forem."
+      "Peça dois números inteiros ao usuário: `a` e `b`.",
+      "Crie `ambos_pares` com `True` se os dois forem pares e `False` se algum for ímpar."
     ],
     "testes": [
       { "dados": { "a": 2, "b": 4 }, "ver": "ambos_pares", "espera": true },
@@ -736,8 +828,8 @@
       { "dados": { "a": 1, "b": 4 }, "ver": "ambos_pares", "espera": false }
     ],
     "dicas": [
-      "Somar os dois não serve: 1 + 3 é par, mas nenhum deles é.",
-      "Teste o resto de cada um por 2 e junte com `and`."
+      "Teste cada número separadamente. Somar os dois não serve: 1 + 3 é par, mas nenhum deles é.",
+      "Um número é par quando o resto por 2 é 0. Junte os dois testes com `and`."
     ],
     "solucao": "ambos_pares = a % 2 == 0 and b % 2 == 0"
   },
@@ -746,7 +838,9 @@
     "nivel": "medio",
     "titulo": "Loja aberta",
     "enunciado": [
-      "A loja abre em dias úteis, das 9h até antes das 18h. Com `hora` (inteiro) e `dia_util`, crie `aberta` com `True` ou `False`."
+      "Uma loja abre só em dias úteis, das 9 até antes das 18 horas.",
+      "Peça a hora, em número inteiro (`hora`), e crie `dia_util` com `True` ou `False`.",
+      "Crie `aberta` com `True` se a loja estiver aberta e `False` se estiver fechada."
     ],
     "testes": [
       { "dados": { "hora": 10, "dia_util": true }, "ver": "aberta", "espera": true },
@@ -754,7 +848,10 @@
       { "dados": { "hora": 9, "dia_util": true }, "ver": "aberta", "espera": true },
       { "dados": { "hora": 10, "dia_util": false }, "ver": "aberta", "espera": false }
     ],
-    "dicas": ["Às 9h já está aberta, às 18h já fechou.", "Junte `dia_util` com `9 <= hora < 18`."],
+    "dicas": [
+      "Às 9 horas ela já está aberta. Às 18 ela já fechou.",
+      "O horário é `9 <= hora < 18`. Junte com `dia_util` usando `and`."
+    ],
     "solucao": "aberta = dia_util and 9 <= hora < 18"
   },
   {
@@ -762,14 +859,18 @@
     "nivel": "medio",
     "titulo": "Relógio de 24 horas",
     "enunciado": [
-      "Agora são `hora` horas. Guarde em `depois` que horas serão após `passadas` horas, em um relógio de 0 a 23."
+      "Peça ao usuário a hora de agora, de 0 a 23 (`hora`), e quantas horas vão passar (`passadas`).",
+      "Guarde em `depois` que horas serão. Se são 22 horas e passam 5, o resultado é 3."
     ],
     "testes": [
       { "dados": { "hora": 22, "passadas": 5 }, "ver": "depois", "espera": 3 },
       { "dados": { "hora": 10, "passadas": 3 }, "ver": "depois", "espera": 13 },
       { "dados": { "hora": 0, "passadas": 48 }, "ver": "depois", "espera": 0 }
     ],
-    "dicas": ["Depois das 23 horas vem 0.", "Some e use o resto da divisão por 24."],
+    "dicas": [
+      "Depois das 23 horas, o relógio volta para 0.",
+      "Some os dois números e pegue o resto da divisão por 24 com `%`."
+    ],
     "solucao": "depois = (hora + passadas) % 24"
   },
   {
@@ -777,7 +878,8 @@
     "nivel": "medio",
     "titulo": "Começa e termina igual",
     "enunciado": [
-      "Crie `mesma`, que vale `True` se a primeira e a última letra de `palavra` forem iguais, sem diferenciar maiúsculas. Se não, vale `False`."
+      "Peça uma palavra ao usuário (`palavra`).",
+      "Crie `mesma` com `True` se ela começar e terminar com a mesma letra e `False` se não. Aqui, `A` e `a` contam como a mesma letra."
     ],
     "testes": [
       { "dados": { "palavra": "Ana" }, "ver": "mesma", "espera": true },
@@ -786,8 +888,8 @@
       { "dados": { "palavra": "x" }, "ver": "mesma", "espera": true }
     ],
     "dicas": [
-      "Posição 0 é a primeira e -1 é a última.",
-      "Compare depois de aplicar `.lower()` na palavra."
+      "A primeira letra está na posição 0 e a última na posição -1.",
+      "Passe a palavra para minúsculas com `.lower()` antes de comparar."
     ],
     "solucao": "mesma = palavra[0].lower() == palavra[-1].lower()"
   },
@@ -796,7 +898,8 @@
     "nivel": "medio",
     "titulo": "Pelo menos dois",
     "enunciado": [
-      "Três jurados votaram: `a`, `b` e `c` valem `True` ou `False`. Crie `aprovado`, que vale `True` se pelo menos dois votaram `True`. Se não, vale `False`."
+      "Três jurados votaram. Crie os votos `a`, `b` e `c`, cada um com `True` (sim) ou `False` (não).",
+      "Crie `aprovado` com `True` se pelo menos dois votaram sim e `False` se não."
     ],
     "testes": [
       { "dados": { "a": true, "b": true, "c": false }, "ver": "aprovado", "espera": true },
@@ -806,8 +909,8 @@
       { "dados": { "a": true, "b": false, "c": true }, "ver": "aprovado", "espera": true }
     ],
     "dicas": [
-      "Você pode listar os pares possíveis com `and` e juntá-los com `or`.",
-      "Um atalho: em contas, `True` vale 1 e `False` vale 0."
+      "Em uma conta, `True` vale 1 e `False` vale 0. Então dá para somar os votos.",
+      "Some os três votos e veja se o total é 2 ou mais."
     ],
     "solucao": "aprovado = a + b + c >= 2"
   },
@@ -816,7 +919,9 @@
     "nivel": "medio",
     "titulo": "Meia-entrada",
     "enunciado": [
-      "Paga meia quem tem menos de 12 anos, quem tem 60 ou mais e quem é estudante. Com `idade` e `estudante`, crie `meia` com `True` ou `False`."
+      "Paga meia-entrada quem tem menos de 12 anos, quem tem 60 anos ou mais e quem é estudante.",
+      "Peça a idade (`idade`) e crie `estudante` com `True` ou `False`.",
+      "Crie `meia` com `True` se a pessoa pagar meia e `False` se não pagar."
     ],
     "testes": [
       { "dados": { "idade": 10, "estudante": false }, "ver": "meia", "espera": true },
@@ -825,7 +930,10 @@
       { "dados": { "idade": 30, "estudante": false }, "ver": "meia", "espera": false },
       { "dados": { "idade": 12, "estudante": false }, "ver": "meia", "espera": false }
     ],
-    "dicas": ["Basta cumprir uma das três condições.", "Ligue as três com `or`."],
+    "dicas": [
+      "Basta cumprir uma das três condições.",
+      "Junte as três com `or`. A variável `estudante` entra direto, sem comparar."
+    ],
     "solucao": "meia = idade < 12 or idade >= 60 or estudante"
   },
   {
@@ -833,7 +941,8 @@
     "nivel": "medio",
     "titulo": "Só números",
     "enunciado": [
-      "Crie `numerico`, que vale `True` se `texto` tiver só algarismos e `False` se tiver outra coisa."
+      "Peça um texto ao usuário (`texto`).",
+      "Crie `numerico` com `True` se ele tiver só números, como `12345`, e `False` se tiver qualquer outra coisa."
     ],
     "testes": [
       { "dados": { "texto": "12345" }, "ver": "numerico", "espera": true },
@@ -841,7 +950,10 @@
       { "dados": { "texto": "1 2" }, "ver": "numerico", "espera": false },
       { "dados": { "texto": "007" }, "ver": "numerico", "espera": true }
     ],
-    "dicas": ["Textos têm um método que responde exatamente isso.", "O método é `.isdigit()`."],
+    "dicas": [
+      "Textos têm um comando que responde se só há números neles: `.isdigit()`.",
+      "O comando já dá `True` ou `False`. Mantenha o que foi digitado como texto, sem `int()`."
+    ],
     "solucao": "numerico = texto.isdigit()"
   },
   {
@@ -849,7 +961,8 @@
     "nivel": "dificil",
     "titulo": "Horários que se cruzam",
     "enunciado": [
-      "Uma reunião vai de `ini1` a `fim1` e outra de `ini2` a `fim2`. Crie `cruzam`, que vale `True` se houver algum momento em comum, incluindo as pontas. Se não, vale `False`."
+      "Peça o horário de duas reuniões: a primeira vai de `ini1` a `fim1` e a segunda vai de `ini2` a `fim2`.",
+      "Crie `cruzam` com `True` se elas tiverem algum momento em comum e `False` se não. Se uma termina na hora em que a outra começa, também conta."
     ],
     "testes": [
       {
@@ -879,8 +992,8 @@
       }
     ],
     "dicas": [
-      "Pense primeiro em quando elas não se cruzam: uma termina antes de a outra começar.",
-      "Elas se cruzam quando cada uma começa antes do fim da outra, ou na mesma hora."
+      "Pense no contrário: elas não se cruzam quando uma termina antes de a outra começar.",
+      "Elas se cruzam quando cada uma começa antes do fim da outra, ou na mesma hora. São duas comparações com `<=`, juntas com `and`."
     ],
     "solucao": "cruzam = ini1 <= fim2 and ini2 <= fim1"
   },
@@ -889,7 +1002,8 @@
     "nivel": "dificil",
     "titulo": "Quadrado perfeito",
     "enunciado": [
-      "Um quadrado perfeito é o resultado de um inteiro vezes ele mesmo, como 25. Crie `perfeito` com `True` ou `False` para `numero`, que nunca é negativo."
+      "Um quadrado perfeito é um número inteiro vezes ele mesmo. O 25 é um deles, porque 5 x 5 = 25.",
+      "Peça um número inteiro, zero ou maior (`numero`), e crie `perfeito` com `True` se ele for quadrado perfeito e `False` se não for."
     ],
     "testes": [
       { "dados": { "numero": 25 }, "ver": "perfeito", "espera": true },
@@ -899,8 +1013,8 @@
       { "dados": { "numero": 2 }, "ver": "perfeito", "espera": false }
     ],
     "dicas": [
-      "Tire a raiz, arredonde e veja se, ao quadrado, volta ao número.",
-      "`round(numero ** 0.5)` dá o inteiro mais próximo da raiz."
+      "Tire a raiz quadrada e arredonde. Se esse valor vezes ele mesmo der o número, ele é perfeito.",
+      "`round(numero ** 0.5)` dá o número inteiro mais próximo da raiz."
     ],
     "solucao": "raiz = round(numero ** 0.5)\nperfeito = raiz ** 2 == numero"
   },
@@ -909,7 +1023,8 @@
     "nivel": "dificil",
     "titulo": "Número espelho",
     "enunciado": [
-      "Crie `espelho`, que vale `True` se o inteiro positivo `numero` for igual lido de trás para frente, como 1221. Se não, vale `False`."
+      "Peça ao usuário um número inteiro positivo (`numero`).",
+      "Crie `espelho` com `True` se ele for igual de trás para frente, como 1221, e `False` se não for."
     ],
     "testes": [
       { "dados": { "numero": 1221 }, "ver": "espelho", "espera": true },
@@ -919,8 +1034,8 @@
       { "dados": { "numero": 110 }, "ver": "espelho", "espera": false }
     ],
     "dicas": [
-      "Transforme o número em texto para poder invertê-lo.",
-      "Compare `str(numero)` com a versão invertida por `[::-1]`."
+      "Um texto é mais fácil de inverter. Converta o número com `str()`.",
+      "Compare o texto com ele mesmo invertido, usando `[::-1]`."
     ],
     "solucao": "texto = str(numero)\nespelho = texto == texto[::-1]"
   },
@@ -929,7 +1044,8 @@
     "nivel": "dificil",
     "titulo": "Exatamente um",
     "enunciado": [
-      "Crie `exato`, que vale `True` se exatamente um entre `a`, `b` e `c` for verdadeiro. Se não, vale `False`."
+      "Crie `a`, `b` e `c`, cada uma com `True` ou `False`.",
+      "Crie `exato` com `True` se só uma das três for verdadeira e `False` nos outros casos."
     ],
     "testes": [
       { "dados": { "a": true, "b": false, "c": false }, "ver": "exato", "espera": true },
@@ -939,8 +1055,8 @@
       { "dados": { "a": true, "b": true, "c": false }, "ver": "exato", "espera": false }
     ],
     "dicas": [
-      "Encadear `!=` falha quando os três são verdadeiros.",
-      "Some os três: `True` conta como 1. O total precisa ser 1."
+      "Em uma conta, `True` vale 1 e `False` vale 0.",
+      "Some as três e veja se o total é exatamente 1."
     ],
     "solucao": "exato = a + b + c == 1"
   },
@@ -949,7 +1065,8 @@
     "nivel": "dificil",
     "titulo": "Clique no botão",
     "enunciado": [
-      "Um botão começa no ponto (`bx`, `by`) e mede `largura` por `altura`, crescendo para valores maiores. Crie `dentro`, que vale `True` se o clique em (`x`, `y`) estiver no botão, contando as bordas. Se não, vale `False`."
+      "Um botão na tela começa no ponto (`bx`, `by`) e tem uma `largura` e uma `altura`. O clique acontece no ponto (`x`, `y`). Peça esses seis números ao usuário.",
+      "Crie `dentro` com `True` se o clique cair no botão e `False` se não cair. As bordas fazem parte do botão."
     ],
     "testes": [
       {
@@ -979,8 +1096,8 @@
       }
     ],
     "dicas": [
-      "Verifique o eixo x e o eixo y separadamente.",
-      "No eixo x, o botão vai de `bx` até `bx + largura`."
+      "Confira a posição horizontal (x) e a vertical (y) separadamente. As duas precisam estar certas.",
+      "Na horizontal, o botão vai de `bx` até `bx + largura`. Na vertical, vai de `by` até `by + altura`."
     ],
     "solucao": "dentro = bx <= x <= bx + largura and by <= y <= by + altura"
   },
@@ -989,7 +1106,8 @@
     "nivel": "dificil",
     "titulo": "Movimento do rei",
     "enunciado": [
-      "No xadrez, o rei anda uma casa em qualquer direção. Ele está em (`l1`, `c1`) e quer ir para (`l2`, `c2`). Crie `valido` com `True` ou `False`. Ficar parado não vale."
+      "No xadrez, o rei anda uma casa em qualquer direção, inclusive na diagonal. Peça a linha e a coluna em que ele está (`l1`, `c1`) e para onde quer ir (`l2`, `c2`).",
+      "Crie `valido` com `True` se o movimento for permitido e `False` se não for. Ficar parado não é permitido."
     ],
     "testes": [
       { "dados": { "l1": 4, "c1": 4, "l2": 5, "c2": 5 }, "ver": "valido", "espera": true },
@@ -999,8 +1117,8 @@
       { "dados": { "l1": 1, "c1": 1, "l2": 2, "c2": 3 }, "ver": "valido", "espera": false }
     ],
     "dicas": [
-      "`abs()` dá a distância sem sinal em cada direção.",
-      "A maior das duas distâncias precisa ser exatamente 1. A função `max()` ajuda."
+      "Calcule quantas linhas e quantas colunas ele anda. `abs()` tira o sinal negativo da diferença.",
+      "A maior das duas distâncias precisa ser exatamente 1. Use `max()` para achar a maior."
     ],
     "solucao": "valido = max(abs(l1 - l2), abs(c1 - c2)) == 1"
   },
@@ -1009,7 +1127,8 @@
     "nivel": "dificil",
     "titulo": "Movimento do cavalo",
     "enunciado": [
-      "No xadrez, o cavalo anda duas casas em uma direção e uma na outra. Ele está em (`l1`, `c1`) e quer ir para (`l2`, `c2`). Crie `valido` com `True` ou `False`."
+      "No xadrez, o cavalo anda duas casas em uma direção e uma casa na outra. Peça a linha e a coluna em que ele está (`l1`, `c1`) e para onde quer ir (`l2`, `c2`).",
+      "Crie `valido` com `True` se o movimento for permitido e `False` se não for."
     ],
     "testes": [
       { "dados": { "l1": 1, "c1": 2, "l2": 3, "c2": 3 }, "ver": "valido", "espera": true },
@@ -1019,8 +1138,8 @@
       { "dados": { "l1": 4, "c1": 4, "l2": 4, "c2": 4 }, "ver": "valido", "espera": false }
     ],
     "dicas": [
-      "Calcule as distâncias em linhas e em colunas com `abs()`.",
-      "Uma distância é 1 e a outra é 2. Só esse par de inteiros tem produto 2."
+      "Calcule quantas linhas e quantas colunas ele anda. `abs()` tira o sinal negativo da diferença.",
+      "Uma distância é 1 e a outra é 2. Multiplicando as duas, o resultado precisa ser 2."
     ],
     "solucao": "valido = abs(l1 - l2) * abs(c1 - c2) == 2"
   },
@@ -1029,7 +1148,8 @@
     "nivel": "dificil",
     "titulo": "Cor da casa",
     "enunciado": [
-      "Em um tabuleiro, a casa da linha 1 e coluna 1 é escura, e as cores se alternam. Crie `escura` com `True` ou `False` para `linha` e `coluna`."
+      "Em um tabuleiro de xadrez, a casa da linha 1 e coluna 1 é escura. Depois as cores se alternam: clara, escura, clara...",
+      "Peça a linha (`linha`) e a coluna (`coluna`) de uma casa e crie `escura` com `True` se ela for escura e `False` se for clara."
     ],
     "testes": [
       { "dados": { "linha": 1, "coluna": 1 }, "ver": "escura", "espera": true },
@@ -1039,8 +1159,8 @@
       { "dados": { "linha": 3, "coluna": 5 }, "ver": "escura", "espera": true }
     ],
     "dicas": [
-      "Some linha e coluna de algumas casas escuras. O que os resultados têm em comum?",
-      "Nas casas escuras, a soma é par."
+      "Some a linha e a coluna de algumas casas escuras e procure o que elas têm em comum.",
+      "Nas casas escuras, essa soma é sempre um número par."
     ],
     "solucao": "escura = (linha + coluna) % 2 == 0"
   },
@@ -1049,7 +1169,8 @@
     "nivel": "dificil",
     "titulo": "Todos aprovados",
     "enunciado": [
-      "Crie `todos`, que vale `True` se todas as notas da lista `notas` forem 6 ou mais. Se não, vale `False`. Não use laço com `for` em várias linhas."
+      "Crie a lista `notas` com alguns números.",
+      "Crie `todos` com `True` se todas as notas forem 6 ou mais e `False` se alguma for menor. Tente resolver em uma linha, sem repetição com `for`."
     ],
     "testes": [
       { "dados": { "notas": [7, 8, 6] }, "ver": "todos", "espera": true },
@@ -1058,8 +1179,8 @@
       { "dados": { "notas": [2, 3] }, "ver": "todos", "espera": false }
     ],
     "dicas": [
-      "Se a menor nota passou, todas passaram.",
-      "Use `min(notas)`, ou `all()` com uma expressão."
+      "Se a menor nota passou, então todas passaram.",
+      "`min(notas)` dá a menor nota da lista. Compare com 6."
     ],
     "solucao": "todos = all(nota >= 6 for nota in notas)"
   },
@@ -1068,7 +1189,8 @@
     "nivel": "dificil",
     "titulo": "Algum negativo",
     "enunciado": [
-      "Crie `tem_negativo`, que vale `True` se houver pelo menos um número menor que zero na lista `numeros`. Se não, vale `False`. A lista pode estar vazia."
+      "Crie a lista `numeros`. Ela pode ter vários números ou estar vazia.",
+      "Crie `tem_negativo` com `True` se houver pelo menos um número menor que zero e `False` se não houver."
     ],
     "testes": [
       { "dados": { "numeros": [3, -1, 4] }, "ver": "tem_negativo", "espera": true },
@@ -1077,8 +1199,8 @@
       { "dados": { "numeros": [-5] }, "ver": "tem_negativo", "espera": true }
     ],
     "dicas": [
-      "`min()` daria erro em uma lista vazia.",
-      "`any(n < 0 for n in numeros)` responde se algum cumpre a condição."
+      "Cuidado com `min()`: ele dá erro quando a lista está vazia.",
+      "`any(n < 0 for n in numeros)` responde se algum número da lista é negativo."
     ],
     "solucao": "tem_negativo = any(n < 0 for n in numeros)"
   },
@@ -1087,7 +1209,8 @@
     "nivel": "dificil",
     "titulo": "Sem repetidos",
     "enunciado": [
-      "Crie `unicos`, que vale `True` se nenhum valor se repetir na lista `valores` e `False` se algum se repetir."
+      "Crie a lista `valores` com alguns itens.",
+      "Crie `unicos` com `True` se nenhum item se repetir e `False` se algum aparecer mais de uma vez."
     ],
     "testes": [
       { "dados": { "valores": [1, 2, 3] }, "ver": "unicos", "espera": true },
@@ -1096,8 +1219,8 @@
       { "dados": { "valores": ["a", "b", "b"] }, "ver": "unicos", "espera": false }
     ],
     "dicas": [
-      "Um conjunto, criado com `set()`, descarta os repetidos.",
-      "Se o tamanho do conjunto for igual ao da lista, nada se repetiu."
+      "`set(valores)` cria um conjunto, que joga fora os repetidos.",
+      "Compare o tamanho do conjunto com o da lista. Se forem iguais, nada se repetiu."
     ],
     "solucao": "unicos = len(set(valores)) == len(valores)"
   },
@@ -1106,7 +1229,8 @@
     "nivel": "dificil",
     "titulo": "São anagramas?",
     "enunciado": [
-      "Anagramas usam exatamente as mesmas letras em outra ordem. Crie `anagrama` com `True` ou `False` para `a` e `b`, escritas em minúsculas."
+      "Duas palavras são anagramas quando usam as mesmas letras em outra ordem, como `amor` e `roma`.",
+      "Peça duas palavras em minúsculas (`a` e `b`) e crie `anagrama` com `True` se forem anagramas e `False` se não forem."
     ],
     "testes": [
       { "dados": { "a": "amor", "b": "roma" }, "ver": "anagrama", "espera": true },
@@ -1115,8 +1239,8 @@
       { "dados": { "a": "aab", "b": "abb" }, "ver": "anagrama", "espera": false }
     ],
     "dicas": [
-      "Se as letras forem colocadas em ordem, os anagramas ficam idênticos.",
-      "`sorted()` devolve as letras em ordem. Compare o resultado dos dois."
+      "Coloque as letras de cada palavra em ordem alfabética e compare.",
+      "`sorted(palavra)` devolve as letras em ordem."
     ],
     "solucao": "anagrama = sorted(a) == sorted(b)"
   },
@@ -1125,7 +1249,9 @@
     "nivel": "dificil",
     "titulo": "Regra condicional",
     "enunciado": [
-      "A regra é: se `chove`, então é preciso ter `guarda_chuva`. Sem chuva, a regra está sempre cumprida. Crie `cumprida` com `True` ou `False`."
+      "A regra é: se está chovendo, é preciso ter guarda-chuva. Sem chuva, a regra está sempre cumprida.",
+      "Crie `chove` e `guarda_chuva`, cada uma com `True` ou `False`.",
+      "Crie `cumprida` com `True` se a regra foi cumprida e `False` se não foi."
     ],
     "testes": [
       { "dados": { "chove": true, "guarda_chuva": true }, "ver": "cumprida", "espera": true },
@@ -1134,8 +1260,8 @@
       { "dados": { "chove": false, "guarda_chuva": false }, "ver": "cumprida", "espera": true }
     ],
     "dicas": [
-      "Só existe um caso em que a regra é quebrada. Qual?",
-      "Ou não chove, ou tem guarda-chuva: combine `not` e `or`."
+      "A regra só é quebrada em um caso: chove e a pessoa não tem guarda-chuva.",
+      "Ela é cumprida se não chove **ou** se a pessoa tem guarda-chuva. Use `not` e `or`."
     ],
     "solucao": "cumprida = not chove or guarda_chuva"
   },
@@ -1144,7 +1270,8 @@
     "nivel": "dificil",
     "titulo": "Algarismos diferentes",
     "enunciado": [
-      "O `numero` tem três algarismos. Crie `distintos`, que vale `True` se os três forem diferentes entre si e `False` se algum se repetir."
+      "Peça ao usuário um número de três algarismos (`numero`).",
+      "Crie `distintos` com `True` se os três algarismos forem diferentes e `False` se algum se repetir, como em 121."
     ],
     "testes": [
       { "dados": { "numero": 123 }, "ver": "distintos", "espera": true },
@@ -1154,8 +1281,8 @@
       { "dados": { "numero": 907 }, "ver": "distintos", "espera": true }
     ],
     "dicas": [
-      "Comparar o primeiro com o segundo e o segundo com o terceiro não pega o 121.",
-      "Um conjunto com as letras de `str(numero)` terá tamanho 3 se forem diferentes."
+      "Converta o número em texto com `str()` para olhar cada algarismo.",
+      "`set()` joga fora os repetidos. Se sobrarem 3 algarismos, todos são diferentes."
     ],
     "solucao": "distintos = len(set(str(numero))) == 3"
   },
@@ -1164,7 +1291,8 @@
     "nivel": "dificil",
     "titulo": "Senha forte",
     "enunciado": [
-      "Uma senha forte tem pelo menos 8 caracteres, algum número e alguma letra maiúscula. Crie `forte` com `True` ou `False` para `senha`."
+      "Uma senha forte tem pelo menos 8 caracteres, pelo menos um número e pelo menos uma letra maiúscula.",
+      "Peça a senha (`senha`) e crie `forte` com `True` se ela for forte e `False` se não for."
     ],
     "testes": [
       { "dados": { "senha": "Segredo123" }, "ver": "forte", "espera": true },
@@ -1174,8 +1302,8 @@
       { "dados": { "senha": "ABCDEFG7" }, "ver": "forte", "espera": true }
     ],
     "dicas": [
-      "São três testes separados, ligados por `and`.",
-      "`any(c.isdigit() for c in senha)` procura um número. Para maiúsculas, use `.isupper()`."
+      "Faça os três testes separados e junte com `and`.",
+      "`any(c.isdigit() for c in senha)` responde se há algum número. Para letra maiúscula, troque por `.isupper()`."
     ],
     "solucao": "tem_numero = any(c.isdigit() for c in senha)\ntem_maiuscula = any(c.isupper() for c in senha)\nforte = len(senha) >= 8 and tem_numero and tem_maiuscula"
   },
@@ -1184,7 +1312,8 @@
     "nivel": "dificil",
     "titulo": "Quantas viagens?",
     "enunciado": [
-      "Um elevador leva até `limite` pessoas por viagem. Há `visitantes` visitantes e `funcionarios` funcionários, e os dois grupos não viajam juntos. Guarde em `viagens` o total necessário."
+      "Peça quantas pessoas cabem no elevador (`limite`), quantos visitantes há (`visitantes`) e quantos funcionários há (`funcionarios`).",
+      "Visitantes e funcionários não viajam juntos. Guarde em `viagens` o total de viagens para levar todos."
     ],
     "testes": [
       {
@@ -1209,8 +1338,8 @@
       }
     ],
     "dicas": [
-      "Calcule as viagens de cada grupo separadamente e só depois some.",
-      "Para arredondar para cima com inteiros: `(pessoas + limite - 1) // limite`."
+      "Calcule as viagens de cada grupo separadamente e depois some.",
+      "Uma viagem incompleta também conta. Para arredondar para cima: `(pessoas + limite - 1) // limite`."
     ],
     "solucao": "viagens = (visitantes + limite - 1) // limite + (funcionarios + limite - 1) // limite"
   },
@@ -1219,7 +1348,8 @@
     "nivel": "dificil",
     "titulo": "Potência de dois",
     "enunciado": [
-      "Crie `potencia`, que vale `True` se o inteiro positivo `numero` for uma potência de 2 (1, 2, 4, 8, 16...). Se não, vale `False`. Não use laço."
+      "As potências de 2 são 1, 2, 4, 8, 16 e assim por diante, sempre dobrando.",
+      "Peça um número inteiro positivo (`numero`) e crie `potencia` com `True` se ele for uma potência de 2 e `False` se não for. Não use `for` nem `while`."
     ],
     "testes": [
       { "dados": { "numero": 8 }, "ver": "potencia", "espera": true },
@@ -1229,8 +1359,8 @@
       { "dados": { "numero": 1000 }, "ver": "potencia", "espera": false }
     ],
     "dicas": [
-      "Em binário, uma potência de 2 tem um único algarismo 1: 8 é `1000`.",
-      "`bin(numero)` devolve o texto em binário. Conte os `\"1\"` com `.count()`."
+      "Escrita em binário, uma potência de 2 tem um único algarismo 1. O 8, por exemplo, é `1000`.",
+      "`bin(numero)` devolve o número em binário, como texto. Conte os `\"1\"` com `.count(\"1\")`."
     ],
     "solucao": "potencia = bin(numero).count(\"1\") == 1"
   },
@@ -1239,7 +1369,8 @@
     "nivel": "dificil",
     "titulo": "Menor giro",
     "enunciado": [
-      "Uma antena aponta para o ângulo `a` e deve girar até `b`, ambos de 0 a 359 graus. Guarde em `giro` o menor giro possível, em graus, para qualquer lado."
+      "Uma antena está virada para um ângulo (`a`) e precisa girar até outro (`b`). Peça os dois, de 0 a 359 graus.",
+      "Ela pode girar para qualquer lado. Guarde em `giro` o menor giro possível, em graus."
     ],
     "testes": [
       { "dados": { "a": 10, "b": 50 }, "ver": "giro", "espera": 40 },
@@ -1249,8 +1380,8 @@
       { "dados": { "a": 45, "b": 300 }, "ver": "giro", "espera": 105 }
     ],
     "dicas": [
-      "De 350 a 10 são só 20 graus, passando pelo zero.",
-      "Calcule a diferença com `abs()`. O outro caminho é 360 menos ela. Fique com o menor."
+      "De 350 até 10 são só 20 graus, porque a antena pode passar pelo zero.",
+      "Calcule a diferença com `abs(a - b)`. O outro caminho é 360 menos ela. Fique com o menor, usando `min()`."
     ],
     "solucao": "diferenca = abs(a - b)\ngiro = min(diferenca, 360 - diferenca)"
   },
@@ -1259,7 +1390,8 @@
     "nivel": "dificil",
     "titulo": "Em que século?",
     "enunciado": [
-      "O século 1 vai do ano 1 ao 100, o século 2 do 101 ao 200, e assim por diante. Guarde em `seculo` o século de `ano`."
+      "O século 1 vai do ano 1 ao 100, o século 2 vai do 101 ao 200, e assim por diante.",
+      "Peça um ano (`ano`) e guarde em `seculo` o número do século dele. Para 2024, é 21."
     ],
     "testes": [
       { "dados": { "ano": 2024 }, "ver": "seculo", "espera": 21 },
@@ -1269,8 +1401,8 @@
       { "dados": { "ano": 1 }, "ver": "seculo", "espera": 1 }
     ],
     "dicas": [
-      "`ano // 100 + 1` erra nos anos terminados em 00.",
-      "Desloque a conta: some 99 antes de dividir por 100 com `//`."
+      "`ano // 100 + 1` erra nos anos que terminam em 00: o ano 2000 ainda é do século 20.",
+      "Some 99 ao ano antes de dividir por 100 com `//`."
     ],
     "solucao": "seculo = (ano + 99) // 100"
   },
@@ -1279,7 +1411,8 @@
     "nivel": "dificil",
     "titulo": "Pedido completo",
     "enunciado": [
-      "Crie `atende`, que vale `True` se todos os itens da lista `pedido` existirem na lista `estoque` e `False` se faltar algum. As quantidades não importam."
+      "Crie duas listas de produtos: `pedido`, com o que o cliente quer, e `estoque`, com o que a loja tem.",
+      "Crie `atende` com `True` se a loja tiver tudo o que foi pedido e `False` se faltar algum produto. As quantidades não importam."
     ],
     "testes": [
       {
@@ -1296,8 +1429,8 @@
       { "dados": { "pedido": ["pão", "pão"], "estoque": ["pão"] }, "ver": "atende", "espera": true }
     ],
     "dicas": [
-      "Cada item do pedido precisa passar no teste `item in estoque`.",
-      "`all()` confirma se todos passam. Conjuntos também resolvem, com `<=`."
+      "Cada item do pedido precisa estar na lista do estoque. O teste é `item in estoque`.",
+      "`all(item in estoque for item in pedido)` responde se todos os itens passam no teste."
     ],
     "solucao": "atende = all(item in estoque for item in pedido)"
   }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NIVEIS, TEMAS, dadosEmTexto, esperado, solucaoCompleta } from "../exercicios.js";
+import { NIVEIS, TEMAS, dadosEmTexto, resultado, solucaoCompleta } from "../exercicios.js";
 import { Nivel, Rico } from "./Base.jsx";
 
 export default function Enunciado({ ex, dicasVistas, aoPedirDica }) {
@@ -14,6 +14,7 @@ export default function Enunciado({ ex, dicasVistas, aoPedirDica }) {
         .enunciado-nivel { display: flex; align-items: center; gap: 8px; color: var(--suave); font-size: .92rem; }
         .enunciado h2 { margin: 6px 0 14px; font: italic 800 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--texto); text-wrap: balance; }
         .enunciado-texto { display: grid; gap: 10px; max-width: 62ch; }
+        .enunciado-nomes { color: var(--suave); font-size: .9rem; }
         .enunciado dl { display: grid; gap: 14px; margin: 18px 0 0; }
         .enunciado dt { color: var(--suave); font-size: .9rem; }
         .enunciado dd { margin: 4px 0 0; }
@@ -34,17 +35,23 @@ export default function Enunciado({ ex, dicasVistas, aoPedirDica }) {
             <Rico>{p}</Rico>
           </p>
         ))}
+        {teste.dados && (
+          <p className="enunciado-nomes">
+            Use nas suas variáveis os mesmos nomes que aparecem em destaque.
+          </p>
+        )}
       </div>
 
       <dl>
         {temExemplo && (
           <div>
-            <dt>Exemplo{teste.dados && `: com ${dadosEmTexto(teste)}`}</dt>
+            <dt>
+              {teste.dados
+                ? `Exemplo: com ${dadosEmTexto(teste)}, ${teste.ver ? "o resultado é" : "aparece na tela"}`
+                : "Exemplo"}
+            </dt>
             <dd>
-              <pre>
-                {teste.ver && `${teste.ver} → `}
-                {esperado(teste)}
-              </pre>
+              <pre>{resultado(teste)}</pre>
             </dd>
           </div>
         )}

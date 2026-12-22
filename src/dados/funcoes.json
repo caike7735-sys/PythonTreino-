@@ -3,16 +3,16 @@
     "id": "dobro",
     "nivel": "facil",
     "titulo": "O dobro",
-    "enunciado": ["Crie a função `dobro(n)`, que devolve o dobro do número recebido."],
+    "enunciado": ["Crie a função `dobro(n)`. Ela recebe um número e devolve o dobro dele."],
     "testes": [
       { "ver": "dobro(4)", "espera": 8 },
       { "ver": "dobro(0)", "espera": 0 },
       { "ver": "dobro(-3)", "espera": -6 }
     ],
     "dicas": [
-      "Uma função começa com `def`, o nome, os parênteses com o parâmetro e `:`.",
-      "Para devolver um resultado, use `return`. O `print` só mostra na tela.",
-      "Na linha de baixo, recuada, devolva `n` multiplicado por 2."
+      "Uma função começa com `def`, o nome, os parênteses com o que ela recebe e `:`.",
+      "Para devolver o resultado, use `return`. O `print` só mostra na tela, não devolve.",
+      "Na linha de baixo, com 4 espaços na frente, devolva `n` multiplicado por 2."
     ],
     "solucao": "def dobro(n):\n    return n * 2"
   },
@@ -20,15 +20,15 @@
     "id": "funcoes-facil-01",
     "nivel": "facil",
     "titulo": "Função de soma",
-    "enunciado": ["Crie a função `somar(a, b)`, que devolve a soma dos dois números."],
+    "enunciado": ["Crie a função `somar(a, b)`. Ela recebe dois números e devolve a soma deles."],
     "testes": [
       { "ver": "somar(2, 3)", "espera": 5 },
       { "ver": "somar(-1, 1)", "espera": 0 },
       { "ver": "somar(1.5, 2)", "espera": 3.5 }
     ],
     "dicas": [
-      "Os parâmetros ficam entre parênteses, separados por vírgula.",
-      "O corpo tem uma linha só: `return` e a conta."
+      "O que a função recebe fica entre parênteses, separado por vírgula.",
+      "Dentro da função basta uma linha: `return` e a conta."
     ],
     "solucao": "def somar(a, b):\n    return a + b"
   },
@@ -36,13 +36,18 @@
     "id": "funcoes-facil-02",
     "nivel": "facil",
     "titulo": "Função quadrado",
-    "enunciado": ["Crie a função `quadrado(n)`, que devolve `n` elevado a 2."],
+    "enunciado": [
+      "Crie a função `quadrado(n)`. Ela recebe um número e devolve ele vezes ele mesmo. Para 4, devolve 16."
+    ],
     "testes": [
       { "ver": "quadrado(4)", "espera": 16 },
       { "ver": "quadrado(-3)", "espera": 9 },
       { "ver": "quadrado(0)", "espera": 0 }
     ],
-    "dicas": ["Comece com `def`, o nome, os parênteses e `:`.", "Devolva `n ** 2` com `return`."],
+    "dicas": [
+      "Comece com `def`, o nome da função, os parênteses e `:`.",
+      "Devolva `n ** 2` com `return`."
+    ],
     "solucao": "def quadrado(n):\n    return n ** 2"
   },
   {
@@ -50,7 +55,7 @@
     "nivel": "facil",
     "titulo": "Função que testa par",
     "enunciado": [
-      "Crie a função `eh_par(n)`, que devolve `True` se `n` for par e `False` se não for."
+      "Crie a função `eh_par(n)`. Ela recebe um número inteiro e devolve `True` se ele for par e `False` se for ímpar."
     ],
     "testes": [
       { "ver": "eh_par(4)", "espera": true },
@@ -58,8 +63,8 @@
       { "ver": "eh_par(0)", "espera": true }
     ],
     "dicas": [
-      "A comparação já vale `True` ou `False`, então não precisa de `if`.",
-      "Devolva `n % 2 == 0`."
+      "Um número é par quando a divisão por 2 não deixa resto.",
+      "A comparação `n % 2 == 0` já dá `True` ou `False`. Devolva direto com `return`."
     ],
     "solucao": "def eh_par(n):\n    return n % 2 == 0"
   },
@@ -68,29 +73,32 @@
     "nivel": "facil",
     "titulo": "Área do triângulo",
     "enunciado": [
-      "Crie a função `area_triangulo(base, altura)`, que devolve a base vezes a altura, dividido por 2."
+      "Crie a função `area_triangulo(base, altura)`. Ela devolve a área do triângulo: a base vezes a altura, dividido por 2."
     ],
     "testes": [
       { "ver": "area_triangulo(10, 4)", "espera": 20.0 },
       { "ver": "area_triangulo(3, 3)", "espera": 4.5 },
       { "ver": "area_triangulo(5, 0)", "espera": 0.0 }
     ],
-    "dicas": ["São dois parâmetros e uma conta.", "Devolva `base * altura / 2`."],
+    "dicas": [
+      "A função recebe dois valores e faz uma conta só.",
+      "Devolva `base * altura / 2` com `return`."
+    ],
     "solucao": "def area_triangulo(base, altura):\n    return base * altura / 2"
   },
   {
     "id": "funcoes-facil-05",
     "nivel": "facil",
     "titulo": "Função metade",
-    "enunciado": ["Crie a função `metade(n)`, que devolve a metade de `n`."],
+    "enunciado": ["Crie a função `metade(n)`. Ela recebe um número e devolve a metade dele."],
     "testes": [
       { "ver": "metade(10)", "espera": 5.0 },
       { "ver": "metade(7)", "espera": 3.5 },
       { "ver": "metade(-4)", "espera": -2.0 }
     ],
     "dicas": [
-      "Use `/` para manter a parte decimal.",
-      "Lembre do `return`. Sem ele, a função devolve `None`."
+      "Divida por 2 com `/`, que mantém a parte decimal.",
+      "Não esqueça o `return`. Sem ele, a função devolve `None`."
     ],
     "solucao": "def metade(n):\n    return n / 2"
   },
@@ -99,7 +107,7 @@
     "nivel": "facil",
     "titulo": "O maior entre dois",
     "enunciado": [
-      "Crie a função `maior(a, b)`, que devolve o maior dos dois números. Tente sem usar `max()`."
+      "Crie a função `maior(a, b)`. Ela recebe dois números e devolve o maior deles. Tente sem usar `max()`."
     ],
     "testes": [
       { "ver": "maior(3, 8)", "espera": 8 },
@@ -108,8 +116,8 @@
       { "ver": "maior(4, 4)", "espera": 4 }
     ],
     "dicas": [
-      "Uma função pode ter mais de um `return`, um em cada caminho.",
-      "Se `a > b`, devolva `a`. Senão, devolva `b`."
+      "Uma função pode ter mais de um `return`, um em cada caminho do `if`.",
+      "Se `a > b`, devolva `a`. Se não, devolva `b`."
     ],
     "solucao": "def maior(a, b):\n    if a > b:\n        return a\n    return b"
   },
@@ -117,14 +125,16 @@
     "id": "funcoes-facil-07",
     "nivel": "facil",
     "titulo": "Dizendo oi",
-    "enunciado": ["Crie a função `dizer_oi(nome)`, que devolve um texto como `Oi, Ana!`."],
+    "enunciado": [
+      "Crie a função `dizer_oi(nome)`. Ela recebe um nome e devolve um cumprimento, como `Oi, Ana!`."
+    ],
     "testes": [
-      { "ver": "dizer_oi(\"Ana\")", "espera": "Oi, Ana!" },
-      { "ver": "dizer_oi(\"Beto\")", "espera": "Oi, Beto!" }
+      { "livre": true, "ver": "dizer_oi(\"Ana\")", "espera": "Oi, Ana!" },
+      { "livre": true, "ver": "dizer_oi(\"Beto\")", "espera": "Oi, Beto!" }
     ],
     "dicas": [
-      "Devolva o texto com `return`, sem usar `print`.",
-      "Monte com uma f-string e o parâmetro entre chaves."
+      "Devolva o texto com `return`. Não use `print`.",
+      "Monte o texto com uma f-string, colocando `nome` entre chaves."
     ],
     "solucao": "def dizer_oi(nome):\n    return f\"Oi, {nome}!\""
   },
@@ -132,13 +142,18 @@
     "id": "funcoes-facil-08",
     "nivel": "facil",
     "titulo": "O último da fila",
-    "enunciado": ["Crie a função `ultimo(lista)`, que devolve o último item da lista."],
+    "enunciado": [
+      "Crie a função `ultimo(lista)`. Ela recebe uma lista e devolve o último item dela."
+    ],
     "testes": [
       { "ver": "ultimo([1, 2, 3])", "espera": 3 },
       { "ver": "ultimo([\"a\"])", "espera": "a" },
       { "ver": "ultimo([5, 9])", "espera": 9 }
     ],
-    "dicas": ["Posições negativas contam a partir do fim.", "O último item é `lista[-1]`."],
+    "dicas": [
+      "Posições negativas contam a partir do fim da lista.",
+      "O último item é `lista[-1]`."
+    ],
     "solucao": "def ultimo(lista):\n    return lista[-1]"
   },
   {
@@ -146,7 +161,7 @@
     "nivel": "facil",
     "titulo": "Letra inicial",
     "enunciado": [
-      "Crie a função `inicial(palavra)`, que devolve a primeira letra da palavra em maiúscula."
+      "Crie a função `inicial(palavra)`. Ela devolve a primeira letra da palavra, em maiúscula. Para `python`, devolve `P`."
     ],
     "testes": [
       { "ver": "inicial(\"python\")", "espera": "P" },
@@ -154,8 +169,8 @@
       { "ver": "inicial(\"sol\")", "espera": "S" }
     ],
     "dicas": [
-      "A primeira letra está na posição 0.",
-      "Depois de pegar a letra, aplique `.upper()`."
+      "A primeira letra está na posição 0: `palavra[0]`.",
+      "Para deixar a letra maiúscula, use `.upper()`."
     ],
     "solucao": "def inicial(palavra):\n    return palavra[0].upper()"
   },
@@ -164,27 +179,33 @@
     "nivel": "facil",
     "titulo": "Conversor de temperatura",
     "enunciado": [
-      "Crie a função `para_fahrenheit(c)`, que devolve a temperatura em Fahrenheit: multiplique por 9, divida por 5 e some 32."
+      "Crie a função `para_fahrenheit(c)`. Ela recebe uma temperatura em Celsius e devolve em Fahrenheit: multiplique por 9, divida por 5 e some 32."
     ],
     "testes": [
       { "ver": "para_fahrenheit(0)", "espera": 32.0 },
       { "ver": "para_fahrenheit(100)", "espera": 212.0 },
       { "ver": "para_fahrenheit(-40)", "espera": -40.0 }
     ],
-    "dicas": ["Escreva a conta na ordem do enunciado.", "O resultado é `c * 9 / 5 + 32`."],
+    "dicas": [
+      "Escreva a conta na mesma ordem do enunciado.",
+      "Devolva `c * 9 / 5 + 32` com `return`."
+    ],
     "solucao": "def para_fahrenheit(c):\n    return c * 9 / 5 + 32"
   },
   {
     "id": "funcoes-facil-11",
     "nivel": "facil",
     "titulo": "Média de dois números",
-    "enunciado": ["Crie a função `media(a, b)`, que devolve a média dos dois números."],
+    "enunciado": ["Crie a função `media(a, b)`. Ela recebe dois números e devolve a média deles."],
     "testes": [
       { "ver": "media(6, 8)", "espera": 7.0 },
       { "ver": "media(10, 5)", "espera": 7.5 },
       { "ver": "media(0, 0)", "espera": 0.0 }
     ],
-    "dicas": ["Some antes de dividir.", "Os parênteses garantem a ordem: `(a + b) / 2`."],
+    "dicas": [
+      "Some os dois números e divida por 2.",
+      "Coloque a soma entre parênteses, para ela acontecer primeiro: `(a + b) / 2`."
+    ],
     "solucao": "def media(a, b):\n    return (a + b) / 2"
   },
   {
@@ -192,14 +213,17 @@
     "nivel": "facil",
     "titulo": "Função maior de idade",
     "enunciado": [
-      "Crie a função `maior_de_idade(idade)`, que devolve `True` para 18 anos ou mais e `False` para menos."
+      "Crie a função `maior_de_idade(idade)`. Ela devolve `True` para 18 anos ou mais e `False` para menos."
     ],
     "testes": [
       { "ver": "maior_de_idade(20)", "espera": true },
       { "ver": "maior_de_idade(18)", "espera": true },
       { "ver": "maior_de_idade(17)", "espera": false }
     ],
-    "dicas": ["Devolva a própria comparação.", "Quem tem 18 já é maior de idade: use `>=`."],
+    "dicas": [
+      "Quem tem exatamente 18 anos já é maior de idade, então use `>=`.",
+      "A comparação já dá `True` ou `False`. Devolva direto com `return`."
+    ],
     "solucao": "def maior_de_idade(idade):\n    return idade >= 18"
   },
   {
@@ -207,24 +231,27 @@
     "nivel": "facil",
     "titulo": "Função que grita",
     "enunciado": [
-      "Crie a função `gritar(texto)`, que devolve o texto em maiúsculas com `!` no fim."
+      "Crie a função `gritar(texto)`. Ela devolve o texto em letras maiúsculas, com `!` no fim. Para `gol`, devolve `GOL!`."
     ],
     "testes": [
       { "ver": "gritar(\"gol\")", "espera": "GOL!" },
       { "ver": "gritar(\"Bom dia\")", "espera": "BOM DIA!" }
     ],
-    "dicas": ["O método `.upper()` deixa tudo maiúsculo.", "Junte `\"!\"` com o sinal `+`."],
+    "dicas": [
+      "Para deixar tudo em maiúsculas, use `.upper()`.",
+      "Junte o ponto de exclamação com `+ \"!\"`."
+    ],
     "solucao": "def gritar(texto):\n    return texto.upper() + \"!\""
   },
   {
     "id": "funcoes-facil-14",
     "nivel": "facil",
     "titulo": "Função sem parâmetros",
-    "enunciado": ["Crie a função `resposta()`, que não recebe nada e devolve o número 42."],
+    "enunciado": ["Crie a função `resposta()`. Ela não recebe nada e sempre devolve o número 42."],
     "testes": [{ "ver": "resposta()", "espera": 42 }],
     "dicas": [
-      "Mesmo sem parâmetros, os parênteses são obrigatórios.",
-      "A segunda linha é `return 42`, com recuo."
+      "Mesmo sem receber nada, os parênteses são obrigatórios: `def resposta():`.",
+      "Embaixo, com 4 espaços na frente, escreva `return 42`."
     ],
     "solucao": "def resposta():\n    return 42"
   },
@@ -232,7 +259,9 @@
     "id": "funcoes-facil-15",
     "nivel": "facil",
     "titulo": "Horas em minutos",
-    "enunciado": ["Crie a função `em_minutos(horas, minutos)`, que devolve o total em minutos."],
+    "enunciado": [
+      "Crie a função `em_minutos(horas, minutos)`. Ela recebe um tempo e devolve o total em minutos. Para 2 horas e 30 minutos, devolve 150."
+    ],
     "testes": [
       { "ver": "em_minutos(2, 30)", "espera": 150 },
       { "ver": "em_minutos(0, 45)", "espera": 45 },
@@ -246,7 +275,7 @@
     "nivel": "facil",
     "titulo": "Função troco",
     "enunciado": [
-      "Crie a função `calcular_troco(pago, preco)`, que devolve o troco. Se o valor pago não bastar, devolve 0."
+      "Crie a função `calcular_troco(pago, preco)`. Ela devolve o troco. Se o valor pago for menor que o preço, devolve 0."
     ],
     "testes": [
       { "ver": "calcular_troco(50, 32)", "espera": 18 },
@@ -254,8 +283,8 @@
       { "ver": "calcular_troco(20, 20)", "espera": 0 }
     ],
     "dicas": [
-      "Antes de subtrair, confira se o valor pago é suficiente.",
-      "Se `pago < preco`, devolva 0. Depois do `if`, devolva a diferença."
+      "Antes de fazer a conta, confira se o dinheiro é suficiente.",
+      "Se `pago < preco`, devolva 0. Se não, devolva `pago - preco`."
     ],
     "solucao": "def calcular_troco(pago, preco):\n    if pago < preco:\n        return 0\n    return pago - preco"
   },
@@ -264,14 +293,17 @@
     "nivel": "facil",
     "titulo": "A lista está vazia?",
     "enunciado": [
-      "Crie a função `esta_vazia(lista)`, que devolve `True` se a lista não tiver itens e `False` se tiver."
+      "Crie a função `esta_vazia(lista)`. Ela devolve `True` se a lista não tiver nenhum item e `False` se tiver."
     ],
     "testes": [
       { "ver": "esta_vazia([])", "espera": true },
       { "ver": "esta_vazia([1])", "espera": false },
       { "ver": "esta_vazia([0, 0])", "espera": false }
     ],
-    "dicas": ["Uma lista vazia tem tamanho zero.", "Devolva `len(lista) == 0`."],
+    "dicas": [
+      "Uma lista vazia tem tamanho 0. O tamanho é `len(lista)`.",
+      "Devolva a comparação `len(lista) == 0`."
+    ],
     "solucao": "def esta_vazia(lista):\n    return len(lista) == 0"
   },
   {
@@ -279,14 +311,14 @@
     "nivel": "facil",
     "titulo": "Juntando palavras",
     "enunciado": [
-      "Crie a função `juntar(a, b)`, que devolve os dois textos separados por um espaço."
+      "Crie a função `juntar(a, b)`. Ela recebe dois textos e devolve os dois juntos, com um espaço no meio."
     ],
     "testes": [
       { "ver": "juntar(\"bom\", \"dia\")", "espera": "bom dia" },
       { "ver": "juntar(\"Ana\", \"Silva\")", "espera": "Ana Silva" }
     ],
     "dicas": [
-      "O espaço precisa ser acrescentado entre os dois.",
+      "O espaço também é um texto: `\" \"`. Coloque-o entre os dois.",
       "Use uma f-string ou `a + \" \" + b`."
     ],
     "solucao": "def juntar(a, b):\n    return f\"{a} {b}\""
@@ -296,7 +328,7 @@
     "nivel": "facil",
     "titulo": "Distância entre números",
     "enunciado": [
-      "Crie a função `distancia(a, b)`, que devolve a diferença entre os dois números, sempre positiva ou zero."
+      "Crie a função `distancia(a, b)`. Ela recebe dois números e devolve a diferença entre eles, sem sinal negativo. Para 3 e 10, devolve 7."
     ],
     "testes": [
       { "ver": "distancia(3, 10)", "espera": 7 },
@@ -305,8 +337,8 @@
       { "ver": "distancia(5, 5)", "espera": 0 }
     ],
     "dicas": [
-      "A ordem dos números não pode mudar o resultado.",
-      "`abs()` remove o sinal negativo."
+      "O resultado precisa ser o mesmo se você trocar a ordem dos números.",
+      "`abs()` tira o sinal negativo de um número."
     ],
     "solucao": "def distancia(a, b):\n    return abs(a - b)"
   },
@@ -314,13 +346,15 @@
     "id": "funcoes-facil-20",
     "nivel": "facil",
     "titulo": "Preço com desconto",
-    "enunciado": ["Crie a função `com_desconto(preco)`, que devolve o preço com 10% de desconto."],
+    "enunciado": [
+      "Crie a função `com_desconto(preco)`. Ela devolve o preço com 10% de desconto. Para 100, devolve 90."
+    ],
     "testes": [
       { "ver": "com_desconto(100)", "espera": 90.0 },
       { "ver": "com_desconto(50)", "espera": 45.0 },
       { "ver": "com_desconto(0)", "espera": 0.0 }
     ],
-    "dicas": ["Com 10% de desconto, paga-se 90% do preço.", "Multiplique por 0.9."],
+    "dicas": ["Com 10% de desconto, a pessoa paga 90% do preço.", "Multiplique o preço por 0.9."],
     "solucao": "def com_desconto(preco):\n    return preco * 0.9"
   },
   {
@@ -328,17 +362,17 @@
     "nivel": "medio",
     "titulo": "Saudação com valor padrão",
     "enunciado": [
-      "Crie a função `saudacao(nome, cumprimento)`, que devolve um texto como `Olá, Ana!`.",
-      "O `cumprimento` é opcional: se não for informado, vale `Olá`."
+      "Crie a função `saudacao(nome, cumprimento)`. Ela devolve um texto como `Olá, Ana!`.",
+      "O `cumprimento` é opcional: `saudacao(\"Ana\")` usa `Olá`, e `saudacao(\"Beto\", \"Bom dia\")` devolve `Bom dia, Beto!`."
     ],
     "testes": [
-      { "ver": "saudacao(\"Ana\")", "espera": "Olá, Ana!" },
-      { "ver": "saudacao(\"Beto\", \"Bom dia\")", "espera": "Bom dia, Beto!" }
+      { "livre": true, "ver": "saudacao(\"Ana\")", "espera": "Olá, Ana!" },
+      { "livre": true, "ver": "saudacao(\"Beto\", \"Bom dia\")", "espera": "Bom dia, Beto!" }
     ],
     "dicas": [
-      "Um parâmetro vira opcional quando recebe um valor na própria definição da função.",
+      "Para deixar um valor opcional, escreva um valor padrão na linha do `def`.",
       "O modelo é `def potencia(base, expoente=2):`. Se ninguém informar o expoente, ele vale 2.",
-      "Devolva, com `return`, uma f-string com o cumprimento, vírgula, espaço, nome e ponto de exclamação."
+      "Devolva uma f-string com o cumprimento, a vírgula, o nome e o ponto de exclamação."
     ],
     "solucao": "def saudacao(nome, cumprimento=\"Olá\"):\n    return f\"{cumprimento}, {nome}!\""
   },
@@ -347,7 +381,7 @@
     "nivel": "medio",
     "titulo": "O maior da lista",
     "enunciado": [
-      "Crie a função `maior_da_lista(numeros)`, que devolve o maior número da lista. Tente fazer sem usar `max()`."
+      "Crie a função `maior_da_lista(numeros)`. Ela recebe uma lista de números e devolve o maior deles. Tente sem usar `max()`."
     ],
     "testes": [
       { "ver": "maior_da_lista([3, 9, 2])", "espera": 9 },
@@ -355,9 +389,9 @@
       { "ver": "maior_da_lista([-8, -3, -10])", "espera": -3 }
     ],
     "dicas": [
-      "Guarde um candidato a maior e compare com cada número da lista.",
-      "Não comece o candidato em 0: se todos forem negativos, dá errado. Comece com `numeros[0]`.",
-      "O `return` fica depois do laço, alinhado com o `for`. Se ficar dentro, a função termina cedo demais."
+      "Comece supondo que o maior é o primeiro da lista e compare com os outros.",
+      "Não comece do 0: se todos os números forem negativos, dá errado. Comece com `numeros[0]`.",
+      "O `return` fica depois do `for`, na mesma direção dele. Se ficar dentro, a função termina cedo demais."
     ],
     "solucao": "def maior_da_lista(numeros):\n    maior = numeros[0]\n    for numero in numeros:\n        if numero > maior:\n            maior = numero\n    return maior"
   },
@@ -366,7 +400,7 @@
     "nivel": "medio",
     "titulo": "Função que conta vogais",
     "enunciado": [
-      "Crie a função `contar_vogais(texto)`, que devolve quantas vogais sem acento existem no texto, maiúsculas ou minúsculas."
+      "Crie a função `contar_vogais(texto)`. Ela devolve quantas vogais há no texto, maiúsculas ou minúsculas. Não precisa contar as que têm acento."
     ],
     "testes": [
       { "ver": "contar_vogais(\"banana\")", "espera": 3 },
@@ -375,8 +409,8 @@
       { "ver": "contar_vogais(\"\")", "espera": 0 }
     ],
     "dicas": [
-      "Percorra o texto com um `for` e use um contador.",
-      "Teste `letra in \"aeiou\"` depois de aplicar `.lower()` ao texto."
+      "Passe por cada letra com `for`, somando em uma variável que começa em zero.",
+      "Teste `letra in \"aeiou\"`. Use `texto.lower()` para as maiúsculas também contarem."
     ],
     "solucao": "def contar_vogais(texto):\n    total = 0\n    for letra in texto.lower():\n        if letra in \"aeiou\":\n            total += 1\n    return total"
   },
@@ -385,7 +419,8 @@
     "nivel": "medio",
     "titulo": "Potência com padrão",
     "enunciado": [
-      "Crie a função `potencia(base, expoente)`, que devolve a base elevada ao expoente. Se o expoente não for informado, vale 2."
+      "Crie a função `potencia(base, expoente)`. Ela devolve a base elevada ao expoente.",
+      "O expoente é opcional: se não for informado, vale 2. Assim, `potencia(5)` devolve 25."
     ],
     "testes": [
       { "ver": "potencia(5)", "espera": 25 },
@@ -393,8 +428,8 @@
       { "ver": "potencia(7, 0)", "espera": 1 }
     ],
     "dicas": [
-      "Um parâmetro com valor padrão torna-se opcional.",
-      "Defina o padrão nos parênteses: `expoente=2`."
+      "Para deixar um valor opcional, escreva um valor padrão na linha do `def`: `expoente=2`.",
+      "O sinal de potência é `**`."
     ],
     "solucao": "def potencia(base, expoente=2):\n    return base ** expoente"
   },
@@ -403,7 +438,7 @@
     "nivel": "medio",
     "titulo": "Função fatorial",
     "enunciado": [
-      "Crie a função `fatorial(n)`, que devolve a multiplicação de 1 até `n`. O fatorial de 0 é 1."
+      "Crie a função `fatorial(n)`. Ela devolve a multiplicação de todos os números de 1 até `n`. Para 5, a conta é 1 x 2 x 3 x 4 x 5 = 120. Para 0, devolve 1."
     ],
     "testes": [
       { "ver": "fatorial(5)", "espera": 120 },
@@ -412,8 +447,8 @@
       { "ver": "fatorial(8)", "espera": 40320 }
     ],
     "dicas": [
-      "Comece um acumulador em 1 e multiplique dentro de um laço.",
-      "O `return` vem depois do laço, com o mesmo recuo do `for`."
+      "Comece uma variável em 1 e multiplique pelos números de 1 até `n` com `for`.",
+      "O `return` vem depois do `for`, na mesma direção dele."
     ],
     "solucao": "def fatorial(n):\n    resultado = 1\n    for i in range(2, n + 1):\n        resultado *= i\n    return resultado"
   },
@@ -422,7 +457,7 @@
     "nivel": "medio",
     "titulo": "Inverter palavras",
     "enunciado": [
-      "Crie a função `inverter_frase(frase)`, que devolve a frase com as palavras na ordem inversa. As letras não mudam."
+      "Crie a função `inverter_frase(frase)`. Ela devolve as palavras da frase na ordem contrária, sem mudar as letras. `eu amo python` vira `python amo eu`."
     ],
     "testes": [
       { "ver": "inverter_frase(\"eu amo python\")", "espera": "python amo eu" },
@@ -430,8 +465,8 @@
       { "ver": "inverter_frase(\"um dois\")", "espera": "dois um" }
     ],
     "dicas": [
-      "Transforme a frase em lista, inverta a lista e junte de novo.",
-      "Use `.split()`, `[::-1]` e `\" \".join(lista)`."
+      "Separe as palavras em uma lista, inverta a lista e junte de novo.",
+      "Use `.split()` para separar, `[::-1]` para inverter e `\" \".join(lista)` para juntar."
     ],
     "solucao": "def inverter_frase(frase):\n    return \" \".join(frase.split()[::-1])"
   },
@@ -440,7 +475,7 @@
     "nivel": "medio",
     "titulo": "Quantos números quiser",
     "enunciado": [
-      "Crie a função `somar_tudo`, que recebe qualquer quantidade de números e devolve a soma. Sem nenhum número, devolve 0."
+      "Crie a função `somar_tudo`. Ela recebe quantos números a pessoa quiser e devolve a soma: `somar_tudo(1, 2, 3)` devolve 6. Sem nenhum número, devolve 0."
     ],
     "testes": [
       { "ver": "somar_tudo(1, 2, 3)", "espera": 6 },
@@ -449,8 +484,8 @@
       { "ver": "somar_tudo(1, 1, 1, 1, 1)", "espera": 5 }
     ],
     "dicas": [
-      "Um asterisco antes do parâmetro junta todos os valores recebidos.",
-      "Defina com `def somar_tudo(*numeros):` e some os itens."
+      "Um asterisco antes do nome junta todos os valores recebidos: `def somar_tudo(*numeros):`.",
+      "Dentro da função, `numeros` funciona como uma lista. Some todos os itens."
     ],
     "solucao": "def somar_tudo(*numeros):\n    return sum(numeros)"
   },
@@ -459,7 +494,7 @@
     "nivel": "medio",
     "titulo": "Média protegida",
     "enunciado": [
-      "Crie a função `media_lista(numeros)`, que devolve a média da lista. Para uma lista vazia, devolve 0."
+      "Crie a função `media_lista(numeros)`. Ela recebe uma lista de números e devolve a média. Se a lista estiver vazia, devolve 0."
     ],
     "testes": [
       { "ver": "media_lista([7, 8, 9])", "espera": 8.0 },
@@ -467,8 +502,8 @@
       { "ver": "media_lista([5, 10])", "espera": 7.5 }
     ],
     "dicas": [
-      "Dividir pelo tamanho de uma lista vazia dá erro. Trate esse caso antes.",
-      "Comece com `if len(numeros) == 0:` e um `return 0`."
+      "A média é `sum(numeros) / len(numeros)`, mas isso dá erro com uma lista vazia.",
+      "Trate esse caso primeiro: `if len(numeros) == 0:` e, dentro dele, `return 0`."
     ],
     "solucao": "def media_lista(numeros):\n    if len(numeros) == 0:\n        return 0\n    return sum(numeros) / len(numeros)"
   },
@@ -477,7 +512,7 @@
     "nivel": "medio",
     "titulo": "Filtrando pares",
     "enunciado": [
-      "Crie a função `so_pares(numeros)`, que devolve uma nova lista só com os números pares, na mesma ordem."
+      "Crie a função `so_pares(numeros)`. Ela recebe uma lista e devolve outra só com os números pares, na mesma ordem."
     ],
     "testes": [
       { "ver": "so_pares([1, 2, 3, 4])", "espera": [2, 4] },
@@ -485,8 +520,8 @@
       { "ver": "so_pares([0, -2, 5])", "espera": [0, -2] }
     ],
     "dicas": [
-      "Comece uma lista vazia e acrescente só os que passam no teste.",
-      "Uma lista por compreensão resolve em uma linha: `[n for n in numeros if ...]`."
+      "Comece com uma lista vazia e passe por cada número. Se for par, coloque na lista.",
+      "Também dá para fazer em uma linha: `[n for n in numeros if ...]`, com o teste de par no lugar dos três pontos."
     ],
     "solucao": "def so_pares(numeros):\n    return [n for n in numeros if n % 2 == 0]"
   },
@@ -495,7 +530,8 @@
     "nivel": "medio",
     "titulo": "Dentro dos limites",
     "enunciado": [
-      "Crie a função `limitar(valor, minimo, maximo)`. Ela devolve o próprio valor se ele estiver entre os limites, o mínimo se for menor e o máximo se for maior."
+      "Crie a função `limitar(valor, minimo, maximo)`.",
+      "Se o valor for menor que o mínimo, ela devolve o mínimo. Se for maior que o máximo, devolve o máximo. Se estiver entre os dois, devolve o próprio valor."
     ],
     "testes": [
       { "ver": "limitar(5, 0, 10)", "espera": 5 },
@@ -514,7 +550,7 @@
     "nivel": "medio",
     "titulo": "Função iniciais",
     "enunciado": [
-      "Crie a função `iniciais(nome)`, que devolve a primeira letra de cada palavra, em maiúsculas e juntas."
+      "Crie a função `iniciais(nome)`. Ela devolve a primeira letra de cada palavra do nome, em maiúsculas e tudo junto. Para `Ana Maria Silva`, devolve `AMS`."
     ],
     "testes": [
       { "ver": "iniciais(\"Ana Maria Silva\")", "espera": "AMS" },
@@ -522,8 +558,8 @@
       { "ver": "iniciais(\"Eva\")", "espera": "E" }
     ],
     "dicas": [
-      "Separe as palavras com `.split()` e percorra a lista.",
-      "Junte `palavra[0].upper()` a um texto que começa vazio."
+      "Separe as palavras com `.split()` e passe por cada uma com `for`.",
+      "Comece com um texto vazio e junte `palavra[0].upper()` a cada vez."
     ],
     "solucao": "def iniciais(nome):\n    resultado = \"\"\n    for palavra in nome.split():\n        resultado += palavra[0].upper()\n    return resultado"
   },
@@ -532,7 +568,7 @@
     "nivel": "medio",
     "titulo": "Palavras que começam com",
     "enunciado": [
-      "Crie a função `comecam_com(palavras, letra)`, que devolve uma lista com as palavras que começam com a letra dada, sem diferenciar maiúsculas."
+      "Crie a função `comecam_com(palavras, letra)`. Ela recebe uma lista de palavras e devolve outra só com as que começam com essa letra. Maiúsculas e minúsculas contam como iguais."
     ],
     "testes": [
       {
@@ -543,8 +579,8 @@
       { "ver": "comecam_com([\"Sol\", \"sal\"], \"S\")", "espera": ["Sol", "sal"] }
     ],
     "dicas": [
-      "Compare a primeira letra de cada palavra com a letra pedida.",
-      "Aplique `.lower()` nos dois lados da comparação."
+      "Compare a primeira letra de cada palavra com a letra recebida.",
+      "Use `.lower()` dos dois lados da comparação."
     ],
     "solucao": "def comecam_com(palavras, letra):\n    return [p for p in palavras if p[0].lower() == letra.lower()]"
   },
@@ -553,7 +589,7 @@
     "nivel": "medio",
     "titulo": "Dois resultados",
     "enunciado": [
-      "Crie a função `extremos(numeros)`, que devolve o menor e o maior número da lista, nessa ordem."
+      "Crie a função `extremos(numeros)`. Ela recebe uma lista e devolve dois valores: o menor número e o maior, nessa ordem."
     ],
     "testes": [
       { "ver": "extremos([4, 1, 9])", "espera": [1, 9] },
@@ -561,8 +597,8 @@
       { "ver": "extremos([-2, -8, 0])", "espera": [-8, 0] }
     ],
     "dicas": [
-      "Uma função pode devolver mais de um valor, separados por vírgula.",
-      "Use `min()` e `max()` no mesmo `return`."
+      "Uma função pode devolver dois valores de uma vez, separados por vírgula: `return x, y`.",
+      "Use `min()` para o menor e `max()` para o maior."
     ],
     "solucao": "def extremos(numeros):\n    return min(numeros), max(numeros)"
   },
@@ -571,7 +607,7 @@
     "nivel": "medio",
     "titulo": "Função que testa primo",
     "enunciado": [
-      "Crie a função `eh_primo(n)`, que devolve `True` se `n` for primo e `False` se não for. Um primo é maior que 1 e só é divisível por 1 e por ele mesmo."
+      "Crie a função `eh_primo(n)`. Ela devolve `True` se o número for primo e `False` se não for. Um primo é maior que 1 e só pode ser dividido por 1 e por ele mesmo, sem deixar resto."
     ],
     "testes": [
       { "ver": "eh_primo(7)", "espera": true },
@@ -582,8 +618,8 @@
       { "ver": "eh_primo(97)", "espera": true }
     ],
     "dicas": [
-      "Devolva `False` logo no começo para números menores que 2.",
-      "Se achar um divisor entre 2 e `n - 1`, devolva `False`. O `return True` fica depois do laço."
+      "Números menores que 2 não são primos. Devolva `False` logo no começo.",
+      "Teste os números de 2 até `n - 1`. Se algum dividir sem deixar resto, devolva `False`. O `return True` fica depois do `for`."
     ],
     "solucao": "def eh_primo(n):\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True"
   },
@@ -592,7 +628,7 @@
     "nivel": "medio",
     "titulo": "Remover item",
     "enunciado": [
-      "Crie a função `sem_item(lista, item)`, que devolve uma nova lista sem nenhuma ocorrência do item."
+      "Crie a função `sem_item(lista, item)`. Ela devolve uma nova lista sem o item informado, mesmo que ele apareça várias vezes."
     ],
     "testes": [
       { "ver": "sem_item([1, 2, 1, 3], 1)", "espera": [2, 3] },
@@ -600,8 +636,8 @@
       { "ver": "sem_item([5, 5], 5)", "espera": [] }
     ],
     "dicas": [
-      "O método `.remove()` tira só a primeira ocorrência.",
-      "Monte uma lista nova com os itens diferentes do informado."
+      "O comando `.remove()` tira só o primeiro que encontrar, então não basta.",
+      "Monte uma lista nova só com os itens diferentes do informado."
     ],
     "solucao": "def sem_item(lista, item):\n    return [x for x in lista if x != item]"
   },
@@ -610,7 +646,7 @@
     "nivel": "medio",
     "titulo": "Nomes próprios",
     "enunciado": [
-      "Crie a função `arrumar_nomes(nomes)`, que devolve a lista com cada nome sem espaços nas pontas e só com a inicial maiúscula."
+      "Crie a função `arrumar_nomes(nomes)`. Ela recebe uma lista de nomes e devolve outra com cada nome arrumado: sem espaços nas pontas e só com a primeira letra maiúscula."
     ],
     "testes": [
       { "ver": "arrumar_nomes([\"ana\", \"BETO\"])", "espera": ["Ana", "Beto"] },
@@ -618,8 +654,8 @@
       { "ver": "arrumar_nomes([])", "espera": [] }
     ],
     "dicas": [
-      "Percorra a lista e trate um nome por vez.",
-      "Encadeie `.strip()` e `.capitalize()`."
+      "Passe por cada nome da lista e arrume um por vez.",
+      "Use `.strip()` para tirar os espaços e, em seguida, `.capitalize()` para ajustar as letras."
     ],
     "solucao": "def arrumar_nomes(nomes):\n    return [nome.strip().capitalize() for nome in nomes]"
   },
@@ -628,14 +664,17 @@
     "nivel": "medio",
     "titulo": "Função de divisão segura",
     "enunciado": [
-      "Crie a função `dividir(a, b)`, que devolve `a` dividido por `b`. Se `b` for zero, devolve `None`."
+      "Crie a função `dividir(a, b)`. Ela devolve `a` dividido por `b`. Se `b` for zero, devolve `None`."
     ],
     "testes": [
       { "ver": "dividir(10, 4)", "espera": 2.5 },
       { "ver": "dividir(5, 0)", "espera": null },
       { "ver": "dividir(0, 5)", "espera": 0.0 }
     ],
-    "dicas": ["Confira o `b` antes de dividir.", "`None` é um valor do Python e vai sem aspas."],
+    "dicas": [
+      "Confira se `b` é zero antes de dividir. Dividir por zero dá erro.",
+      "`None` significa \"nada\" no Python e não leva aspas."
+    ],
     "solucao": "def dividir(a, b):\n    if b == 0:\n        return None\n    return a / b"
   },
   {
@@ -643,7 +682,7 @@
     "nivel": "medio",
     "titulo": "Preço brasileiro",
     "enunciado": [
-      "Crie a função `formatar_preco(valor)`, que devolve um texto como `R$ 3,50`, com vírgula e duas casas decimais."
+      "Crie a função `formatar_preco(valor)`. Ela devolve o valor escrito como dinheiro, com vírgula e duas casas decimais. O 3.5 vira `R$ 3,50`."
     ],
     "testes": [
       { "ver": "formatar_preco(3.5)", "espera": "R$ 3,50" },
@@ -651,8 +690,8 @@
       { "ver": "formatar_preco(0.999)", "espera": "R$ 1,00" }
     ],
     "dicas": [
-      "Primeiro formate com duas casas, usando `:.2f`.",
-      "O Python usa ponto. Troque-o com `.replace(\".\", \",\")`."
+      "Primeiro monte o texto com duas casas, usando `:.2f` em uma f-string.",
+      "O Python usa ponto. Troque por vírgula com `.replace(\".\", \",\")`."
     ],
     "solucao": "def formatar_preco(valor):\n    return \"R$ \" + f\"{valor:.2f}\".replace(\".\", \",\")"
   },
@@ -661,7 +700,8 @@
     "nivel": "medio",
     "titulo": "Repetir com separador",
     "enunciado": [
-      "Crie a função `repetir(texto, vezes, separador)`, que devolve o texto repetido com o separador entre as cópias. Se não forem informados, `vezes` vale 2 e `separador` vale `-`."
+      "Crie a função `repetir(texto, vezes, separador)`. Ela devolve o texto repetido, com o separador entre as repetições: `repetir(\"oi\")` devolve `oi-oi`.",
+      "`vezes` e `separador` são opcionais. Se não forem informados, valem 2 e `-`."
     ],
     "testes": [
       { "ver": "repetir(\"oi\")", "espera": "oi-oi" },
@@ -670,8 +710,8 @@
       { "ver": "repetir(\"só\", separador=\" \", vezes=1)", "espera": "só" }
     ],
     "dicas": [
-      "Os dois últimos parâmetros têm valor padrão na definição.",
-      "`separador.join(lista)` põe o separador só entre os itens. `[texto] * vezes` cria a lista."
+      "Escreva os valores padrão na linha do `def`: `vezes=2, separador=\"-\"`.",
+      "`[texto] * vezes` cria a lista com as repetições. `separador.join(lista)` junta tudo."
     ],
     "solucao": "def repetir(texto, vezes=2, separador=\"-\"):\n    return separador.join([texto] * vezes)"
   },
@@ -680,7 +720,7 @@
     "nivel": "medio",
     "titulo": "Maior variação",
     "enunciado": [
-      "Crie a função `amplitude(numeros)`, que devolve a diferença entre o maior e o menor número. Para uma lista vazia, devolve 0."
+      "Crie a função `amplitude(numeros)`. Ela devolve a diferença entre o maior e o menor número da lista. Se a lista estiver vazia, devolve 0."
     ],
     "testes": [
       { "ver": "amplitude([3, 10, 5])", "espera": 7 },
@@ -689,8 +729,8 @@
       { "ver": "amplitude([-5, 5])", "espera": 10 }
     ],
     "dicas": [
-      "`max()` e `min()` dão erro com lista vazia. Trate esse caso primeiro.",
-      "Uma lista vazia conta como falsa: `if not numeros:`."
+      "`max()` e `min()` dão erro com uma lista vazia. Trate esse caso primeiro.",
+      "Para saber se a lista está vazia, use `if not numeros:`."
     ],
     "solucao": "def amplitude(numeros):\n    if not numeros:\n        return 0\n    return max(numeros) - min(numeros)"
   },
@@ -699,7 +739,7 @@
     "nivel": "medio",
     "titulo": "Todas as posições",
     "enunciado": [
-      "Crie a função `posicoes(lista, item)`, que devolve uma lista com todas as posições em que o item aparece, contando do zero."
+      "Crie a função `posicoes(lista, item)`. Ela devolve uma lista com todas as posições em que o item aparece, contando a partir do 0. Em `[1, 2, 1]`, o 1 está nas posições `[0, 2]`."
     ],
     "testes": [
       { "ver": "posicoes([1, 2, 1], 1)", "espera": [0, 2] },
@@ -707,8 +747,8 @@
       { "ver": "posicoes([5, 5, 5], 5)", "espera": [0, 1, 2] }
     ],
     "dicas": [
-      "Você precisa da posição e do valor de cada item.",
-      "`enumerate(lista)` entrega os dois a cada volta."
+      "Você precisa saber a posição e o valor de cada item.",
+      "`for i, valor in enumerate(lista):` entrega os dois juntos."
     ],
     "solucao": "def posicoes(lista, item):\n    return [i for i, valor in enumerate(lista) if valor == item]"
   },
@@ -717,7 +757,7 @@
     "nivel": "medio",
     "titulo": "A palavra mais longa",
     "enunciado": [
-      "Crie a função `mais_longa(palavras)`, que devolve a palavra com mais letras. Em caso de empate, devolve a primeira. A lista nunca está vazia."
+      "Crie a função `mais_longa(palavras)`. Ela recebe uma lista e devolve a palavra com mais letras. Se houver empate, devolve a que aparece primeiro."
     ],
     "testes": [
       { "ver": "mais_longa([\"sol\", \"estrela\", \"lua\"])", "espera": "estrela" },
@@ -725,8 +765,8 @@
       { "ver": "mais_longa([\"a\"])", "espera": "a" }
     ],
     "dicas": [
-      "Guarde a melhor candidata e compare os tamanhos com `len()`.",
-      "Para manter a primeira no empate, troque só quando for maior, com `>`."
+      "Comece supondo que a mais longa é a primeira. Compare os tamanhos com `len()`.",
+      "Troque só quando a nova palavra for maior, com `>`. Assim, no empate, fica a primeira."
     ],
     "solucao": "def mais_longa(palavras):\n    melhor = palavras[0]\n    for palavra in palavras:\n        if len(palavra) > len(melhor):\n            melhor = palavra\n    return melhor"
   },
@@ -735,8 +775,8 @@
     "nivel": "dificil",
     "titulo": "Palíndromo",
     "enunciado": [
-      "Palíndromo é um texto que fica igual lido de trás para frente, como `arara`.",
-      "Crie a função `palindromo(texto)`, que devolve `True` ou `False`. Ignore espaços e a diferença entre maiúsculas e minúsculas."
+      "Um palíndromo é um texto que fica igual lido de trás para frente, como `arara`.",
+      "Crie a função `palindromo(texto)`. Ela devolve `True` se o texto for um palíndromo e `False` se não for. Ignore os espaços e trate maiúsculas e minúsculas como iguais."
     ],
     "testes": [
       { "ver": "palindromo(\"arara\")", "espera": true },
@@ -745,9 +785,9 @@
       { "ver": "palindromo(\"A base do teto desaba\")", "espera": true }
     ],
     "dicas": [
-      "Primeiro limpe o texto, depois compare com ele mesmo invertido.",
-      "`texto.lower()` deixa tudo minúsculo e `texto.replace(\" \", \"\")` remove os espaços.",
-      "`texto[::-1]` inverte um texto. Devolva o resultado da comparação com `==`."
+      "Primeiro limpe o texto. Depois compare com ele mesmo invertido.",
+      "`texto.lower()` deixa tudo em minúsculas e `texto.replace(\" \", \"\")` tira os espaços.",
+      "`texto[::-1]` inverte o texto. Devolva o resultado da comparação com `==`."
     ],
     "solucao": "def palindromo(texto):\n    limpo = texto.lower().replace(\" \", \"\")\n    return limpo == limpo[::-1]"
   },
@@ -756,12 +796,14 @@
     "nivel": "dificil",
     "titulo": "FizzBuzz",
     "enunciado": [
-      "Crie a função `fizzbuzz(n)`, que devolve uma lista com os números de 1 até `n`, com estas trocas: múltiplos de 3 viram `\"Fizz\"`, múltiplos de 5 viram `\"Buzz\"` e múltiplos dos dois viram `\"FizzBuzz\"`."
+      "Crie a função `fizzbuzz(n)`. Ela devolve uma lista com os números de 1 até `n`, com estas trocas:",
+      "Múltiplos de 3 viram `\"Fizz\"`, múltiplos de 5 viram `\"Buzz\"` e múltiplos dos dois viram `\"FizzBuzz\"`."
     ],
     "testes": [
-      { "ver": "fizzbuzz(5)", "espera": [1, 2, "Fizz", 4, "Buzz"] },
-      { "ver": "fizzbuzz(1)", "espera": [1] },
+      { "livre": true, "ver": "fizzbuzz(5)", "espera": [1, 2, "Fizz", 4, "Buzz"] },
+      { "livre": true, "ver": "fizzbuzz(1)", "espera": [1] },
       {
+        "livre": true,
         "ver": "fizzbuzz(15)",
         "espera": [
           1,
@@ -783,9 +825,9 @@
       }
     ],
     "dicas": [
-      "Comece com uma lista vazia, `lista = []`, e use `lista.append(valor)` a cada volta do laço.",
-      "Teste primeiro se é múltiplo de 3 **e** de 5. Se deixar por último, esse caso nunca é alcançado.",
-      "Dentro do `for`, use `if`, `elif`, `elif` e `else`, cada um com seu `append`. O `return` vai depois do laço."
+      "Comece com uma lista vazia e use `lista.append(valor)` para cada número.",
+      "Teste primeiro se é múltiplo de 3 **e** de 5. Se deixar por último, esse caso nunca acontece.",
+      "Dentro do `for`, use `if`, `elif`, `elif` e `else`. O `return` vem depois do `for`."
     ],
     "solucao": "def fizzbuzz(n):\n    lista = []\n    for i in range(1, n + 1):\n        if i % 3 == 0 and i % 5 == 0:\n            lista.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            lista.append(\"Fizz\")\n        elif i % 5 == 0:\n            lista.append(\"Buzz\")\n        else:\n            lista.append(i)\n    return lista"
   },
@@ -794,7 +836,8 @@
     "nivel": "dificil",
     "titulo": "Fibonacci recursivo",
     "enunciado": [
-      "Crie a função `fibonacci(n)`, que devolve o número de posição `n` da sequência 0, 1, 1, 2, 3, 5..., contando do zero. Tente com recursão: a função chama a si mesma."
+      "Na sequência 0, 1, 1, 2, 3, 5..., cada número é a soma dos dois anteriores.",
+      "Crie a função `fibonacci(n)`. Ela devolve o número que está na posição `n`, contando a partir do 0. Tente fazer a função chamar a si mesma."
     ],
     "testes": [
       { "ver": "fibonacci(0)", "espera": 0 },
@@ -803,8 +846,8 @@
       { "ver": "fibonacci(15)", "espera": 610 }
     ],
     "dicas": [
-      "Toda recursão precisa de um caso que encerra. Aqui são as posições 0 e 1.",
-      "Nos outros casos, some `fibonacci(n - 1)` e `fibonacci(n - 2)`."
+      "Uma função que chama a si mesma precisa de um caso em que ela para. Aqui, são as posições 0 e 1.",
+      "Nos outros casos, devolva `fibonacci(n - 1) + fibonacci(n - 2)`."
     ],
     "solucao": "def fibonacci(n):\n    if n < 2:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - 2)"
   },
@@ -813,7 +856,8 @@
     "nivel": "dificil",
     "titulo": "Raiz digital",
     "enunciado": [
-      "Crie a função `raiz_digital(n)`. Ela soma os algarismos de `n` e repete o processo com o resultado até sobrar um só algarismo. Com 987: 24 e depois 6."
+      "Crie a função `raiz_digital(n)`. Ela soma os algarismos do número e repete isso com o resultado até sobrar um só algarismo.",
+      "Para 987: 9 + 8 + 7 = 24, depois 2 + 4 = 6. Ela devolve 6."
     ],
     "testes": [
       { "ver": "raiz_digital(987)", "espera": 6 },
@@ -822,8 +866,8 @@
       { "ver": "raiz_digital(0)", "espera": 0 }
     ],
     "dicas": [
-      "Repita enquanto `n` tiver mais de um algarismo, ou seja, for maior que 9.",
-      "`sum(int(d) for d in str(n))` soma os algarismos."
+      "Repita com `while` enquanto `n` for maior que 9.",
+      "`sum(int(d) for d in str(n))` soma os algarismos de um número."
     ],
     "solucao": "def raiz_digital(n):\n    while n > 9:\n        n = sum(int(d) for d in str(n))\n    return n"
   },
@@ -832,7 +876,7 @@
     "nivel": "dificil",
     "titulo": "Achatando listas",
     "enunciado": [
-      "Crie a função `achatar(lista)`, que devolve uma lista simples com todos os valores, mesmo que haja listas dentro de listas em qualquer profundidade."
+      "Crie a função `achatar(lista)`. Ela recebe uma lista que pode ter outras listas dentro e devolve uma só, com todos os valores. `[1, [2, 3], [4, [5]]]` vira `[1, 2, 3, 4, 5]`."
     ],
     "testes": [
       { "ver": "achatar([1, [2, 3], [4, [5]]])", "espera": [1, 2, 3, 4, 5] },
@@ -841,8 +885,8 @@
       { "ver": "achatar([[[7]]])", "espera": [7] }
     ],
     "dicas": [
-      "`isinstance(item, list)` diz se o item é uma lista.",
-      "Se for uma lista, chame `achatar` com ela e junte o resultado usando `+=`."
+      "`isinstance(item, list)` responde se o item é uma lista.",
+      "Se for uma lista, chame `achatar(item)` e junte o resultado com `+=`. Se não for, use `.append()`."
     ],
     "solucao": "def achatar(lista):\n    resultado = []\n    for item in lista:\n        if isinstance(item, list):\n            resultado += achatar(item)\n        else:\n            resultado.append(item)\n    return resultado"
   },
@@ -851,7 +895,8 @@
     "nivel": "dificil",
     "titulo": "Frases anagramas",
     "enunciado": [
-      "Crie a função `sao_anagramas(a, b)`, que devolve `True` se os textos usarem as mesmas letras na mesma quantidade e `False` se não usarem. Ignore espaços e maiúsculas."
+      "Dois textos são anagramas quando usam as mesmas letras, na mesma quantidade, em outra ordem, como `Roma` e `amor`.",
+      "Crie a função `sao_anagramas(a, b)`. Ela devolve `True` se forem anagramas e `False` se não forem. Ignore os espaços e trate maiúsculas e minúsculas como iguais."
     ],
     "testes": [
       { "ver": "sao_anagramas(\"Roma\", \"amor\")", "espera": true },
@@ -860,8 +905,8 @@
       { "ver": "sao_anagramas(\"aab\", \"ab\")", "espera": false }
     ],
     "dicas": [
-      "Limpe os dois textos do mesmo jeito. Uma função auxiliar evita repetição.",
-      "Depois de limpar, compare as versões ordenadas com `sorted()`."
+      "Limpe os dois textos do mesmo jeito: `.lower()` e `.replace(\" \", \"\")`.",
+      "`sorted()` coloca as letras em ordem. Compare o resultado dos dois."
     ],
     "solucao": "def limpar(texto):\n    return sorted(texto.lower().replace(\" \", \"\"))\n\ndef sao_anagramas(a, b):\n    return limpar(a) == limpar(b)"
   },
@@ -870,7 +915,7 @@
     "nivel": "dificil",
     "titulo": "Contador de palavras",
     "enunciado": [
-      "Crie a função `contar_palavras(texto)`, que devolve um dicionário com cada palavra, em minúsculas, e a quantidade de vezes em que aparece."
+      "Crie a função `contar_palavras(texto)`. Ela devolve um dicionário com cada palavra, em minúsculas, e quantas vezes ela aparece."
     ],
     "testes": [
       {
@@ -881,8 +926,8 @@
       { "ver": "contar_palavras(\"\")", "espera": {} }
     ],
     "dicas": [
-      "Aplique `.lower()` e `.split()`, depois percorra as palavras.",
-      "`.get(palavra, 0)` evita erro na primeira vez que a palavra aparece."
+      "Use `.lower()` e `.split()` para ter a lista de palavras. Depois passe por cada uma.",
+      "`contagem.get(palavra, 0)` dá a contagem atual, ou 0 se a palavra ainda não apareceu. Some 1 e guarde."
     ],
     "solucao": "def contar_palavras(texto):\n    contagem = {}\n    for palavra in texto.lower().split():\n        contagem[palavra] = contagem.get(palavra, 0) + 1\n    return contagem"
   },
@@ -891,7 +936,7 @@
     "nivel": "dificil",
     "titulo": "Menor múltiplo comum",
     "enunciado": [
-      "Crie a função `mmc(a, b)`, que devolve o menor número positivo que é múltiplo dos dois. Os dois são positivos. Não use o módulo `math`."
+      "Crie a função `mmc(a, b)`. Ela recebe dois números inteiros positivos e devolve o menor número que é múltiplo dos dois. Para 4 e 6, devolve 12. Não use o módulo `math`."
     ],
     "testes": [
       { "ver": "mmc(4, 6)", "espera": 12 },
@@ -900,8 +945,8 @@
       { "ver": "mmc(2, 8)", "espera": 8 }
     ],
     "dicas": [
-      "Percorra os múltiplos de `a` até achar um que também seja múltiplo de `b`.",
-      "Comece com `multiplo = a` e some `a` enquanto houver resto na divisão por `b`."
+      "Passe pelos múltiplos de `a` até achar um que também seja múltiplo de `b`.",
+      "Comece com `multiplo = a`. Enquanto `multiplo % b` não for 0, some `a`."
     ],
     "solucao": "def mmc(a, b):\n    multiplo = a\n    while multiplo % b != 0:\n        multiplo += a\n    return multiplo"
   },
@@ -910,7 +955,7 @@
     "nivel": "dificil",
     "titulo": "Função lista de primos",
     "enunciado": [
-      "Crie a função `primeiros_primos(quantidade)`, que devolve uma lista com os primeiros números primos."
+      "Crie a função `primeiros_primos(quantidade)`. Ela devolve uma lista com os primeiros números primos. Para 5, devolve `[2, 3, 5, 7, 11]`."
     ],
     "testes": [
       { "ver": "primeiros_primos(5)", "espera": [2, 3, 5, 7, 11] },
@@ -919,8 +964,8 @@
       { "ver": "primeiros_primos(10)", "espera": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29] }
     ],
     "dicas": [
-      "Não se sabe até onde procurar, então use `while` até a lista ter o tamanho pedido.",
-      "Um número é primo se nenhum dos primos já encontrados o dividir."
+      "Não dá para saber até que número procurar. Use `while` até a lista ter o tamanho pedido.",
+      "Um número é primo se nenhum dos primos que já estão na lista o dividir sem deixar resto."
     ],
     "solucao": "def primeiros_primos(quantidade):\n    primos = []\n    numero = 2\n    while len(primos) < quantidade:\n        if all(numero % p != 0 for p in primos):\n            primos.append(numero)\n        numero += 1\n    return primos"
   },
@@ -929,17 +974,22 @@
     "nivel": "dificil",
     "titulo": "Problemas da senha",
     "enunciado": [
-      "Crie a função `problemas(senha)`, que devolve uma lista com os problemas encontrados, nesta ordem: `curta` se tiver menos de 8 caracteres, `sem número` e `sem maiúscula`. Sem problemas, devolve uma lista vazia."
+      "Crie a função `problemas(senha)`. Ela devolve uma lista com os problemas da senha, nesta ordem:",
+      "`curta` se tiver menos de 8 caracteres, `sem número` se não tiver nenhum número e `sem maiúscula` se não tiver nenhuma letra maiúscula. Se estiver tudo certo, devolve uma lista vazia."
     ],
     "testes": [
-      { "ver": "problemas(\"Segredo123\")", "espera": [] },
-      { "ver": "problemas(\"abc\")", "espera": ["curta", "sem número", "sem maiúscula"] },
-      { "ver": "problemas(\"segredo123\")", "espera": ["sem maiúscula"] },
-      { "ver": "problemas(\"ABCDEFGH\")", "espera": ["sem número"] }
+      { "livre": true, "ver": "problemas(\"Segredo123\")", "espera": [] },
+      {
+        "livre": true,
+        "ver": "problemas(\"abc\")",
+        "espera": ["curta", "sem número", "sem maiúscula"]
+      },
+      { "livre": true, "ver": "problemas(\"segredo123\")", "espera": ["sem maiúscula"] },
+      { "livre": true, "ver": "problemas(\"ABCDEFGH\")", "espera": ["sem número"] }
     ],
     "dicas": [
-      "Use três `if` independentes, porque a senha pode ter vários problemas juntos.",
-      "`any(c.isdigit() for c in senha)` diz se há algum número."
+      "A senha pode ter vários problemas ao mesmo tempo. Use três `if` separados, sem `elif`.",
+      "`any(c.isdigit() for c in senha)` responde se há algum número. Para letra maiúscula, troque por `.isupper()`."
     ],
     "solucao": "def problemas(senha):\n    lista = []\n    if len(senha) < 8:\n        lista.append(\"curta\")\n    if not any(c.isdigit() for c in senha):\n        lista.append(\"sem número\")\n    if not any(c.isupper() for c in senha):\n        lista.append(\"sem maiúscula\")\n    return lista"
   },
@@ -948,7 +998,7 @@
     "nivel": "dificil",
     "titulo": "Para números romanos",
     "enunciado": [
-      "Crie a função `para_romano(n)`, que devolve o número em algarismos romanos. O valor vai de 1 a 3999."
+      "Crie a função `para_romano(n)`. Ela recebe um número de 1 a 3999 e devolve um texto com ele em algarismos romanos. Para 14, devolve `XIV`."
     ],
     "testes": [
       { "ver": "para_romano(4)", "espera": "IV" },
@@ -958,8 +1008,8 @@
       { "ver": "para_romano(9)", "espera": "IX" }
     ],
     "dicas": [
-      "Inclua os casos especiais na tabela: 900 é CM, 400 é CD, 90 é XC, 40 é XL, 9 é IX e 4 é IV.",
-      "Percorra a tabela do maior para o menor, subtraindo o valor enquanto couber."
+      "Monte uma tabela do maior para o menor, incluindo os casos especiais: 900 é CM, 400 é CD, 90 é XC, 40 é XL, 9 é IX e 4 é IV.",
+      "Passe pela tabela. Enquanto o valor couber em `n`, escreva o símbolo e subtraia o valor."
     ],
     "solucao": "def para_romano(n):\n    tabela = [\n        (1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n        (100, \"C\"), (90, \"XC\"), (50, \"L\"), (40, \"XL\"),\n        (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\"),\n    ]\n    resultado = \"\"\n    for valor, simbolo in tabela:\n        while n >= valor:\n            resultado += simbolo\n            n -= valor\n    return resultado"
   },
@@ -968,7 +1018,7 @@
     "nivel": "dificil",
     "titulo": "Lendo números romanos",
     "enunciado": [
-      "Crie a função `de_romano(texto)`, que devolve o número inteiro representado em algarismos romanos. O texto é sempre válido."
+      "Crie a função `de_romano(texto)`. Ela recebe um número em algarismos romanos, sempre correto, e devolve o número inteiro. Para `XIV`, devolve 14."
     ],
     "testes": [
       { "ver": "de_romano(\"XIV\")", "espera": 14 },
@@ -977,8 +1027,8 @@
       { "ver": "de_romano(\"IX\")", "espera": 9 }
     ],
     "dicas": [
-      "Um símbolo menor antes de um maior é subtraído. Nos outros casos, é somado.",
-      "Guarde os valores em um dicionário e compare cada símbolo com o próximo."
+      "Guarde o valor de cada letra em um dicionário: I é 1, V é 5, X é 10, L é 50, C é 100, D é 500 e M é 1000.",
+      "Compare cada letra com a próxima. Se ela valer menos, subtraia. Se não, some."
     ],
     "solucao": "def de_romano(texto):\n    valores = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n    total = 0\n    for i in range(len(texto)):\n        valor = valores[texto[i]]\n        if i + 1 < len(texto) and valor < valores[texto[i + 1]]:\n            total -= valor\n        else:\n            total += valor\n    return total"
   },
@@ -987,7 +1037,7 @@
     "nivel": "dificil",
     "titulo": "Binário para decimal",
     "enunciado": [
-      "Crie a função `para_decimal(binario)`, que recebe um texto com zeros e uns e devolve o número decimal. Não use `int(texto, 2)`."
+      "Crie a função `para_decimal(binario)`. Ela recebe um texto com um número binário, feito só de 0 e 1, e devolve o número decimal. Para `\"101\"`, devolve 5. Não use `int(texto, 2)`."
     ],
     "testes": [
       { "ver": "para_decimal(\"101\")", "espera": 5 },
@@ -996,8 +1046,8 @@
       { "ver": "para_decimal(\"1000\")", "espera": 8 }
     ],
     "dicas": [
-      "Leia da esquerda para a direita. Cada algarismo novo dobra o que já foi lido.",
-      "A cada volta: `total = total * 2 + int(digito)`."
+      "Leia da esquerda para a direita, começando com um total de 0.",
+      "A cada algarismo: `total = total * 2 + int(digito)`."
     ],
     "solucao": "def para_decimal(binario):\n    total = 0\n    for digito in binario:\n        total = total * 2 + int(digito)\n    return total"
   },
@@ -1006,7 +1056,8 @@
     "nivel": "dificil",
     "titulo": "Busca binária",
     "enunciado": [
-      "Crie a função `buscar(lista, alvo)`, que devolve a posição do alvo em uma lista ordenada sem repetições, ou -1 se não existir. Tente olhar sempre o item do meio e descartar metade da lista."
+      "Crie a função `buscar(lista, alvo)`. A lista está em ordem crescente e não tem repetidos. Ela devolve a posição do alvo, ou -1 se ele não estiver na lista.",
+      "Tente olhar sempre o item do meio e descartar a metade em que o alvo não pode estar."
     ],
     "testes": [
       { "ver": "buscar([1, 3, 5, 7, 9], 7)", "espera": 3 },
@@ -1016,8 +1067,8 @@
       { "ver": "buscar([2], 2)", "espera": 0 }
     ],
     "dicas": [
-      "Guarde o começo e o fim do trecho que ainda interessa.",
-      "Se o item do meio for menor que o alvo, o começo passa a ser `meio + 1`. Senão, o fim passa a ser `meio - 1`."
+      "Guarde em duas variáveis o começo e o fim do trecho em que o alvo ainda pode estar.",
+      "Se o item do meio for menor que o alvo, o começo passa a ser `meio + 1`. Se for maior, o fim passa a ser `meio - 1`."
     ],
     "solucao": "def buscar(lista, alvo):\n    inicio = 0\n    fim = len(lista) - 1\n    while inicio <= fim:\n        meio = (inicio + fim) // 2\n        if lista[meio] == alvo:\n            return meio\n        if lista[meio] < alvo:\n            inicio = meio + 1\n        else:\n            fim = meio - 1\n    return -1"
   },
@@ -1026,7 +1077,8 @@
     "nivel": "dificil",
     "titulo": "Agenda por inicial",
     "enunciado": [
-      "Crie a função `agrupar(nomes)`, que devolve um dicionário em que cada chave é uma inicial e o valor é a lista dos nomes com essa inicial, na ordem original."
+      "Crie a função `agrupar(nomes)`. Ela recebe uma lista de nomes e devolve um dicionário que separa os nomes pela primeira letra.",
+      "`[\"Ana\", \"Beto\", \"Alex\"]` vira `{\"A\": [\"Ana\", \"Alex\"], \"B\": [\"Beto\"]}`."
     ],
     "testes": [
       {
@@ -1037,8 +1089,8 @@
       { "ver": "agrupar([])", "espera": {} }
     ],
     "dicas": [
-      "Quando a inicial aparecer pela primeira vez, crie uma lista vazia para ela.",
-      "`grupos.setdefault(inicial, [])` cria a lista se faltar e a devolve."
+      "Quando uma letra aparecer pela primeira vez, crie uma lista vazia para ela.",
+      "`grupos.setdefault(letra, [])` cria a lista, se faltar, e a devolve. Depois use `.append(nome)`."
     ],
     "solucao": "def agrupar(nomes):\n    grupos = {}\n    for nome in nomes:\n        grupos.setdefault(nome[0], []).append(nome)\n    return grupos"
   },
@@ -1047,7 +1099,8 @@
     "nivel": "dificil",
     "titulo": "Parênteses equilibrados",
     "enunciado": [
-      "Crie a função `equilibrado(texto)`, que devolve `True` se todos os `()`, `[]` e `{}` abrirem e fecharem na ordem certa e `False` se não. Os outros caracteres são ignorados."
+      "Crie a função `equilibrado(texto)`. Ela devolve `True` se todos os `()`, `[]` e `{}` do texto forem abertos e fechados na ordem certa e `False` se não forem. Ignore os outros caracteres.",
+      "`(a[b])` está certo. `(a[b)]` está errado."
     ],
     "testes": [
       { "ver": "equilibrado(\"(a[b]{c})\")", "espera": true },
@@ -1058,8 +1111,8 @@
       { "ver": "equilibrado(\"([)]\")", "espera": false }
     ],
     "dicas": [
-      "Guarde os símbolos abertos em uma lista, usada como pilha.",
-      "Ao fechar, o último aberto precisa ser o par correspondente. No fim, a pilha deve estar vazia."
+      "Guarde em uma lista cada símbolo que abrir.",
+      "Quando um símbolo fechar, o último da lista precisa ser o par dele. Tire-o com `.pop()`. No fim, a lista deve estar vazia."
     ],
     "solucao": "def equilibrado(texto):\n    pares = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    pilha = []\n    for c in texto:\n        if c in \"([{\":\n            pilha.append(c)\n        elif c in pares:\n            if not pilha or pilha.pop() != pares[c]:\n                return False\n    return len(pilha) == 0"
   },
@@ -1068,7 +1121,7 @@
     "nivel": "dificil",
     "titulo": "Unindo listas ordenadas",
     "enunciado": [
-      "Crie a função `unir(a, b)`, que recebe duas listas em ordem crescente e devolve uma só, também em ordem. Tente sem usar `sorted()` nem `.sort()`."
+      "Crie a função `unir(a, b)`. Ela recebe duas listas em ordem crescente e devolve uma só, também em ordem crescente. Tente sem usar `sorted()` nem `.sort()`."
     ],
     "testes": [
       { "ver": "unir([1, 4, 6], [2, 3, 7])", "espera": [1, 2, 3, 4, 6, 7] },
@@ -1077,7 +1130,7 @@
       { "ver": "unir([5, 6], [1, 2])", "espera": [1, 2, 5, 6] }
     ],
     "dicas": [
-      "Compare os primeiros itens ainda não usados e pegue o menor.",
+      "Compare o primeiro item ainda não usado de cada lista e pegue o menor.",
       "Use uma posição para cada lista. Quando uma acabar, junte o resto da outra."
     ],
     "solucao": "def unir(a, b):\n    resultado = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            resultado.append(a[i])\n            i += 1\n        else:\n            resultado.append(b[j])\n            j += 1\n    return resultado + a[i:] + b[j:]"
@@ -1087,7 +1140,8 @@
     "nivel": "dificil",
     "titulo": "Jogo da velha",
     "enunciado": [
-      "Crie a função `vencedor(tabuleiro)`, que recebe três linhas de três itens com `X`, `O` ou texto vazio. Ela devolve `X`, `O` ou `None` se ninguém tiver três em linha."
+      "Crie a função `vencedor(tabuleiro)` para o jogo da velha. Ela recebe três linhas com três itens cada: `\"X\"`, `\"O\"` ou `\"\"` para uma casa vazia.",
+      "Ela devolve `\"X\"` ou `\"O\"` se alguém tiver três em linha, ou `None` se ninguém tiver."
     ],
     "testes": [
       {
@@ -1112,8 +1166,8 @@
       }
     ],
     "dicas": [
-      "Há oito linhas possíveis: três horizontais, três verticais e duas diagonais.",
-      "Cuidado com três espaços vazios: eles são iguais, mas não são vitória."
+      "São oito linhas possíveis: três horizontais, três verticais e duas diagonais.",
+      "Três casas vazias também são iguais, mas não são vitória. Confira se a casa não está vazia."
     ],
     "solucao": "def vencedor(tabuleiro):\n    t = tabuleiro\n    linhas = t[:]\n    for c in range(3):\n        linhas.append([t[0][c], t[1][c], t[2][c]])\n    linhas.append([t[0][0], t[1][1], t[2][2]])\n    linhas.append([t[0][2], t[1][1], t[2][0]])\n    for a, b, c in linhas:\n        if a == b == c and a != \"\":\n            return a\n    return None"
   },
@@ -1122,7 +1176,8 @@
     "nivel": "dificil",
     "titulo": "Girando a lista",
     "enunciado": [
-      "Crie a função `girar(lista, passos)`, que move os itens para a direita. Os que saem do fim voltam ao começo. A quantidade de passos pode ser maior que a lista."
+      "Crie a função `girar(lista, passos)`. Ela move os itens para a direita, e os que saem do fim voltam para o começo. `[1, 2, 3, 4]` com 1 passo vira `[4, 1, 2, 3]`.",
+      "A quantidade de passos pode ser maior que o tamanho da lista."
     ],
     "testes": [
       { "ver": "girar([1, 2, 3, 4], 1)", "espera": [4, 1, 2, 3] },
@@ -1132,8 +1187,8 @@
       { "ver": "girar([1, 2, 3], 0)", "espera": [1, 2, 3] }
     ],
     "dicas": [
-      "Girar o tamanho da lista não muda nada. O resto da divisão simplifica os passos.",
-      "Corte em `len(lista) - passos` e junte as partes na ordem trocada. Trate a lista vazia antes."
+      "Girar uma volta completa não muda nada. Use o resto da divisão dos passos pelo tamanho da lista.",
+      "Corte a lista em `len(lista) - passos` e troque a ordem das partes. Trate a lista vazia antes, para não dividir por zero."
     ],
     "solucao": "def girar(lista, passos):\n    if not lista:\n        return []\n    corte = len(lista) - passos % len(lista)\n    return lista[corte:] + lista[:corte]"
   },
@@ -1142,7 +1197,7 @@
     "nivel": "dificil",
     "titulo": "Dividindo em grupos",
     "enunciado": [
-      "Crie a função `em_grupos(lista, tamanho)`, que divide a lista em grupos do tamanho dado. O último pode ficar menor."
+      "Crie a função `em_grupos(lista, tamanho)`. Ela divide a lista em grupos com essa quantidade de itens. O último pode ficar menor. `[1, 2, 3, 4, 5]` em grupos de 2 vira `[[1, 2], [3, 4], [5]]`."
     ],
     "testes": [
       { "ver": "em_grupos([1, 2, 3, 4, 5], 2)", "espera": [[1, 2], [3, 4], [5]] },
@@ -1151,8 +1206,8 @@
       { "ver": "em_grupos([1, 2], 5)", "espera": [[1, 2]] }
     ],
     "dicas": [
-      "Cada grupo começa `tamanho` posições depois do anterior.",
-      "Use `range(0, len(lista), tamanho)` e o intervalo `lista[i:i + tamanho]`."
+      "Cada grupo começa `tamanho` posições depois do anterior: `range(0, len(lista), tamanho)`.",
+      "O grupo que começa em `i` é `lista[i:i + tamanho]`."
     ],
     "solucao": "def em_grupos(lista, tamanho):\n    return [lista[i:i + tamanho] for i in range(0, len(lista), tamanho)]"
   },
@@ -1161,7 +1216,7 @@
     "nivel": "dificil",
     "titulo": "Somando estoques",
     "enunciado": [
-      "Crie a função `somar_estoques(a, b)`, que recebe dois dicionários de produto e quantidade e devolve um novo com as quantidades somadas."
+      "Crie a função `somar_estoques(a, b)`. Ela recebe dois dicionários com produtos e quantidades e devolve um novo com tudo somado. Os produtos que só estão em um deles também entram."
     ],
     "testes": [
       {
@@ -1172,8 +1227,8 @@
       { "ver": "somar_estoques({\"a\": 1}, {\"a\": 1})", "espera": { "a": 2 } }
     ],
     "dicas": [
-      "Comece com uma cópia do primeiro, para não alterar o original: `dict(a)`.",
-      "Percorra o segundo e use `.get(produto, 0)` para somar."
+      "Comece com uma cópia do primeiro, para não mudar o original: `dict(a)`.",
+      "Passe pelo segundo com `.items()` e use `.get(produto, 0)` para somar."
     ],
     "solucao": "def somar_estoques(a, b):\n    total = dict(a)\n    for produto, quantidade in b.items():\n        total[produto] = total.get(produto, 0) + quantidade\n    return total"
   },
@@ -1182,7 +1237,8 @@
     "nivel": "dificil",
     "titulo": "Torre de Hanói",
     "enunciado": [
-      "Na Torre de Hanói, mover `n` discos exige mover `n - 1` para o pino auxiliar, mover o maior e mover os `n - 1` de novo. Crie a função `hanoi(n, origem, destino, auxiliar)`, que devolve a lista de movimentos, cada um como um texto `A>C`."
+      "Na Torre de Hanói, você leva `n` discos de um pino para outro, um disco por vez, sem colocar um disco maior sobre um menor.",
+      "Crie a função `hanoi(n, origem, destino, auxiliar)`. Ela devolve a lista dos movimentos, na ordem. Cada movimento é um texto como `A>C`, que quer dizer \"do pino A para o C\"."
     ],
     "testes": [
       { "ver": "hanoi(1, \"A\", \"C\", \"B\")", "espera": ["A>C"] },
@@ -1194,8 +1250,8 @@
       { "ver": "hanoi(0, \"A\", \"C\", \"B\")", "espera": [] }
     ],
     "dicas": [
-      "Com zero discos, não há movimentos: devolva uma lista vazia.",
-      "Junte três partes com `+`. Na primeira, o destino e o auxiliar trocam de papel. Na última, quem troca é a origem e o auxiliar."
+      "São três partes: leve `n - 1` discos para o pino auxiliar, mova o maior para o destino e leve os `n - 1` do auxiliar para o destino.",
+      "A função chama a si mesma na primeira e na terceira parte. Com zero discos, devolva uma lista vazia. Junte as partes com `+`."
     ],
     "solucao": "def hanoi(n, origem, destino, auxiliar):\n    if n == 0:\n        return []\n    return (\n        hanoi(n - 1, origem, auxiliar, destino)\n        + [f\"{origem}>{destino}\"]\n        + hanoi(n - 1, auxiliar, destino, origem)\n    )"
   }

@@ -8,6 +8,7 @@ import variaveis from "./dados/variaveis.json";
 //   { dados, ver, espera } -> roda o código com "dados" e avalia a expressão "ver"
 //   { dados, saida }       -> compara o texto impresso com print()
 // Nada vem pronto: a pessoa cria as variáveis de "dados", com input() ou com um valor qualquer.
+// Com "livre", o texto esperado é uma frase do enunciado: maiúsculas, acentos e pontuação não contam.
 // O corretor responde ao input() e troca os valores escritos pelos de cada teste.
 export const TEMAS = [
   { id: "variaveis", nome: "Variáveis", exercicios: variaveis },
@@ -67,6 +68,16 @@ export function esperado(teste) {
   // "(a, b)" confere várias variáveis de uma vez
   if (teste.ver.startsWith("(")) return `(${teste.espera.map(py).join(", ")})`;
   return py(teste.espera);
+}
+
+/** O resultado do exemplo, do jeito que a pessoa vai encontrar no programa dela. */
+export function resultado(teste) {
+  if (teste.saida != null) return teste.saida;
+  if (!teste.ver.startsWith("(")) {
+    return `${teste.ver} ${teste.ver.includes("(") ? "→" : "="} ${py(teste.espera)}`;
+  }
+  const nomes = teste.ver.slice(1, -1).split(", ");
+  return nomes.map((nome, i) => `${nome} = ${py(teste.espera[i])}`).join("\n");
 }
 
 export const dadosEmTexto = (teste) =>

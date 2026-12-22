@@ -78,6 +78,51 @@ describe("valor fixo no lugar do input()", () => {
   });
 });
 
+describe("texto mostrado na tela", () => {
+  const passa = (id, codigo) => testar(exercicio(id), codigo).testes.every((t) => t.ok);
+  const idade = (sim, nao) =>
+    `idade = int(input())\nif idade >= 18: print("${sim}")\nelse: print("${nao}")`;
+
+  it.each([
+    ["ola", 'print("ola python")'],
+    ["ola", 'print(" OLÁ,  Pyton")'],
+    ["variaveis-facil-11", 'print("bom dia!")\nprint("BOA NOITE")'],
+    ["variaveis-facil-01", 'cidade = "recife"\nuf = "pe"'],
+    ["maioridade", idade("maior de idade.", "MENOR DE IDADE")],
+    [
+      "condicoes-facil-04",
+      'nota = float(input())\nsituacao = "Aprovado" if nota >= 6 else "Reprovado"',
+    ],
+    ["funcoes-facil-07", 'def dizer_oi(nome):\n    return "oi " + nome'],
+  ])("não recusa pela escrita: %s com %j", (id, codigo) => expect(passa(id, codigo)).toBe(true));
+
+  it.each([
+    ["ola", 'print("Tchau, Python!")'],
+    ["ola", 'print("Olá, Python!")\nprint("Olá, Python!")'],
+    ["variaveis-facil-11", 'print("Boa noite")\nprint("Bom dia")'],
+    ["variaveis-facil-11", 'print("Bom dia Boa noite")'],
+    ["variaveis-medio-07", 'valor = float(input())\nprint(f"R$ {valor}")'],
+    ["maioridade", idade("Menor de idade", "Maior de idade")],
+    ["repeticoes-medio-07", 'n = int(input())\nfor i in range(n): print("*" * n)'],
+    ["ola", 'Print("Olá, Python!")'],
+    ["criar", 'Nome = "Ana"\nidade = 25'],
+    ["funcoes-facil-13", 'def gritar(texto):\n    return texto + "!"'],
+  ])("recusa quando faz outra coisa: %s com %j", (id, codigo) =>
+    expect(passa(id, codigo)).toBe(false),
+  );
+
+  it("não confunde as respostas diferentes de um mesmo exercício", () => {
+    const mesmo = py.globals.get("mesmo_texto");
+    for (const ex of TODOS) {
+      const textos = ex.testes.map((t) => t.saida ?? (t.livre && t.espera));
+      const unicos = [...new Set(textos.filter((t) => typeof t === "string"))];
+      for (const a of unicos) {
+        for (const b of unicos) expect([ex.id, a, b, mesmo(a, b)]).toEqual([ex.id, a, b, a === b]);
+      }
+    }
+  });
+});
+
 describe("input()", () => {
   it("espera cada valor no terminal, como no VS Code", () => {
     const codigo = 'a = int(input("A: "))\nb = int(input("B: "))\nprint(a + b)';
@@ -175,7 +220,7 @@ describe("terminal", () => {
 
 describe("explicação dos erros", () => {
   it.each([
-    ["ola", 'print("olá, python!")', /maiúsculas e minúsculas/],
+    ["variaveis-medio-05", 'texto = input()\ngrito = texto + "!"', /maiúsculas e minúsculas/],
     ["ola", 'print("Olá', /aspas e não foi fechado/],
     ["criar", 'nome-uf = "PE"', /não pode ter hífen/],
     ["criar", 'nome = "Ana"\nidade = "25"', /Tire as aspas/],
