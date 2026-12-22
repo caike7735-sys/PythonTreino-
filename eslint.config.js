@@ -20,11 +20,11 @@ export default defineConfig([
     },
   },
   {
-    files: ["src/python/trabalhador.js"],
+    files: ["src/python/trabalhador.js", "src/python/ajudante.js"],
     languageOptions: { globals: globals.worker },
   },
   {
-    files: ["testes/**", "*.config.js"],
+    files: ["testes/**", "ferramentas/**", "*.config.js"],
     languageOptions: { globals: globals.node },
   },
   // Deixa a formatação só com o Prettier.

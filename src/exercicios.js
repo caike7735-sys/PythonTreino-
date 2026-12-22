@@ -5,8 +5,10 @@ import repeticoes from "./dados/repeticoes.json";
 import variaveis from "./dados/variaveis.json";
 
 // Cada teste de um exercício tem um destes formatos:
-//   { dados, ver, espera } -> roda o código com "dados" já criados e avalia a expressão "ver"
+//   { dados, ver, espera } -> roda o código com "dados" e avalia a expressão "ver"
 //   { dados, saida }       -> compara o texto impresso com print()
+// Nada vem pronto: a pessoa cria as variáveis de "dados", com input() ou com um valor qualquer.
+// O corretor responde ao input() e troca os valores escritos pelos de cada teste.
 export const TEMAS = [
   { id: "variaveis", nome: "Variáveis", exercicios: variaveis },
   { id: "logica", nome: "Lógica", exercicios: logica },
@@ -25,14 +27,22 @@ export const TODOS = TEMAS.flatMap((tema) =>
   tema.exercicios.map((ex) => ({ ...ex, tema: tema.id })),
 );
 
-export const prontas = (ex) => Object.keys(ex.testes[0].dados ?? {});
+/** Como criar uma variável do exercício: números e textos com input(), o resto direto no código. */
+function criar(ex, nome) {
+  const valor = ex.testes[0].dados[nome];
+  if (typeof valor === "string") return `${nome} = input()`;
+  if (typeof valor !== "number") return `${nome} = ${py(valor)}`;
+  const inteiro = ex.testes.every((t) => Number.isInteger(t.dados[nome]));
+  return `${nome} = ${inteiro ? "int" : "float"}(input())`;
+}
+
+export function solucaoCompleta(ex) {
+  const inicio = Object.keys(ex.testes[0].dados ?? {}).map((nome) => criar(ex, nome));
+  return inicio.length ? `${inicio.join("\n")}\n\n${ex.solucao}` : ex.solucao;
+}
 
 /** Aviso que aparece no editor vazio e some quando a pessoa começa a digitar. */
 export function lembrete(ex) {
-  const nomes = prontas(ex);
-  if (nomes.length === 1) return `${nomes[0]} já existe, é só usar`;
-  if (nomes.length)
-    return `${nomes.slice(0, -1).join(", ")} e ${nomes.at(-1)} já existem, é só usar`;
   const funcao = ex.testes[0].ver?.match(/^(\w+)\(/)?.[1];
   return funcao ? `Crie a função ${funcao}` : "Escreva seu código aqui";
 }

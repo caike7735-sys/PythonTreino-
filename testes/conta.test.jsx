@@ -7,6 +7,8 @@ vi.mock("../src/python/cliente.js", () => ({
   criarPython: () => ({ pedir: vi.fn(), encerrar() {} }),
 }));
 
+vi.mock("../src/python/linguagem.js", () => ({ ajudar: async () => null }));
+
 const USUARIO = { id: 7, nome: "Ana", email: "ana@exemplo.com" };
 const PENDENTES = "treino-python:7";
 const local = (chave) => JSON.parse(localStorage.getItem(chave));
@@ -21,6 +23,8 @@ const escrever = (codigo) => preencher("Código Python", codigo);
 let conta, falha, pedidos;
 beforeEach(() => {
   localStorage.clear();
+  // O jsdom não tem tela: vale como celular, que usa o editor leve no lugar do Monaco.
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
   history.replaceState(null, "", "/");
   Element.prototype.scrollIntoView = () => {};
   conta = { atual: null, feitos: {}, dicas: {}, codigo: {} };

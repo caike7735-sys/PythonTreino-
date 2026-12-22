@@ -1,0 +1,17 @@
+# Vale para todo o Python do projeto: a API (backend) e o que roda no navegador (src/python).
+line-length = 100
+src = ["backend"]
+
+[lint]
+# E/F: erros comuns. I: ordem dos imports. B: armadilhas do Python.
+# UP: sintaxe atual. C90: complexidade ciclomática.
+select = ["E", "F", "I", "B", "UP", "C90"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.per-file-ignores]
+# Os textos para o aluno passam de 100 colunas e as explicações de erro são listas de "if".
+"src/python/corretor.py" = ["E501", "C901"]
+# Roda logo depois do corretor.py, no mesmo espaço: usa ast, json, ARQUIVO e explicar_sintaxe.
+"src/python/linguagem.py" = ["E501", "C901", "F821"]

@@ -3,9 +3,7 @@
     "id": "par",
     "nivel": "facil",
     "titulo": "É par?",
-    "enunciado": [
-      "A variável `numero` já existe. Crie `par`, que vale `True` se o número for par e `False` se for ímpar."
-    ],
+    "enunciado": ["Crie `par`, que vale `True` se `numero` for par e `False` se for ímpar."],
     "testes": [
       { "dados": { "numero": 4 }, "ver": "par", "espera": true },
       { "dados": { "numero": 7 }, "ver": "par", "espera": false },
@@ -23,7 +21,7 @@
     "nivel": "facil",
     "titulo": "Nota válida",
     "enunciado": [
-      "A variável `nota` já existe. Crie `valida`, que vale `True` quando a nota está entre 0 e 10, incluindo o 0 e o 10. Nos outros casos, vale `False`."
+      "Crie `valida`, que vale `True` quando a `nota` está entre 0 e 10, incluindo o 0 e o 10. Nos outros casos, vale `False`."
     ],
     "testes": [
       { "dados": { "nota": 7.5 }, "ver": "valida", "espera": true },
@@ -45,7 +43,7 @@
     "titulo": "Entrada liberada",
     "enunciado": [
       "Para entrar no show é preciso ter 18 anos ou mais **e** ter ingresso.",
-      "As variáveis `idade` e `tem_ingresso` (`True` ou `False`) já existem. Crie `pode_entrar` com `True` ou `False`."
+      "Conforme `idade` e `tem_ingresso` (`True` ou `False`), crie `pode_entrar` com `True` ou `False`."
     ],
     "testes": [
       { "dados": { "idade": 20, "tem_ingresso": true }, "ver": "pode_entrar", "espera": true },
@@ -84,8 +82,8 @@
       "Crie `iguais`, que vale `True` se `a` e `b` tiverem o mesmo valor e `False` se não tiverem."
     ],
     "testes": [
-      { "dados": { "a": 3, "b": 3 }, "ver": "iguais", "espera": true },
-      { "dados": { "a": 3, "b": 4 }, "ver": "iguais", "espera": false },
+      { "dados": { "a": "lua", "b": "lua" }, "ver": "iguais", "espera": true },
+      { "dados": { "a": "lua", "b": "mar" }, "ver": "iguais", "espera": false },
       { "dados": { "a": "sol", "b": "sol" }, "ver": "iguais", "espera": true }
     ],
     "dicas": [
@@ -414,7 +412,7 @@
     "titulo": "Dia de descanso",
     "enunciado": [
       "Você descansa se for fim de semana **ou** feriado, desde que **não** esteja de plantão.",
-      "As variáveis `fim_de_semana`, `feriado` e `plantao` já existem, com `True` ou `False`. Crie `descansa` com `True` ou `False`."
+      "As variáveis `fim_de_semana`, `feriado` e `plantao` valem `True` ou `False`. Crie `descansa` com `True` ou `False`."
     ],
     "testes": [
       {

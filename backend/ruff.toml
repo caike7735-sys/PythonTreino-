@@ -1,9 +1,0 @@
-line-length = 100
-
-[lint]
-# E/F: erros comuns. I: ordem dos imports. B: armadilhas do Python.
-# UP: sintaxe atual. C90: complexidade ciclomática.
-select = ["E", "F", "I", "B", "UP", "C90"]
-
-[lint.mccabe]
-max-complexity = 10

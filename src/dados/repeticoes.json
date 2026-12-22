@@ -3,7 +3,7 @@
     "id": "contar",
     "nivel": "facil",
     "titulo": "Contando até n",
-    "enunciado": ["A variável `n` já existe. Mostre os números de 1 até `n`, um por linha."],
+    "enunciado": ["Mostre os números de 1 até `n`, um por linha."],
     "testes": [
       { "dados": { "n": 5 }, "saida": "1\n2\n3\n4\n5" },
       { "dados": { "n": 1 }, "saida": "1" },
@@ -20,7 +20,7 @@
     "id": "soma",
     "nivel": "facil",
     "titulo": "Soma acumulada",
-    "enunciado": ["A variável `n` já existe. Guarde em `soma` o total de 1 + 2 + 3 + ... até `n`."],
+    "enunciado": ["Guarde em `soma` o total de 1 + 2 + 3 + ... até `n`."],
     "testes": [
       { "dados": { "n": 4 }, "ver": "soma", "espera": 10 },
       { "dados": { "n": 1 }, "ver": "soma", "espera": 1 },
@@ -349,7 +349,7 @@
     "nivel": "medio",
     "titulo": "Tabuada",
     "enunciado": [
-      "A variável `numero` já existe. Mostre a tabuada dela de 1 a 10, uma conta por linha, no formato `3 x 1 = 3`."
+      "Mostre a tabuada de `numero`, de 1 a 10, uma conta por linha, no formato `3 x 1 = 3`."
     ],
     "testes": [
       {
@@ -373,7 +373,7 @@
     "nivel": "medio",
     "titulo": "Contando vogais",
     "enunciado": [
-      "A variável `palavra` já existe, com letras sem acento. Guarde em `vogais` a quantidade de vogais, maiúsculas ou minúsculas."
+      "A `palavra` só tem letras sem acento. Guarde em `vogais` a quantidade de vogais dela, maiúsculas ou minúsculas."
     ],
     "testes": [
       { "dados": { "palavra": "banana" }, "ver": "vogais", "espera": 3 },
@@ -393,7 +393,7 @@
     "nivel": "medio",
     "titulo": "Contagem regressiva",
     "enunciado": [
-      "A variável `n` já existe. Conte de `n` até 1, um número por linha, e termine com `Fogo!`. Tente usar `while`."
+      "Conte de `n` até 1, um número por linha, e termine com `Fogo!`. Tente usar `while`."
     ],
     "testes": [
       { "dados": { "n": 3 }, "saida": "3\n2\n1\nFogo!" },

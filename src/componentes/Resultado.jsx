@@ -16,8 +16,8 @@ function Erro({ erro }) {
       tipo="errado"
       titulo={erro.linha ? `Erro na linha ${erro.linha}` : "O código parou com erro"}
     >
+      {erro.terminal && <pre className="terminal">{erro.terminal}</pre>}
       <p>{erro.explicacao}</p>
-      {erro.original && <p className="original">{erro.original}</p>}
     </Aviso>
   );
 }
@@ -68,24 +68,7 @@ function Conteudo({ ex, resposta: r, novaDica, proximo, aoSeguir }) {
       </Aviso>
     );
   }
-  if (!r.testes) {
-    // "Só executar", ou erro de sintaxe
-    return (
-      <>
-        {(r.saida || !r.erro) && (
-          <Aviso titulo="Saída">
-            {ex.testes[0].dados && <p>{situacao(ex.testes[0])}:</p>}
-            {r.saida ? (
-              <pre>{r.saida}</pre>
-            ) : (
-              <p>O código rodou sem mostrar nada. Use print() para ver um valor.</p>
-            )}
-          </Aviso>
-        )}
-        {r.erro && <Erro erro={r.erro} />}
-      </>
-    );
-  }
+  if (!r.testes) return <Erro erro={r.erro} />; // erro de sintaxe
 
   const total = r.testes.length;
   const certos = r.testes.filter((t) => t.ok).length;
@@ -95,8 +78,8 @@ function Conteudo({ ex, resposta: r, novaDica, proximo, aoSeguir }) {
         <p>{total === 1 ? "O teste passou." : `Os ${total} testes passaram.`}</p>
         {r.ignorados && (
           <p>
-            Não precisa dar valor para {r.ignorados}: já vem pronto e muda a cada teste. O corretor
-            ignorou o valor fixo.
+            Você deu valor fixo para {r.ignorados}. Para o programa servir para qualquer valor,
+            tente usar input().
           </p>
         )}
         {proximo ? (
@@ -142,7 +125,7 @@ export default function Resultado({ resultado, ...resto }) {
   return (
     <>
       <style href="resultado" precedence="componentes">{`
-        .aviso { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 10px; background: var(--painel); }
+        .aviso { margin-top: 12px; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 10px; background: var(--painel); }
         .aviso strong { display: block; margin-bottom: 2px; font-size: 1.1rem; }
         .aviso.errado { border-color: var(--erro); }
         .aviso.errado strong { color: var(--erro); }
@@ -152,7 +135,7 @@ export default function Resultado({ resultado, ...resto }) {
         .aviso .botao:focus-visible { outline-color: var(--fundo); }
         .aviso pre, .comparar pre { font: .9rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
         .aviso pre { margin-top: 8px; max-height: 260px; overflow-y: auto; }
-        .aviso .original { margin-top: 6px; color: var(--suave); font: .84rem/1.5 var(--mono); overflow-wrap: anywhere; }
+        .aviso .terminal { margin-bottom: 10px; padding: 12px 14px; border-radius: 6px; background: var(--fundo); white-space: pre; overflow-wrap: normal; overflow-x: auto; }
         .testes { margin-top: 10px; }
         .testes li { padding: 12px 0; border-bottom: 1px solid var(--linha); overflow-wrap: anywhere; }
         .testes .marca { font-weight: 600; }

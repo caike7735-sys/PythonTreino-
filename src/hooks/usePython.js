@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { criarPython } from "../python/cliente.js";
 
 export function usePython() {
@@ -11,6 +11,15 @@ export function usePython() {
     return () => esta.encerrar();
   }, []);
 
-  const pedir = useCallback((pedido) => python.current.pedir(pedido), []);
-  return { estado, pedir };
+  return useMemo(
+    () => ({
+      estado,
+      pedir: (pedido) => python.current.pedir(pedido),
+      executar: (codigo, avisos) => python.current.executar(codigo, avisos),
+      responder: (linha) => python.current.responder(linha),
+      interromper: (forcar) => python.current?.interromper(forcar),
+      sair: () => python.current?.sair(),
+    }),
+    [estado],
+  );
 }

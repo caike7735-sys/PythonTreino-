@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NIVEIS, TEMAS, dadosEmTexto, esperado, prontas } from "../exercicios.js";
+import { NIVEIS, TEMAS, dadosEmTexto, esperado, solucaoCompleta } from "../exercicios.js";
 import { Nivel, Rico } from "./Base.jsx";
 
 export default function Enunciado({ ex, dicasVistas, aoPedirDica }) {
@@ -17,7 +17,6 @@ export default function Enunciado({ ex, dicasVistas, aoPedirDica }) {
         .enunciado dl { display: grid; gap: 14px; margin: 18px 0 0; }
         .enunciado dt { color: var(--suave); font-size: .9rem; }
         .enunciado dd { margin: 4px 0 0; }
-        .enunciado dd.nomes { display: flex; flex-wrap: wrap; gap: 6px; }
         .enunciado pre { padding: 12px 14px; border-radius: 6px; background: var(--painel); font: .88rem/1.5 var(--mono); overflow-x: auto; }
         .dicas { margin-top: 20px; }
         .dicas li { margin-bottom: 10px; padding: 10px 14px; border: 1px solid var(--limao); border-radius: 6px; }
@@ -38,16 +37,6 @@ export default function Enunciado({ ex, dicasVistas, aoPedirDica }) {
       </div>
 
       <dl>
-        {teste.dados && (
-          <div>
-            <dt>Já existe no seu código</dt>
-            <dd className="nomes">
-              {prontas(ex).map((nome) => (
-                <code key={nome}>{nome}</code>
-              ))}
-            </dd>
-          </div>
-        )}
         {temExemplo && (
           <div>
             <dt>Exemplo{teste.dados && `: com ${dadosEmTexto(teste)}`}</dt>
@@ -70,7 +59,7 @@ export default function Enunciado({ ex, dicasVistas, aoPedirDica }) {
           ))}
         </ol>
         {solucao ? (
-          <pre aria-label="Solução">{ex.solucao}</pre>
+          <pre aria-label="Solução">{solucaoCompleta(ex)}</pre>
         ) : (
           <button
             type="button"

@@ -4,7 +4,7 @@
     "nivel": "facil",
     "titulo": "Maior de idade",
     "enunciado": [
-      "A variável `idade` já existe. Mostre `Maior de idade` se ela for 18 ou mais. Caso contrário, mostre `Menor de idade`."
+      "A variável `idade` guarda a idade de uma pessoa. Mostre `Maior de idade` se ela for 18 ou mais. Caso contrário, mostre `Menor de idade`."
     ],
     "testes": [
       { "dados": { "idade": 20 }, "saida": "Maior de idade" },
@@ -22,9 +22,7 @@
     "id": "sinal",
     "nivel": "facil",
     "titulo": "Positivo, negativo ou zero",
-    "enunciado": [
-      "A variável `numero` já existe. Mostre `positivo`, `negativo` ou `zero`, conforme o valor dela."
-    ],
+    "enunciado": ["Mostre `positivo`, `negativo` ou `zero`, conforme o valor de `numero`."],
     "testes": [
       { "dados": { "numero": 8 }, "saida": "positivo" },
       { "dados": { "numero": -3 }, "saida": "negativo" },
@@ -369,7 +367,7 @@
     "nivel": "medio",
     "titulo": "O maior de três",
     "enunciado": [
-      "As variáveis `a`, `b` e `c` já existem. Guarde em `maior` o maior dos três valores. Tente usar `if`, sem a função `max()`."
+      "Guarde em `maior` o maior dos três números `a`, `b` e `c`. Tente usar `if`, sem a função `max()`."
     ],
     "testes": [
       { "dados": { "a": 9, "b": 4, "c": 2 }, "ver": "maior", "espera": 9 },
@@ -390,7 +388,7 @@
     "nivel": "medio",
     "titulo": "Nota em conceito",
     "enunciado": [
-      "A variável `nota` já existe. Crie `conceito` com uma letra: `A` para 9 ou mais, `B` para 7 ou mais, `C` para 5 ou mais e `D` para o restante."
+      "Conforme a `nota`, crie `conceito` com uma letra: `A` para 9 ou mais, `B` para 7 ou mais, `C` para 5 ou mais e `D` para o restante."
     ],
     "testes": [
       { "dados": { "nota": 9.5 }, "ver": "conceito", "espera": "A" },
@@ -796,7 +794,7 @@
     "titulo": "Ano bissexto",
     "enunciado": [
       "Um ano é bissexto se for divisível por 4, exceto os divisíveis por 100. Mas os divisíveis por 400 são bissextos.",
-      "A variável `ano` já existe. Crie `bissexto` com `True` ou `False`."
+      "Crie `bissexto` com `True` ou `False`, conforme o `ano`."
     ],
     "testes": [
       { "dados": { "ano": 2024 }, "ver": "bissexto", "espera": true },

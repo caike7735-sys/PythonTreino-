@@ -20,10 +20,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Baixar o código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Instalar o Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -37,7 +37,8 @@ jobs:
       - name: Procurar problemas no código (ESLint)
         run: npm run lint
 
-      # Roda as soluções de todos os exercícios em Python e testa a interface.
+      # Roda as soluções de todos os exercícios em Python, resolve alguns como um aluno e
+      # testa o terminal, a ajuda do editor e a interface (inclusive a do celular).
       - name: Executar os testes e medir a cobertura
         run: npm run test:cobertura
 
@@ -54,10 +55,10 @@ jobs:
       JWT_SECRET: somente-para-os-testes-do-ci-0123456789
     steps:
       - name: Baixar o código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Instalar o Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.14"
           cache: pip
@@ -66,10 +67,13 @@ jobs:
       - name: Instalar as dependências
         run: pip install -r requirements-dev.txt
 
+      # Na raiz, para conferir também o Python que roda no navegador (src/python).
       - name: Conferir a formatação (Ruff)
+        working-directory: .
         run: ruff format --check .
 
       - name: Procurar problemas e complexidade alta (Ruff)
+        working-directory: .
         run: ruff check .
 
       - name: Executar os testes e medir a cobertura

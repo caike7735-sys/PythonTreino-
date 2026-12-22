@@ -32,9 +32,7 @@
     "id": "area",
     "nivel": "facil",
     "titulo": "Área do retângulo",
-    "enunciado": [
-      "As variáveis `base` e `altura` já existem. Calcule a área do retângulo e guarde em `area`."
-    ],
+    "enunciado": ["Um retângulo tem `base` e `altura`. Calcule a área e guarde em `area`."],
     "testes": [
       { "dados": { "base": 5, "altura": 3 }, "ver": "area", "espera": 15 },
       { "dados": { "base": 10, "altura": 2.5 }, "ver": "area", "espera": 25 },
@@ -364,10 +362,10 @@
     "nivel": "medio",
     "titulo": "Troca de valores",
     "enunciado": [
-      "As variáveis `a` e `b` já existem. Troque os valores entre elas: `a` deve ficar com o valor de `b`, e `b` com o valor de `a`."
+      "As variáveis `a` e `b` guardam dois textos. Troque os valores entre elas: `a` deve ficar com o valor de `b`, e `b` com o valor de `a`."
     ],
     "testes": [
-      { "dados": { "a": 1, "b": 2 }, "ver": "(a, b)", "espera": [2, 1] },
+      { "dados": { "a": "sol", "b": "lua" }, "ver": "(a, b)", "espera": ["lua", "sol"] },
       { "dados": { "a": "café", "b": "leite" }, "ver": "(a, b)", "espera": ["leite", "café"] }
     ],
     "dicas": [
@@ -382,7 +380,7 @@
     "nivel": "medio",
     "titulo": "Montando uma frase",
     "enunciado": [
-      "As variáveis `nome` e `idade` já existem. Mostre uma frase no formato `Ana tem 25 anos`, usando os valores delas."
+      "Mostre uma frase no formato `Ana tem 25 anos`, usando as variáveis `nome` e `idade`."
     ],
     "testes": [
       { "dados": { "nome": "Ana", "idade": 25 }, "saida": "Ana tem 25 anos" },
@@ -834,7 +832,11 @@
       "Faça um rodízio: `a` recebe o valor de `b`, `b` recebe o de `c` e `c` recebe o valor original de `a`."
     ],
     "testes": [
-      { "dados": { "a": 1, "b": 2, "c": 3 }, "ver": "(a, b, c)", "espera": [2, 3, 1] },
+      {
+        "dados": { "a": "um", "b": "dois", "c": "três" },
+        "ver": "(a, b, c)",
+        "espera": ["dois", "três", "um"]
+      },
       { "dados": { "a": "x", "b": "y", "c": "z" }, "ver": "(a, b, c)", "espera": ["y", "z", "x"] }
     ],
     "dicas": [
@@ -1097,7 +1099,7 @@
     "nivel": "dificil",
     "titulo": "Ficha em dicionário",
     "enunciado": [
-      "Crie o dicionário `pessoa` com as chaves `nome`, `idade` e `adulto`. As duas primeiras usam as variáveis prontas. A última vale `True` se a idade for 18 ou mais e `False` se não for."
+      "Crie o dicionário `pessoa` com as chaves `nome`, `idade` e `adulto`. As duas primeiras usam as variáveis `nome` e `idade`. A última vale `True` se a idade for 18 ou mais e `False` se não for."
     ],
     "testes": [
       {
