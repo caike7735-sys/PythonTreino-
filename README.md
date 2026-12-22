@@ -21,14 +21,14 @@ Plataforma web para praticar Python com **325 exercícios corrigidos na hora**, 
 
 ## Tecnologias
 
-| Parte          | Tecnologias                                                            |
-| -------------- | ---------------------------------------------------------------------- |
-| Site           | React 19, Vite, Pyodide, Web Workers                                   |
-| API            | Python 3.14, FastAPI, Pydantic                                         |
-| Banco de dados | SQL com Turso (libSQL) em produção e SQLite no ambiente local          |
-| Segurança      | JWT, Argon2                                                            |
-| Qualidade      | Vitest, Testing Library, pytest, ESLint, Prettier                      |
-| Publicação     | GitHub Actions (testes a cada push) e Vercel (deploy do site e da API) |
+| Parte          | Tecnologias                                                   |
+| -------------- | ------------------------------------------------------------- |
+| Site           | React 19, Vite, Pyodide, Web Workers                          |
+| API            | Python 3.14, FastAPI, Pydantic                                |
+| Banco de dados | SQL com Turso (libSQL) em produção e SQLite no ambiente local |
+| Segurança      | JWT, Argon2                                                   |
+| Qualidade      | Vitest, Testing Library, pytest, ESLint, Prettier, Ruff       |
+| Publicação     | GitHub Actions (CI) e Vercel (deploy do site e da API)        |
 
 ## Como funciona
 
@@ -51,6 +51,13 @@ Algumas decisões do projeto:
 ## Testes
 
 Os testes automáticos cobrem a interface, a API e os próprios exercícios: a solução de cada um dos 325 é executada em Python para garantir que passa na correção. Os testes da API rodam em SQLite e em uma simulação do Turso.
+
+A cada push, o GitHub Actions reprova a versão se encontrar:
+
+- um teste falhando;
+- cobertura abaixo do mínimo: 75% das linhas no site e 85% na API;
+- um problema apontado pelo ESLint ou pelo Ruff, incluindo funções da API com complexidade ciclomática acima de 10;
+- código fora do padrão de formatação.
 
 ## Rodar no seu computador
 
@@ -84,8 +91,8 @@ npm run dev
 **Testes:**
 
 ```bash
-npm test                        # site e exercícios, na pasta principal
-python -m pytest                # API, na pasta backend
+npm run test:cobertura          # site e exercícios, na pasta principal
+python -m pytest --cov=app      # API, na pasta backend
 ```
 
 ## Estrutura

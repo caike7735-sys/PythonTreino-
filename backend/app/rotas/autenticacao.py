@@ -75,9 +75,7 @@ def esqueci_senha(dados: PedidoSenha, request: Request, banco: BancoApp) -> None
     if not contas:
         return
     conta = contas[0]
-    token = criar_token_senha(
-        conta["id"], conta["senha_hash"], config.jwt_secret, MINUTOS_DO_LINK
-    )
+    token = criar_token_senha(conta["id"], conta["senha_hash"], config.jwt_secret, MINUTOS_DO_LINK)
     # Depois do "#", o token não é enviado a servidores nem aparece nos registros de acesso.
     link = f"{config.origens[0]}/#redefinir={token}"
     try:

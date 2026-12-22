@@ -6,3 +6,4 @@ __pycache__
 tests
 run.py
 requirements-dev.txt
+ruff.toml

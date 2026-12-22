@@ -16,7 +16,9 @@ def _valor(v):
 def _celula(v):
     if v is None:
         return {"type": "null"}
-    return {"type": "integer", "value": str(v)} if isinstance(v, int) else {"type": "text", "value": v}
+    return (
+        {"type": "integer", "value": str(v)} if isinstance(v, int) else {"type": "text", "value": v}
+    )
 
 
 def _rodar(conn, stmt):

@@ -12,6 +12,8 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Os nomes "site" e "api" são usados na Vercel (Deployment Checks) para só publicar
+# quando os dois passam. Se mudar um nome aqui, mude lá também.
 jobs:
   site:
     runs-on: ubuntu-latest
@@ -36,8 +38,8 @@ jobs:
         run: npm run lint
 
       # Roda as soluções de todos os exercícios em Python e testa a interface.
-      - name: Executar os testes
-        run: npm test
+      - name: Executar os testes e medir a cobertura
+        run: npm run test:cobertura
 
       - name: Gerar a versão final
         run: npm run build
@@ -64,5 +66,11 @@ jobs:
       - name: Instalar as dependências
         run: pip install -r requirements-dev.txt
 
-      - name: Executar os testes
-        run: python -m pytest -q
+      - name: Conferir a formatação (Ruff)
+        run: ruff format --check .
+
+      - name: Procurar problemas e complexidade alta (Ruff)
+        run: ruff check .
+
+      - name: Executar os testes e medir a cobertura
+        run: python -m pytest -q --cov=app --cov-branch --cov-report=term-missing --cov-fail-under=85

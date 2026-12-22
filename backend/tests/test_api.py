@@ -55,7 +55,10 @@ def test_progresso_completo(cliente, cadastrar):
         r = cliente.patch(f"/progresso/{exercicio}", json=campos, headers=cabecalho)
         assert r.status_code == 204, r.text
 
-    assert cliente.put("/progresso/atual", json={"exercicio_id": "ola"}, headers=cabecalho).status_code == 204
+    assert (
+        cliente.put("/progresso/atual", json={"exercicio_id": "ola"}, headers=cabecalho).status_code
+        == 204
+    )
     mudar("ola", codigo='print("oi")')
     mudar("ola", dicas_vistas=2)
     mudar("ola", dicas_vistas=1)  # dicas vistas nunca diminuem

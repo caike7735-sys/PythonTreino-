@@ -49,5 +49,7 @@ def test_na_vercel_o_turso_e_obrigatorio(monkeypatch):
 
 
 def test_origens_aceitam_barra_no_fim():
-    config = Config(_env_file=None, jwt_secret="x" * 32, cors_origins="https://a.app/, https://b.app")
+    config = Config(
+        _env_file=None, jwt_secret="x" * 32, cors_origins="https://a.app/, https://b.app"
+    )
     assert config.origens == ["https://a.app", "https://b.app"]

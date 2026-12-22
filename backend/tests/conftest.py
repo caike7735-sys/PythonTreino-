@@ -14,9 +14,7 @@ def banco(request, tmp_path):
     arquivo = tmp_path / "teste.db"
     if request.param == "sqlite":
         return BancoLocal(arquivo)
-    return BancoTurso(
-        "libsql://banco.turso.io", turso_falso.TOKEN, turso_falso.transporte(arquivo)
-    )
+    return BancoTurso("libsql://banco.turso.io", turso_falso.TOKEN, turso_falso.transporte(arquivo))
 
 
 @pytest.fixture

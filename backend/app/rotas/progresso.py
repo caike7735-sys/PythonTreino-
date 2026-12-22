@@ -22,9 +22,9 @@ def ler(usuario: Logado, banco: BancoApp) -> Progresso:
     )
     return Progresso(
         atual=usuario["exercicio_atual"],
-        feitos={l["exercicio_id"]: True for l in linhas if l["resolvido"]},
-        dicas={l["exercicio_id"]: l["dicas_vistas"] for l in linhas if l["dicas_vistas"]},
-        codigo={l["exercicio_id"]: l["codigo"] for l in linhas if l["codigo"] is not None},
+        feitos={x["exercicio_id"]: True for x in linhas if x["resolvido"]},
+        dicas={x["exercicio_id"]: x["dicas_vistas"] for x in linhas if x["dicas_vistas"]},
+        codigo={x["exercicio_id"]: x["codigo"] for x in linhas if x["codigo"] is not None},
     )
 
 

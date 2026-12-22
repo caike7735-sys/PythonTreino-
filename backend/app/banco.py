@@ -18,6 +18,7 @@ from .config import PASTA, Config
 PASTA_SQL = PASTA / "sql"
 
 Valores = Mapping[str, Any]
+SEM_VALORES: Valores = {}
 Comando = tuple[str, Valores]
 
 
@@ -26,7 +27,7 @@ class ErroBanco(Exception):
 
 
 class Banco(Protocol):
-    def executar(self, sql: str, valores: Valores = {}) -> list[dict]:
+    def executar(self, sql: str, valores: Valores = SEM_VALORES) -> list[dict]:
         """Roda um comando e devolve as linhas do resultado."""
 
     def transacao(self, comandos: Sequence[Comando]) -> None:
@@ -45,7 +46,7 @@ class BancoLocal:
         conn.execute("PRAGMA foreign_keys = ON")
         return conn
 
-    def executar(self, sql: str, valores: Valores = {}) -> list[dict]:
+    def executar(self, sql: str, valores: Valores = SEM_VALORES) -> list[dict]:
         try:
             with closing(self._abrir()) as conn:
                 return [dict(linha) for linha in conn.execute(sql, valores)]
@@ -91,7 +92,7 @@ class BancoTurso:
             raise ErroBanco(resultado["error"]["message"])
         return resultado["response"]["result"]
 
-    def executar(self, sql: str, valores: Valores = {}) -> list[dict]:
+    def executar(self, sql: str, valores: Valores = SEM_VALORES) -> list[dict]:
         resultado = self._pedir({"type": "execute", "stmt": _comando(sql, valores)})
         colunas = [coluna["name"] for coluna in resultado["cols"]]
         return [
@@ -116,7 +117,7 @@ class BancoTurso:
         self._http.close()
 
 
-def _comando(sql: str, valores: Valores = {}) -> dict:
+def _comando(sql: str, valores: Valores = SEM_VALORES) -> dict:
     nomeados = [{"name": nome, "value": _para_turso(valor)} for nome, valor in valores.items()]
     return {"sql": sql, "named_args": nomeados}
 

@@ -87,7 +87,8 @@ def usuario_atual(
         "SELECT id, nome, email, exercicio_atual, sessao_versao FROM usuarios WHERE id = :id",
         {"id": usuario_id},
     )
-    # Conta apagada ou senha redefinida depois de o token ser emitido. Tokens antigos não têm versão.
+    # Conta apagada ou senha redefinida depois de o token ser emitido.
+    # Tokens antigos não têm versão.
     if not linhas or linhas[0]["sessao_versao"] != dados.get("versao", 0):
         raise negado
     return linhas[0]
