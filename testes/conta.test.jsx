@@ -32,7 +32,8 @@ beforeEach(() => {
     pedidos.push({ rota: `${method} ${caminho}`, corpo, token: headers.Authorization });
     if (falha === "rede") throw new TypeError("sem rede");
     if (falha) return Response.json({ detail: "E-mail ou senha incorretos." }, { status: falha });
-    if (caminho === "/auth/esqueci-senha") return new Response(null, { status: 204 });
+    if (["/auth/esqueci-senha", "/auth/conferir-link"].includes(caminho))
+      return new Response(null, { status: 204 });
     if (caminho.startsWith("/auth/")) return Response.json({ token: "t", usuario: USUARIO });
     if (method === "GET") return Response.json(conta);
     if (method === "PUT") conta.atual = corpo.exercicio_id;
@@ -162,14 +163,21 @@ it("o link do e-mail abre a nova senha, mesmo com outra sessão aberta, e entra 
   preencher("Nova senha", "senha-nova-1");
   clicar("Salvar e entrar");
   expect(await screen.findByText("Progresso salvo")).toBeTruthy();
-  expect(pedidos[0]).toMatchObject({
-    rota: "POST /auth/redefinir-senha",
-    corpo: { token: "abc.def", senha: "senha-nova-1" },
-  });
+  const troca = pedidos.find((p) => p.rota === "POST /auth/redefinir-senha");
+  expect(troca.corpo).toEqual({ token: "abc.def", senha: "senha-nova-1" });
   expect(location.hash).toBe("");
 });
 
-it("com o link vencido, mostra o erro e deixa pedir outro", async () => {
+it("avisa que o link venceu assim que a página abre", async () => {
+  history.replaceState(null, "", "/#redefinir=velho");
+  falha = 400;
+  render(<App />);
+  expect(await screen.findByRole("alert")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Enviar link" })).toBeTruthy();
+  expect(screen.queryByLabelText("Nova senha")).toBeNull();
+});
+
+it("se o link vencer antes de salvar, mostra o erro e deixa pedir outro", async () => {
   history.replaceState(null, "", "/#redefinir=velho");
   render(<App />);
   falha = 400;

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from ..banco import Banco, banco_do_app
 from ..correio import ErroCorreio, enviar_link_senha
-from ..esquemas import Cadastro, Login, NovaSenha, PedidoSenha, Sessao, Usuario
+from ..esquemas import Cadastro, LinkSenha, Login, NovaSenha, PedidoSenha, Sessao, Usuario
 from ..seguranca import (
     criar_token,
     criar_token_senha,
@@ -21,6 +21,7 @@ BancoApp = Annotated[Banco, Depends(banco_do_app)]
 registro = logging.getLogger("uvicorn.error")
 
 MINUTOS_DO_LINK = 30
+LINK_VENCIDO = "Este link venceu ou já foi usado. Peça outro."
 
 
 def _sessao(request: Request, usuario: dict) -> Sessao:
@@ -90,18 +91,27 @@ def esqueci_senha(dados: PedidoSenha, request: Request, banco: BancoApp) -> None
         ) from None
 
 
+def _conta_do_link(token: str, request: Request, banco: Banco) -> dict:
+    """Conta dona do link de nova senha, se ele ainda vale."""
+    contas = banco.executar(
+        "SELECT id, senha_hash FROM usuarios WHERE id = :id", {"id": dono_do_link(token)}
+    )
+    segredo = request.app.state.config.jwt_secret
+    if not contas or not link_confere(token, contas[0]["senha_hash"], segredo):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, LINK_VENCIDO)
+    return contas[0]
+
+
+@rotas.post("/conferir-link", status_code=status.HTTP_204_NO_CONTENT)
+def conferir_link(dados: LinkSenha, request: Request, banco: BancoApp) -> None:
+    """Diz se o link ainda vale, para o site avisar antes de a pessoa digitar a senha."""
+    _conta_do_link(dados.token, request, banco)
+
+
 @rotas.post("/redefinir-senha")
 def redefinir_senha(dados: NovaSenha, request: Request, banco: BancoApp) -> Sessao:
     """Troca a senha usando o link do e-mail e já entra na conta."""
-    vencido = HTTPException(
-        status.HTTP_400_BAD_REQUEST, "Este link venceu ou já foi usado. Peça outro."
-    )
-    contas = banco.executar(
-        "SELECT senha_hash FROM usuarios WHERE id = :id", {"id": dono_do_link(dados.token)}
-    )
-    segredo = request.app.state.config.jwt_secret
-    if not contas or not link_confere(dados.token, contas[0]["senha_hash"], segredo):
-        raise vencido
+    conta = _conta_do_link(dados.token, request, banco)
     # Comparar com o hash antigo impede que dois envios ao mesmo tempo usem o mesmo link.
     trocadas = banco.executar(
         "UPDATE usuarios SET senha_hash = :nova, sessao_versao = sessao_versao + 1,"
@@ -109,12 +119,12 @@ def redefinir_senha(dados: NovaSenha, request: Request, banco: BancoApp) -> Sess
         " RETURNING id, nome, email, sessao_versao",
         {
             "nova": gerar_hash(dados.senha),
-            "id": dono_do_link(dados.token),
-            "antiga": contas[0]["senha_hash"],
+            "id": conta["id"],
+            "antiga": conta["senha_hash"],
         },
     )
     if not trocadas:
-        raise vencido
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, LINK_VENCIDO)
     return _sessao(request, trocadas[0])
 
 

@@ -37,8 +37,11 @@ class PedidoSenha(BaseModel):
         return email.lower()
 
 
-class NovaSenha(BaseModel):
+class LinkSenha(BaseModel):
     token: Annotated[str, Field(max_length=1000)]
+
+
+class NovaSenha(LinkSenha):
     senha: Annotated[str, Field(min_length=8, max_length=128)]
 
 

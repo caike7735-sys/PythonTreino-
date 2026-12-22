@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { chamar } from "../api.js";
 import { TODOS } from "../exercicios.js";
 import { levarParaConta, progressoSemConta } from "../progresso.js";
@@ -21,6 +21,21 @@ export default function Conta({ aviso, tokenSenha, aoLargarLink, aoEntrar, aoSeg
 
   const { titulo, botao, rota } = MODOS[modo];
   const senhaNova = modo === "criar" || modo === "redefinir";
+
+  // Avisa logo ao abrir se o link do e-mail venceu ou já foi usado. Sem internet, deixa o
+  // formulário aberto: a API confere de novo ao salvar.
+  useEffect(() => {
+    if (!tokenSenha) return;
+    let ativo = true;
+    chamar("POST", "/auth/conferir-link", { corpo: { token: tokenSenha } }).catch((falha) => {
+      if (!ativo || falha.status !== 400) return;
+      setModo("esqueci");
+      setErro(falha.message);
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [tokenSenha]);
 
   function irPara(novo) {
     setModo(novo);
