@@ -118,12 +118,30 @@ def descrever_erro(e, nomes):
         original = "" if interno else type(e).__name__ + ": " + str(e)
     return {"linha": linha, "explicacao": explicacao, "original": original}
 
+def eh_valor_fixo(no):
+    if not isinstance(no, ast.Assign):
+        return False
+    valor = no.value.operand if isinstance(no.value, ast.UnaryOp) else no.value
+    return isinstance(valor, ast.Constant)
+
 def redefinidos(arvore, dados):
-    return [
+    nomes = [
         alvo.id
-        for no in arvore.body if isinstance(no, ast.Assign) and isinstance(no.value, ast.Constant)
+        for no in arvore.body if eh_valor_fixo(no)
         for alvo in no.targets if isinstance(alvo, ast.Name) and alvo.id in dados
     ]
+    return list(dict.fromkeys(nomes))
+
+def sem_valores_fixos(arvore, dados):
+    """Cópia da resposta sem as linhas que só dão valor fixo a variáveis prontas."""
+    corpo = [
+        no for no in arvore.body
+        if not (eh_valor_fixo(no) and all(isinstance(a, ast.Name) and a.id in dados for a in no.targets))
+    ]
+    return ast.Module(body=corpo, type_ignores=[])
+
+def juntar(nomes):
+    return nomes[0] if len(nomes) == 1 else ", ".join(nomes[:-1]) + " e " + nomes[-1]
 
 def diagnosticar_texto(obtido, espera):
     if obtido.lower() == espera.lower():
@@ -201,7 +219,10 @@ def testar(codigo, arvore, t):
     if not r["ok"]:
         trocados = redefinidos(arvore, dados)
         if trocados:
-            r["diagnostico"] = "Você deu um valor fixo para " + trocados[0] + ", que já vem pronta e muda a cada teste. Apague essa linha."
+            fim = ", que já vem pronta e muda a cada teste. Apague essa linha."
+            if len(trocados) > 1:
+                fim = ", que já vêm prontas e mudam a cada teste. Apague essas linhas."
+            r["diagnostico"] = "Você deu um valor fixo para " + juntar(trocados) + fim
     return r
 
 def corrigir(pedido):
@@ -217,4 +238,14 @@ def corrigir(pedido):
         return json.dumps({"saida": saida.getvalue(), "erro": descrever_erro(erro, nomes) if erro else None})
     if not arvore.body:
         return json.dumps({"vazio": True})
-    return json.dumps({"testes": [testar(codigo, arvore, t) for t in p["testes"]]})
+    testes = [testar(codigo, arvore, t) for t in p["testes"]]
+    dados = p["testes"][0].get("dados") or {}
+    trocados = redefinidos(arvore, dados)
+    if trocados and not all(t["ok"] for t in testes) and not any(t.get("erro") for t in testes):
+        # O raciocínio pode estar certo: confere de novo com os valores de cada teste.
+        limpa = sem_valores_fixos(arvore, dados)
+        codigo = compile(limpa, ARQUIVO, "exec")
+        novos = [testar(codigo, limpa, t) for t in p["testes"]]
+        if all(t["ok"] for t in novos):
+            return json.dumps({"testes": novos, "ignorados": juntar(trocados)})
+    return json.dumps({"testes": testes})

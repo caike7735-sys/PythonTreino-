@@ -93,6 +93,12 @@ function Conteudo({ ex, resposta: r, novaDica, proximo, aoSeguir }) {
     return (
       <Aviso tipo="certo" titulo="Resposta certa!">
         <p>{total === 1 ? "O teste passou." : `Os ${total} testes passaram.`}</p>
+        {r.ignorados && (
+          <p>
+            Não precisa dar valor para {r.ignorados}: já vem pronto e muda a cada teste. O corretor
+            ignorou o valor fixo.
+          </p>
+        )}
         {proximo ? (
           <button type="button" className="botao" onClick={aoSeguir}>
             Próximo: {proximo.titulo}

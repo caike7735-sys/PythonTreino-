@@ -43,6 +43,20 @@ describe.each(TEMAS)("$nome", ({ exercicios }) => {
   });
 });
 
+describe("valor fixo em variável pronta", () => {
+  it("aceita quando o cálculo está certo", () => {
+    const r = testar(exercicio("area"), "base = 5\naltura = 3\narea = base * altura");
+    expect(r.testes.every((t) => t.ok)).toBe(true);
+    expect(r.ignorados).toBe("base e altura");
+  });
+
+  it("continua recusando quando o resultado também é fixo", () => {
+    const r = testar(exercicio("area"), "base = 5\naltura = 3\narea = 15");
+    expect(r.testes.every((t) => t.ok)).toBe(false);
+    expect(r.testes[1].diagnostico).toMatch(/valor fixo para base e altura/);
+  });
+});
+
 describe("explicação dos erros", () => {
   it.each([
     ["ola", 'print("olá, python!")', /maiúsculas e minúsculas/],
