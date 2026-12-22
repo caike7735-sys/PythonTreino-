@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { codigoInicial } from "../exercicios.js";
+import { lembrete } from "../exercicios.js";
 import Editor from "./Editor.jsx";
 import Enunciado from "./Enunciado.jsx";
 import Resultado from "./Resultado.jsx";
@@ -16,7 +16,7 @@ export default function Treino({ ex, salvo, anotar, python, proximo, focarAoAbri
   const [resultado, setResultado] = useState(null);
   const [ocupado, setOcupado] = useState(false);
 
-  const codigo = salvo.codigo[ex.id] ?? codigoInicial(ex);
+  const codigo = salvo.codigo[ex.id] ?? "";
   const dicasVistas = Math.min(salvo.dicas[ex.id] ?? 0, ex.dicas.length);
 
   useEffect(() => {
@@ -55,7 +55,7 @@ export default function Treino({ ex, salvo, anotar, python, proximo, focarAoAbri
   }
 
   function recomecar() {
-    editor.current.trocar(codigoInicial(ex));
+    editor.current.trocar("");
     setResultado(null);
     ultimoErro.current = null;
   }
@@ -80,6 +80,7 @@ export default function Treino({ ex, salvo, anotar, python, proximo, focarAoAbri
         <Editor
           ref={editor}
           valor={codigo}
+          lembrete={lembrete(ex)}
           aoMudar={(texto) => anotar("codigo", ex.id, texto)}
           aoTestar={testar}
         />

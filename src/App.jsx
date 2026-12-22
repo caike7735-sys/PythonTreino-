@@ -6,17 +6,24 @@ import Lista from "./componentes/Lista.jsx";
 import Topo from "./componentes/Topo.jsx";
 import Treino from "./componentes/Treino.jsx";
 import { TODOS, filtrar, proximoPendente } from "./exercicios.js";
+import { useLinkSenha } from "./hooks/useLinkSenha.js";
 import { useProgresso } from "./hooks/useProgresso.js";
 import { usePython } from "./hooks/usePython.js";
 import { useSessao } from "./hooks/useSessao.js";
 
 export default function App() {
   const { sessao, aviso, mudar, expirar } = useSessao();
+  const linkSenha = useLinkSenha();
+
+  function entrar(nova) {
+    linkSenha.limpar();
+    mudar(nova);
+  }
 
   return (
     <>
       <EstiloBase />
-      {sessao ? (
+      {sessao && !linkSenha.token ? (
         <Site
           key={sessao.usuario?.id ?? "visitante"}
           sessao={sessao}
@@ -25,8 +32,11 @@ export default function App() {
         />
       ) : (
         <Conta
+          key={linkSenha.token}
           aviso={aviso}
-          aoEntrar={(nova) => mudar(nova)}
+          tokenSenha={linkSenha.token}
+          aoLargarLink={linkSenha.limpar}
+          aoEntrar={entrar}
           aoSeguirSemConta={() => mudar({ visitante: true })}
         />
       )}

@@ -28,6 +28,20 @@ class Login(BaseModel):
         return email.lower()
 
 
+class PedidoSenha(BaseModel):
+    email: EmailStr
+
+    @field_validator("email")
+    @classmethod
+    def minusculo(cls, email: str) -> str:
+        return email.lower()
+
+
+class NovaSenha(BaseModel):
+    token: Annotated[str, Field(max_length=1000)]
+    senha: Annotated[str, Field(min_length=8, max_length=128)]
+
+
 class Usuario(BaseModel):
     id: int
     nome: str

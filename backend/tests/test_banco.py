@@ -8,7 +8,7 @@ from . import turso_falso
 
 
 def test_migrar_roda_uma_vez_so(banco):
-    assert migrar(banco) == ["001_estrutura.sql"]
+    assert migrar(banco) == ["001_estrutura.sql", "002_recuperar_senha.sql"]
     assert migrar(banco) == []
 
 

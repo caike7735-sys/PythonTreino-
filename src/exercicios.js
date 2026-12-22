@@ -27,14 +27,14 @@ export const TODOS = TEMAS.flatMap((tema) =>
 
 export const prontas = (ex) => Object.keys(ex.testes[0].dados ?? {});
 
-/** Comentário que já aparece no editor quando o exercício é aberto. */
-export function codigoInicial(ex) {
+/** Aviso que aparece no editor vazio e some quando a pessoa começa a digitar. */
+export function lembrete(ex) {
   const nomes = prontas(ex);
-  if (nomes.length === 1) return `# ${nomes[0]} já existe, é só usar\n`;
+  if (nomes.length === 1) return `${nomes[0]} já existe, é só usar`;
   if (nomes.length)
-    return `# ${nomes.slice(0, -1).join(", ")} e ${nomes.at(-1)} já existem, é só usar\n`;
+    return `${nomes.slice(0, -1).join(", ")} e ${nomes.at(-1)} já existem, é só usar`;
   const funcao = ex.testes[0].ver?.match(/^(\w+)\(/)?.[1];
-  return funcao ? `# Crie a função ${funcao}\n` : "# Escreva seu código abaixo\n";
+  return funcao ? `Crie a função ${funcao}` : "Escreva seu código aqui";
 }
 
 /** Escreve um valor do jeito que o Python mostraria. */

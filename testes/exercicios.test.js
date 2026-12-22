@@ -1,7 +1,7 @@
 // Usa o mesmo Python do site (Pyodide) para conferir os exercícios e o corretor.
 import { loadPyodide } from "pyodide";
 import { beforeAll, describe, expect, it } from "vitest";
-import { NIVEIS, TEMAS, TODOS, codigoInicial } from "../src/exercicios.js";
+import { NIVEIS, TEMAS, TODOS, lembrete } from "../src/exercicios.js";
 import corretor from "../src/python/corretor.py?raw";
 
 let corrigir;
@@ -37,7 +37,8 @@ describe.each(TEMAS)("$nome", ({ exercicios }) => {
   it.each(exercicios)("$id: $titulo", (ex) => {
     expect(ex.enunciado.length).toBeGreaterThan(0);
     expect(ex.dicas.length).toBeGreaterThanOrEqual(2);
-    expect(testar(ex, codigoInicial(ex))).toEqual({ vazio: true });
+    expect(lembrete(ex)).not.toBe("");
+    expect(testar(ex, "")).toEqual({ vazio: true });
     expect(testar(ex, ex.solucao).testes.filter((t) => !t.ok)).toEqual([]);
   });
 });

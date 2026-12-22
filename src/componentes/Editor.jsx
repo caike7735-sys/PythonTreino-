@@ -45,7 +45,7 @@ function recuar(campo, voltar) {
 }
 
 /** O "ref" oferece focar() e trocar(texto), que pode ser desfeito com Ctrl+Z. */
-export default function Editor({ ref, valor, aoMudar, aoTestar }) {
+export default function Editor({ ref, valor, lembrete, aoMudar, aoTestar }) {
   const campo = useRef(null);
   const cores = useRef(null);
   const numeros = useRef(null);
@@ -100,6 +100,7 @@ export default function Editor({ ref, valor, aoMudar, aoTestar }) {
         .editor-cores { position: absolute; top: 0; left: 0; min-width: 100%; pointer-events: none; }
         .editor textarea { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; outline: 0; resize: none; background: none; color: transparent; caret-color: var(--limao); overflow: auto; }
         .editor textarea::selection { background: rgb(166 241 43 / .28); color: transparent; }
+        .editor textarea::placeholder { color: #9c9c9c; opacity: 1; }
         .editor .com { color: #9c9c9c; }
         .editor .tex { color: #ffd98a; }
         .editor .pal { color: var(--limao); }
@@ -124,6 +125,7 @@ export default function Editor({ ref, valor, aoMudar, aoTestar }) {
         <textarea
           ref={campo}
           value={valor}
+          placeholder={lembrete}
           onChange={(e) => aoMudar(e.target.value)}
           onKeyDown={teclar}
           onScroll={rolar}

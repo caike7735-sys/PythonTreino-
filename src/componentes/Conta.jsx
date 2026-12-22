@@ -3,26 +3,50 @@ import { chamar } from "../api.js";
 import { TODOS } from "../exercicios.js";
 import { levarParaConta, progressoSemConta } from "../progresso.js";
 
-/** Tela de entrar ou criar conta. */
-export default function Conta({ aviso, aoEntrar, aoSeguirSemConta }) {
-  const [criando, setCriando] = useState(false);
+const MODOS = {
+  entrar: { titulo: "Entrar", botao: "Entrar", rota: "/auth/login" },
+  criar: { titulo: "Criar conta", botao: "Criar conta", rota: "/auth/cadastro" },
+  esqueci: { titulo: "Esqueci a senha", botao: "Enviar link", rota: "/auth/esqueci-senha" },
+  redefinir: { titulo: "Nova senha", botao: "Salvar e entrar", rota: "/auth/redefinir-senha" },
+};
+
+/** Tela de entrar, criar conta ou recuperar a senha. "tokenSenha" vem do link do e-mail. */
+export default function Conta({ aviso, tokenSenha, aoLargarLink, aoEntrar, aoSeguirSemConta }) {
+  const [modo, setModo] = useState(tokenSenha ? "redefinir" : "entrar");
+  const [enviado, setEnviado] = useState(false);
   const [verSenha, setVerSenha] = useState(false);
   const [erro, setErro] = useState("");
   const [ocupado, setOcupado] = useState(false);
   const [mexidos] = useState(progressoSemConta);
 
-  function trocarModo() {
-    setCriando(!criando);
+  const { titulo, botao, rota } = MODOS[modo];
+  const senhaNova = modo === "criar" || modo === "redefinir";
+
+  function irPara(novo) {
+    setModo(novo);
     setErro("");
+    setEnviado(false);
+  }
+
+  function voltar() {
+    irPara("entrar");
+    aoLargarLink();
   }
 
   async function enviar(evento) {
     evento.preventDefault();
     const { levar, ...corpo } = Object.fromEntries(new FormData(evento.currentTarget));
+    if (modo === "redefinir") corpo.token = tokenSenha;
     setErro("");
+    setEnviado(false);
     setOcupado(true);
     try {
-      const sessao = await chamar("POST", criando ? "/auth/cadastro" : "/auth/login", { corpo });
+      const sessao = await chamar("POST", rota, { corpo });
+      if (modo === "esqueci") {
+        setEnviado(true);
+        setOcupado(false);
+        return;
+      }
       // Se não der para levar agora, o progresso continua no navegador para a próxima vez.
       if (levar) await levarParaConta(sessao).catch(() => {});
       aoEntrar(sessao);
@@ -66,42 +90,49 @@ export default function Conta({ aviso, aoEntrar, aoSeguirSemConta }) {
       </div>
 
       <form className="conta-form" onSubmit={enviar}>
-        <h2>{criando ? "Criar conta" : "Entrar"}</h2>
-        {aviso && !erro && <p role="status">{aviso}</p>}
+        <h2>{titulo}</h2>
+        {aviso && !erro && modo === "entrar" && <p role="status">{aviso}</p>}
+        {modo === "esqueci" && <p>Informe o e-mail da sua conta para receber um link.</p>}
 
-        {criando && (
+        {modo === "criar" && (
           <div className="conta-campo">
             <label htmlFor="nome">Nome</label>
             <input id="nome" name="nome" required maxLength={60} autoComplete="name" />
           </div>
         )}
-        <div className="conta-campo">
-          <label htmlFor="email">E-mail</label>
-          <input id="email" name="email" type="email" required autoComplete="email" />
-        </div>
-        <div className="conta-campo">
-          <label htmlFor="senha">Senha</label>
-          <input
-            id="senha"
-            name="senha"
-            type={verSenha ? "text" : "password"}
-            required
-            minLength={criando ? 8 : undefined}
-            maxLength={128}
-            autoComplete={criando ? "new-password" : "current-password"}
-            aria-describedby={criando ? "regra-senha" : undefined}
-          />
-          {criando && <small id="regra-senha">Pelo menos 8 caracteres.</small>}
-        </div>
-        <label className="conta-opcao">
-          <input
-            type="checkbox"
-            checked={verSenha}
-            onChange={(e) => setVerSenha(e.target.checked)}
-          />
-          Mostrar o que digitei
-        </label>
-        {mexidos > 0 && (
+        {modo !== "redefinir" && (
+          <div className="conta-campo">
+            <label htmlFor="email">E-mail</label>
+            <input id="email" name="email" type="email" required autoComplete="email" />
+          </div>
+        )}
+        {modo !== "esqueci" && (
+          <>
+            <div className="conta-campo">
+              <label htmlFor="senha">{modo === "redefinir" ? "Nova senha" : "Senha"}</label>
+              <input
+                id="senha"
+                name="senha"
+                type={verSenha ? "text" : "password"}
+                required
+                minLength={senhaNova ? 8 : undefined}
+                maxLength={128}
+                autoComplete={senhaNova ? "new-password" : "current-password"}
+                aria-describedby={senhaNova ? "regra-senha" : undefined}
+              />
+              {senhaNova && <small id="regra-senha">Pelo menos 8 caracteres.</small>}
+            </div>
+            <label className="conta-opcao">
+              <input
+                type="checkbox"
+                checked={verSenha}
+                onChange={(e) => setVerSenha(e.target.checked)}
+              />
+              Mostrar o que digitei
+            </label>
+          </>
+        )}
+        {mexidos > 0 && modo !== "esqueci" && (
           <label className="conta-opcao">
             <input type="checkbox" name="levar" defaultChecked />
             <span>
@@ -116,16 +147,45 @@ export default function Conta({ aviso, aoEntrar, aoSeguirSemConta }) {
             {erro}
           </p>
         )}
+        {enviado && (
+          <p role="status">
+            Se existir uma conta com esse e-mail, o link chega em alguns minutos. Olhe também o
+            spam.
+          </p>
+        )}
         <button type="submit" className="botao botao-principal" disabled={ocupado}>
-          {ocupado ? "Aguarde…" : criando ? "Criar conta" : "Entrar"}
+          {ocupado ? "Aguarde…" : botao}
         </button>
         <div className="conta-trocas">
-          <button type="button" className="botao-texto" onClick={trocarModo}>
-            {criando ? "Já tenho conta" : "Criar uma conta"}
-          </button>
-          <button type="button" className="botao-texto" onClick={aoSeguirSemConta}>
-            Praticar sem conta
-          </button>
+          {modo === "entrar" && (
+            <>
+              <button type="button" className="botao-texto" onClick={() => irPara("esqueci")}>
+                Esqueci a senha
+              </button>
+              <button type="button" className="botao-texto" onClick={() => irPara("criar")}>
+                Criar uma conta
+              </button>
+            </>
+          )}
+          {modo === "criar" && (
+            <button type="button" className="botao-texto" onClick={voltar}>
+              Já tenho conta
+            </button>
+          )}
+          {modo === "redefinir" && (
+            <button type="button" className="botao-texto" onClick={() => irPara("esqueci")}>
+              Pedir outro link
+            </button>
+          )}
+          {modo === "esqueci" || modo === "redefinir" ? (
+            <button type="button" className="botao-texto" onClick={voltar}>
+              Voltar
+            </button>
+          ) : (
+            <button type="button" className="botao-texto" onClick={aoSeguirSemConta}>
+              Praticar sem conta
+            </button>
+          )}
         </div>
       </form>
     </main>

@@ -21,6 +21,7 @@ const escrever = (codigo) => preencher("Código Python", codigo);
 let conta, falha, pedidos;
 beforeEach(() => {
   localStorage.clear();
+  history.replaceState(null, "", "/");
   Element.prototype.scrollIntoView = () => {};
   conta = { atual: null, feitos: {}, dicas: {}, codigo: {} };
   falha = null;
@@ -31,6 +32,7 @@ beforeEach(() => {
     pedidos.push({ rota: `${method} ${caminho}`, corpo, token: headers.Authorization });
     if (falha === "rede") throw new TypeError("sem rede");
     if (falha) return Response.json({ detail: "E-mail ou senha incorretos." }, { status: falha });
+    if (caminho === "/auth/esqueci-senha") return new Response(null, { status: 204 });
     if (caminho.startsWith("/auth/")) return Response.json({ token: "t", usuario: USUARIO });
     if (method === "GET") return Response.json(conta);
     if (method === "PUT") conta.atual = corpo.exercicio_id;
@@ -136,4 +138,44 @@ it("sair envia o que falta antes de voltar para a tela de entrar", async () => {
   expect(await screen.findByLabelText("E-mail")).toBeTruthy();
   expect(conta.codigo.ola).toBe("print(3)");
   expect(local("treino-python-sessao")).toBeNull();
+});
+
+it("pede o link de nova senha", async () => {
+  render(<App />);
+  clicar("Esqueci a senha");
+  expect(screen.queryByLabelText("Senha")).toBeNull();
+  preencher("E-mail", "ana@exemplo.com");
+  clicar("Enviar link");
+  expect((await screen.findByRole("status")).textContent).toMatch(/o link chega/);
+  expect(pedidos[0]).toMatchObject({
+    rota: "POST /auth/esqueci-senha",
+    corpo: { email: "ana@exemplo.com" },
+  });
+  clicar("Voltar");
+  expect(screen.getByLabelText("Senha")).toBeTruthy();
+});
+
+it("o link do e-mail abre a nova senha, mesmo com outra sessão aberta, e entra na conta", async () => {
+  guardar("treino-python-sessao", { visitante: true });
+  history.replaceState(null, "", "/#redefinir=abc.def");
+  render(<App />);
+  preencher("Nova senha", "senha-nova-1");
+  clicar("Salvar e entrar");
+  expect(await screen.findByText("Progresso salvo")).toBeTruthy();
+  expect(pedidos[0]).toMatchObject({
+    rota: "POST /auth/redefinir-senha",
+    corpo: { token: "abc.def", senha: "senha-nova-1" },
+  });
+  expect(location.hash).toBe("");
+});
+
+it("com o link vencido, mostra o erro e deixa pedir outro", async () => {
+  history.replaceState(null, "", "/#redefinir=velho");
+  render(<App />);
+  falha = 400;
+  preencher("Nova senha", "senha-nova-1");
+  clicar("Salvar e entrar");
+  expect(await screen.findByRole("alert")).toBeTruthy();
+  clicar("Pedir outro link");
+  expect(screen.getByRole("button", { name: "Enviar link" })).toBeTruthy();
 });
